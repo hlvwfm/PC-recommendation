@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+**/__pycache__
+**/*.joblib
+frontend/node_modules
+frontend/dist
+data/raw
+data/manual
+logs
+nội dung bài làm
+docs/thesis
+DATN_ENG_Template.pdf
+CLAUDE.md

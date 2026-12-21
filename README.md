@@ -20,6 +20,17 @@ Dữ liệu nhập từ repository gốc. Các biểu đồ mô phỏng trong ch
 
 Dùng .\stop.bat để dừng dự án. Lệnh .\run_pipeline.bat --mode demo chạy batch thủ công, .\train_models.bat huấn luyện các mô hình và .\run_tests.bat thực hiện kiểm thử.
 
+## Chạy bằng Docker hoặc Kiri
+
+Chỉ cần cài Docker hoặc [Kiri](https://github.com/libracoder/kiri), không cần cài Python, Node.js hay MySQL. Từ thư mục dự án, chạy một trong hai lệnh.
+
+```powershell
+docker compose up -d --build                  # Docker
+docker --context kiri compose up -d --build   # Kiri
+```
+
+Lần đầu chạy sẽ tải thư viện và nhập dữ liệu ban đầu, mất vài phút. Sau đó mở [website](http://127.0.0.1:5173/). Tài khoản quản trị mặc định là admin@pc-insight.local với mật khẩu pcinsight-admin, có thể đổi bằng biến ADMIN_EMAIL và ADMIN_PASSWORD trong tệp .env. Mô hình dự báo giá chưa có sẵn, huấn luyện bằng lệnh `docker compose exec backend python -m ml.train` (với Kiri thêm `--context kiri` sau `docker`). Dừng bằng `docker compose down`, thêm `-v` nếu muốn xóa cả dữ liệu. Nếu đang chạy .\start.bat thì dừng bằng .\stop.bat trước vì hai cách dùng chung cổng 5173 và 8000.
+
 ## Repository gốc
 
 # 🖥️ PC Component Recommendation & Pricing Engine (DACS)
