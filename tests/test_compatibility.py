@@ -98,3 +98,50 @@ def test_bios_ram_and_psu_rules_use_known_standards():
     assert statuses(pair_checks("psu",{"form_factor":"ATX"},"case",{"case_size":"mid"}))["psu_case"]=="compatible"
     assert statuses(pair_checks("psu",{"form_factor":"SFX"},"case",{"case_size":"mini"}))["psu_case"]=="unknown"
     assert not suitable({"name":"RAM Kingston DDR4 ECC 16GB 2400","category":"ram","specs":{"ddr":"DDR4","capacity_gb":16}})
+
+
+def test_sixteen_pin_gpu_power_and_adapter():
+    gpu={"power_connectors":"1x 16-pin (ATX 3.1 PSU đề xuất)"}
+    native={"gpu_connectors":"1 x 16-pin + 4 x 8-pin"}
+    assert statuses(pair_checks("gpu",gpu,"psu",native,gpu_w=450))["gpu_power"]=="compatible"
+    # Không có đầu 16 chân: cáp chuyển cần ceil(W/150) đầu 8 chân.
+    two={"gpu_connectors":"2 x 8-pin"}
+    assert statuses(pair_checks("gpu",gpu,"psu",two,gpu_w=220))["gpu_power"]=="compatible"
+    assert statuses(pair_checks("gpu",gpu,"psu",two,gpu_w=320))["gpu_power"]=="incompatible"
+    assert statuses(pair_checks("gpu",gpu,"psu",{"gpu_connectors":"4 x 8-pin"}))["gpu_power"]=="compatible"
+    assert statuses(pair_checks("gpu",{"power_connectors":"Không nguồn phụ"},"psu",{}))["gpu_power"]=="compatible"
+    assert statuses(pair_checks("gpu",{"power_connectors":"8+8-pin"},"psu",{"gpu_connectors":"1 x 8-pin"}))["gpu_power"]=="incompatible"
+
+
+def test_psu_length_and_radiator_rules():
+    atx={"form_factor":"ATX","length_mm":140}
+    assert statuses(pair_checks("psu",atx,"case",{"case_size":"mid"}))["psu_length"]=="compatible"
+    assert statuses(pair_checks("psu",{**atx,"length_mm":180},"case",{"case_size":"mid"}))["psu_length"]=="unknown"
+    assert statuses(pair_checks("cooler",{"radiator_mm":240},"case",{"radiator_support":"Trên: Lên đến 360mm"}))["radiator"]=="compatible"
+    assert statuses(pair_checks("cooler",{"radiator_mm":280},"case",{"radiator_support":"Trước 360mm / Sau 120mm"}))["radiator"]=="incompatible"
+
+
+def test_size_and_connector_parsing():
+    from pipeline.normalization import cooler_height, gpu_length, limit_mm, pcie_connectors, psu_size
+    assert gpu_length("29.4 x 11.2 cm")==294 and gpu_length("308 x 123 x 52 mm")==308
+    assert psu_size("120 mm | ATX | 150 x 86 x 140 mm")==("ATX",140) and psu_size("16 x 15 x8.6 Centimeter")==("ATX",160)
+    assert limit_mm("50.5 x 23 x 48 Cm",120,300) is None and limit_mm("380mm / 400mm",150,500)==380
+    assert cooler_height("124×72×150mm (L×W×H)")==150 and cooler_height("125 x 135 x 155 mm") is None
+    assert pcie_connectors("1 x 24-pin Main, 2 x 8-pin (4+4) EPS, 4 x 8-pin (6+2) PCIE, 1 x 16-pin (12+4) PCIE")=="1 x 16-pin + 4 x 8-pin"
+    assert pcie_connectors("MB 24/20 chân x1 CPU 4 + 4 chân x1 PCI-E 6 + 2 chân x2 SATA x5")=="2 x 8-pin"
+    assert pcie_connectors("Đầu kết nối ATX 24-Pin: 1 Đầu nối 4 + 4 pin EPS: 1 Đầu kết nối PCI-e 6+2 Pin: 2")=="2 x 8-pin"
+    assert pcie_connectors("Đầu nối PCIe 2 x 8/6 chân (500mm / 150mm) 6 x đầu nối SATA")=="2 x 8-pin"
+    assert pcie_connectors("1 x 24-pin, 6 x SATA") is None
+
+
+def test_cooler_bound_and_atx_board_case():
+    case={"cooler_max_mm":150,"supported_form_factors":["ATX","MATX"]}
+    assert statuses(pair_checks("cooler",{"height_max_mm":132},"case",case))["cooler_height"]=="compatible"
+    assert statuses(pair_checks("cooler",{"height_max_mm":160},"case",case))["cooler_height"]=="unknown"
+    assert statuses(pair_checks("cooler",{"height_mm":160},"case",case))["cooler_height"]=="incompatible"
+    assert statuses(pair_checks("psu",{"form_factor":"ATX"},"case",case))["psu_case"]=="compatible"
+    assert statuses(pair_checks("psu",{"form_factor":"ATX"},"case",{"supported_form_factors":["MATX"]}))["psu_case"]=="unknown"
+    from pipeline.normalization import case_limit, cooler_bound
+    assert case_limit("back 8cm and slide a 12cm fans (option)",40,220,"cooler") is None
+    assert case_limit("chiều cao tản nhiệt cpu tối đa 163 mm chiều dài gpu tối đa 400 mm",40,220,"tan nhiet cpu")==163
+    assert cooler_bound("92 x 62 x 132 mm")==132 and cooler_bound("120×120×25mm") is None

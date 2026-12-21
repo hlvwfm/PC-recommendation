@@ -178,11 +178,11 @@ def store_rows(session, run: PipelineRun, source_records: dict) -> None:
     for key, rows in grouped.items():
         component = catalog[key]
         previous = specs_by_id.get(component.id)
-        refresh_specs = run.mode in {"archive","demo"} and run.source=="all" and previous and previous.provenance.get("_parser")!="2"
+        refresh_specs = run.mode in {"archive","demo"} and run.source=="all" and previous and previous.provenance.get("_parser")!="4"
         values, sources = grouped_specs(rows, previous.values if previous and not refresh_specs else {},
                                         previous.provenance if previous and not refresh_specs else {})
         if run.mode in {"archive","demo"} and run.source=="all":
-            sources["_parser"]="2"
+            sources["_parser"]="4"
         if component.category == "cooler" and "radiator_mm" in values and not any("radiator_mm" in row["specs"] for row in rows) and "Tản khí" in values.get("type",""):
             values.pop("radiator_mm",None)
             sources.pop("radiator_mm",None)

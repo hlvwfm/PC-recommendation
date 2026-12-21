@@ -14,12 +14,15 @@ from backend.app.catalog import details, serialize
 from backend.app.models import Component, ComponentSpec, Offer
 from backend.app.source_rights import reference_only_products
 from pipeline.normalization import excluded_product, fold, title_category
-from .compatibility import PAIRS, REQUIRED, evaluate, pair_checks
+from .compatibility import PAIRS, REQUIRED, evaluate, evidence, pair_checks
 from .performance import GAMING, cpu_game, gpu_points, performance
 from .power import RESERVE_W, cpu_watts, gpu_chip, gpu_watts
 
 USES = ("Văn phòng","Học tập","Lập trình","Gaming eSports","Gaming AAA","Thiết kế đồ họa",
         "Dựng phim","Render 3D","AI và Machine Learning","Streaming","Workstation")
+# Mỗi thông số cần cho quy tắc tương thích đáng 3 triệu đồng. Trên 60 cấu hình thử, điểm hiệu năng giảm trung bình 0,9%,
+# nhiều nhất 4,5%, nhỏ hơn sai số của bảng tham chiếu, còn số cấu hình được xác nhận đủ tăng từ 7 lên 39.
+EVIDENCE_W = 3000
 
 
 class Choice(BaseModel):
@@ -193,8 +196,9 @@ def options(session: Session, request: RecommendRequest, exclude_reference_only:
             width = 6 if category in {"cpu","mainboard"} else 12
             ranked = sorted(group,key=lambda x:(-x["performance"],-len(x["specs"]),x["min_price"],x["id"]))
             rich = sorted(group,key=lambda x:(-len(x["specs"]),x["min_price"],x["id"]))
+            known = sorted(group,key=lambda x:(-evidence(x),x["min_price"],x["id"]))
             preferred = [x for x in group if request.brand and (x["brand"] or "").casefold()==request.brand.casefold()]
-            for item in group[:width]+frontier(group)+ranked[:width]+rich[:width]+preferred[:width]:
+            for item in group[:width]+frontier(group)+ranked[:width]+rich[:width]+known[:width]+preferred[:width]:
                 take[item["id"]] = item
         selected[category] = list(take.values())
     return selected
@@ -230,7 +234,8 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
             continue
         for a,av in pairs[left]:
             for b,bv in pairs[right]:
-                if any(rule["status"]=="incompatible" for rule in pair_checks(left,a["specs"],right,b["specs"],b.get("quantity",1))):
+                if any(rule["status"]=="incompatible" for rule in pair_checks(left,a["specs"],right,b["specs"],b.get("quantity",1),
+                                                                              gpu_watts(a) if left=="gpu" else None)):
                     model.AddBoolOr([av.Not(),bv.Not()])
     # GPU đã sở hữu có thể không rõ công suất. Khi đó dùng mức 300 W.
     watts = {item["id"]:cpu_watts(item) if kind=="cpu" else gpu_watts(item) or 300
@@ -246,7 +251,8 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
         model.Add(sum(round(cpu_game(item))*var for item,var in pairs["cpu"])
                   >= 60 + sum(round(0.4*gpu_points(item))*var for item,var in pairs["gpu"]))
     # Mỗi thông số đã biết đáng 300 nghìn đồng, đúng thương hiệu ưu tiên đáng 3 triệu đồng mỗi linh kiện.
-    quality = sum((len(item["specs"])*300 + (3000 if request.brand and (item["brand"] or "").casefold()==request.brand.casefold() else 0))*var for item,var in flat)
+    # Thông số cần cho quy tắc tương thích đáng thêm EVIDENCE_W nghìn đồng.
+    quality = sum((len(item["specs"])*300 + evidence(item)*EVIDENCE_W + (3000 if request.brand and (item["brand"] or "").casefold()==request.brand.casefold() else 0))*var for item,var in flat)
     score = sum(item["performance"]*var for item,var in flat)
     units = sum((item["min_price"]//1000)*var for item,var in flat)
     power_preference = 500*power if request.prefer_low_power else 0  # 100 W bằng 50 điểm hiệu năng

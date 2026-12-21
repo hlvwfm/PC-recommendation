@@ -79,6 +79,170 @@ def capacity(value: str) -> int | None:
     return int(float(match[1].replace(",", ".")) * (1024 if match[2].upper() == "TB" else 1))
 
 
+UNIT = r"(mm|cm|centimet\w*)?"
+DIMENSION = re.compile(r"(\d+(?:\.\d+)?)\s*" + UNIT + r"\s*(?:\([^)]*\))?\s*[x×*]\s*(\d+(?:\.\d+)?)\s*" + UNIT
+                       + r"\s*(?:\([^)]*\))?(?:\s*[x×*]\s*(\d+(?:\.\d+)?)\s*" + UNIT + r")?")
+
+
+def all_dimensions(value: object) -> list[list[float]]:
+    """Mọi nhóm kích thước dạng a x b (x c), đổi về mm."""
+    text = fold(clean(value)).replace(",", ".")
+    groups = []
+    for match in DIMENSION.finditer(text):
+        sizes = [float(x) for x in match.groups()[0::2] if x]
+        units = " ".join(x for x in match.groups()[1::2] if x) + " " + text[match.end():match.end() + 12]
+        groups.append([x * 10 for x in sizes] if re.search(r"\bcm\b|centimet", units) else sizes)
+    return groups
+
+
+def dimensions(value: object) -> list[float] | None:
+    """Nhóm kích thước đầu tiên."""
+    return next(iter(all_dimensions(value)), None)
+
+
+def limit_mm(value: object, low: float, high: float, largest: bool = False) -> int | None:
+    """Một kích thước theo mm, bỏ qua chuỗi a x b x c và số ngoài khoảng hợp lý.
+    Nhiều giá trị thì chọn cho thận trọng: giới hạn của vỏ lấy số nhỏ nhất, kích thước linh kiện lấy số lớn nhất."""
+    text = fold(clean(value)).replace(",", ".")
+    if not text or DIMENSION.search(text):
+        return None
+    scale = 10 if re.search(r"\d\s*(?:cm\b|centimet)", text) else 1
+    sizes = [x for x in (float(x) * scale for x in re.findall(r"\d+(?:\.\d+)?", text)) if low <= x <= high]
+    return round(max(sizes) if largest else min(sizes)) if sizes else None
+
+
+def case_limit(value: object, low: float, high: float, label: str) -> int | None:
+    """Giới hạn kích thước của vỏ. Ô ghi về quạt, radiator hay khoảng hở thì bỏ qua.
+    Ô bắt đầu bằng một số thì lấy số đó; có nhãn đúng loại thì lấy số sau nhãn; còn lại lấy số hợp lý đầu tiên."""
+    text = fold(clean(value)).replace(",", ".")
+    first = re.match(r"\s*(?:len (?:den|toi)|up to|max\.?|toi da)?\s*(\d+(?:\.\d+)?)\s*(mm|cm)\b", text)
+    if first:
+        return limit_mm(first[1] + first[2], low, high)
+    if re.search(r"fan|quat|radiator|\brad\b|front|rear|\btop\b|truoc|\bsau\b|\btren\b|clearance|khoang trong|khe ho"
+                 r"|\d\s*[x×*]\s*\d|\d\s*-\s*\d", text):
+        return None
+    labeled = re.search(r"(?:" + label + r")\D{0,25}?(\d+(?:\.\d+)?)\s*(mm|cm)", text)
+    if labeled:
+        return limit_mm(labeled[1] + labeled[2], low, high)
+    scale = 10 if re.search(r"\d\s*(?:cm\b|centimet)", text) else 1
+    sizes = [x for x in (float(x) * scale for x in re.findall(r"\d+(?:\.\d+)?", text)) if low <= x <= high]
+    return round(sizes[0]) if sizes else None
+
+
+def cooler_bound(value: object) -> int | None:
+    """Cạnh lớn nhất của tản khí, là cận trên của chiều cao dù ghi theo thứ tự nào.
+    Bỏ kích thước có dạng quạt (hai cạnh bằng nhau, cạnh còn lại mỏng)."""
+    text = fold(clean(value))
+    sizes = dimensions(text)
+    if not sizes or len(sizes) != 3 or re.search(r"fan|quat", text):
+        return None
+    a, b, c = sorted(sizes)
+    if a <= 40 and c - b <= 5:
+        return None
+    return round(c) if 30 <= c <= 200 else None
+
+
+def within(count: int | None, high: int) -> int | None:
+    """Số đếm ngoài khoảng hợp lý là lỗi đọc, ví dụ tốc độ RAM 4800 trong ô số khe."""
+    return count if count and count <= high else None
+
+
+def ram_slot_count(value: object) -> int | None:
+    """Số khe RAM trong mô tả bộ nhớ, ví dụ '4 x DIMM, Max. 128GB' hoặc '2 khe DDR4'."""
+    match = re.search(r"(?<![\d.])(\d{1,2})\s*(?:x\s*)?(?:khe\b|u?dimm|ddr[345])", fold(clean(value)))
+    return int(match[1]) if match and 1 <= int(match[1]) <= 16 else None
+
+
+def max_ram_text(value: object) -> int | None:
+    """Dung lượng RAM tối đa trong mô tả bộ nhớ, ví dụ 'Max. 64GB' hoặc 'tối đa 2TB'."""
+    match = re.search(r"(?:max\.?|maximum[a-z ]{0,20}|toi da|up to|len (?:den|toi))\s*:?\s*(\d{1,4})\s*(gb|tb)\b", fold(clean(value)))
+    size = int(match[1]) * (1024 if match[2] == "tb" else 1) if match else None
+    return size if size and 4 <= size <= 4096 else None
+
+
+def sata_count(value: object) -> int | None:
+    """Số cổng SATA trong mô tả lưu trữ. Không nhầm với khe M.2 hỗ trợ SATA."""
+    match = re.search(r"(?<![\d.])(\d{1,2})\s*(?:x\s*)?(?:cong\s*)?sata", fold(clean(value)))
+    return int(match[1]) if match and int(match[1]) <= 12 else None
+
+
+def m2_count(value: object) -> int | None:
+    """Số khe M.2 trong mô tả lưu trữ."""
+    match = re.search(r"(?<![\d.])(\d{1,2})\s*(?:x\s*)?(?:khe\s*(?:cam\s*)?(?:x\s*)?)?m\.?2(?!\d)", fold(clean(value)))
+    return int(match[1]) if match and 1 <= int(match[1]) <= 12 else None
+
+
+def gpu_length(value: object) -> int | None:
+    """Chiều dài card là cạnh dài nhất."""
+    sizes = dimensions(value)
+    if sizes is None:
+        return limit_mm(value, 120, 420, largest=True)
+    return round(max(sizes)) if 120 <= max(sizes) <= 420 else None
+
+
+def psu_size(value: object) -> tuple[str | None, int | None]:
+    """Chuẩn và chiều dài bộ nguồn. ATX có mặt cắt 150 x 86 mm, SFX 125 x 63,5 mm.
+    Có nhiều kích thước cùng chuẩn thì lấy chiều dài lớn nhất cho thận trọng."""
+    found = []
+    for sizes in all_dimensions(value):
+        for kind, width, height in (("ATX", 150, 86), ("SFX", 125, 63.5)) if len(sizes) == 3 else ():
+            rest = list(sizes)
+            for target in (width, height):
+                near = min(rest, key=lambda x: abs(x - target))
+                if abs(near - target) > 2:
+                    break
+                rest.remove(near)
+            else:
+                found.append((kind, rest[0]))
+                break
+    if not found:
+        return None, None
+    lengths = [length for kind, length in found if kind == found[0][0]]
+    return found[0][0], round(max(lengths)) if 90 <= max(lengths) <= 260 else None
+
+
+def cooler_height(value: object) -> int | None:
+    """Chiều cao tản khí từ nhãn H/cao, hoặc số thứ ba khi chuỗi ghi thứ tự dài x rộng x cao."""
+    text = fold(clean(value)).replace(",", ".")
+    scale = 10 if re.search(r"\d\s*(?:cm\b|centimet)", text) else 1
+    labeled = re.search(r"(\d+(?:\.\d+)?)\s*(?:mm|cm)?\s*\(\s*(?:h|c|cao)\s*\)|\b(?:h|cao)\s*[:=]?\s*(\d+(?:\.\d+)?)", text)
+    if labeled:
+        height = float(labeled[1] or labeled[2]) * scale
+    elif re.search(r"l\s*[x×]\s*w\s*[x×]\s*h|dai\s*[x×]\s*rong\s*[x×]\s*cao", text) and (sizes := dimensions(text)) and len(sizes) == 3:
+        height = sizes[2]
+    else:
+        return None
+    return round(height) if 30 <= height <= 200 else None
+
+
+def pcie_connectors(value: object) -> str | None:
+    """Đầu cấp nguồn PCIe cho GPU của bộ nguồn, ví dụ '4 x 8-pin + 1 x 16-pin'. Bỏ đầu CPU/EPS."""
+    text = fold(clean(value).replace("\u200e", "")).upper().replace("×", "X").replace("*", " X ")
+    text = re.sub(r"(CHAN|PIN)(?=\d)", r"\1|", text)
+    text = re.sub(r"\bCHAN\b", "PIN", text)
+    text = re.sub(r"\s*\+\s*", "+", text)
+    text = re.sub(r"12V[\s-]*2\s*X\s*6", "12VHPWR", text)
+    text = re.sub(r"PCI\s+EXPRESS|PCI[\s-]*E\b|PCI[\s-]*EXPRESS", "PCIE", text)
+    labels = r"MB|ATX|CPU|EPS|PCIE|SATA|MOLEX|PERIPH|NGOAI VI|FDD|FLOPPY|\d+\+\d+|\d+[\s-]*PIN"
+    text = re.sub(r"((?<![A-Z])X\s*\d+)\s+(?=(?:" + labels + r"))", r"\1|", text)
+    text = re.sub(r"(?<=\S)(?<!PCIE)(?<!VGA)\s+(?=\d+\s*X\s*(?:\d|PCIE|VGA|CPU|EPS|SATA|MOLEX|ATX|MB))", "|", text)
+    text = re.sub(r"(:\s*\d+)\s+(?!X\b)", r"\1|", text)
+    found = {}
+    for item in re.split(r"[,;|]|/(?=\s)|(?<=\s)/|\s-\s", text):
+        if not re.search(r"PCIE|VGA|GPU|6\+2|12\+4|12VHPWR|16[\s-]*PIN|6[\s-]*PIN\+2", item):
+            continue
+        if re.search(r"CPU|EPS|ATX\s*12V|4\+4|\bMB\b|MAIN|24[\s-]*PIN|20\+4", item) and not re.search(r"PCIE|VGA|6\+2|12\+4|12VHPWR", item):
+            continue
+        kind = ("16" if re.search(r"12\+4|12VHPWR|\b1[26][\s-]*PIN", item) else
+                "8" if re.search(r"6\+2|6[\s-]*PIN\+2|\b8[\s-]*PIN|\b8\s*\(|\b8/6|\b6/8", item) else "6" if re.search(r"\b6[\s-]*PIN", item) else None)
+        count = (re.search(r"(?<![\d.])(\d+)\s*X\s*(?=\d|[A-Z])", item) or re.search(r"(?<![A-Z])X\s*(\d+)", item)
+                 or re.match(r"\s*(\d+)\s+(?=PCIE|VGA|CAP\b|DAU\b|DAY\b)", item) or re.search(r":\s*(\d+)\s*$", item))
+        if not kind or not count or not 0 < int(count[1]) <= 12:
+            return None
+        found[kind] = found.get(kind, 0) + int(count[1])
+    return " + ".join(f"{n} x {k}-pin" for k, n in sorted(found.items(), key=lambda kv: -int(kv[0]))) or None
+
+
 def sockets(value: str) -> list[str]:
     pattern = r"(?<![A-Z0-9])(?:(?:FCLGA|LGA|SOCKET)[\s:-]*)([0-9]{4}(?:-[13])?)\b|(?<![A-Z0-9])(?:AMD[\s-]*)?(AM[345]\+?|TR4|STRX4|STR5|SP3|SP5|FM2\+?)(?![A-Z0-9])"
     return sorted({("LGA" + m[1]) if m[1] else m[2] for m in re.finditer(pattern, value.upper())})
@@ -144,6 +308,10 @@ def spec_fields(category: str, name: str, row: dict, url: str) -> dict:
     def field(*keys: str) -> str:
         return next((x for k in keys if (x := clean(row.get(k)) or normalized.get(fold(k), ""))), "")
 
+    def parsed(parse, *keys: str):
+        """Giá trị đọc được đầu tiên. Một ô ghi sai không che mất ô đúng ở khóa sau."""
+        return next((x for k in keys if (x := parse(field(k))) is not None), None)
+
     text = name + " " + url.rsplit("/", 1)[-1]
     explicit_socket = sockets(field("socket", "CPU Socket", "Socket CPU", "sockets supported"))
     title_socket = sockets(text)
@@ -166,9 +334,9 @@ def spec_fields(category: str, name: str, row: dict, url: str) -> dict:
     ram = title_ddr or spec_ddr
     ddr = ram[0] if len(ram) == 1 and not (title_ddr and spec_ddr and title_ddr != spec_ddr) else None
 
-    forms = lambda value: sorted({m.replace("MICRO-ATX", "MATX").replace("MICRO ATX", "MATX").replace("MINI ITX", "MINI-ITX") for m in re.findall(r"(?<![A-Z])(?:MICRO[- ]ATX|MINI[- ]ITX|M-?ATX|E-?ATX|ATX|ITX)(?![A-Z])", value.upper())})
+    forms = lambda value: sorted({m.replace("MICRO-ATX", "MATX").replace("MICRO ATX", "MATX").replace("MINI ITX", "MINI-ITX") for m in re.findall(r"(?<![A-Z])(?:MICRO[- ]ATX|MINI[- ]ITX|M-?ATX|E-?ATX|ATX|ITX)(?![A-Z])", value.upper().replace("I-ATX", "ITX"))})
     form = forms(field("form_factor", "kích thước bo mạch", "form factor", "kích cỡ")) or forms(name)
-    supported = forms(field("supported_mainboards", "Mainboard hỗ trợ", "Hỗ trợ bo mạch chủ", "Motherboard Support"))
+    supported = forms(field("supported_mainboards", "Mainboard hỗ trợ", "Hỗ trợ bo mạch chủ", "Motherboard Support", "Hỗ trợ mainboard"))
     core_field = field("Số nhân", "Số lõi", "Lõi bộ xử lý (P+E) 17")
     core_title = re.search(r"\b(\d{1,2})\s*(?:nhân|cores?|c)\b",name,re.I)
     cores = number(core_field) or (int(core_title[1]) if core_title else None)
@@ -186,24 +354,52 @@ def spec_fields(category: str, name: str, row: dict, url: str) -> dict:
     radiator = number(field("radiator_size","Kích thước radiator")) if liquid else None
     psu_forms = lambda value: sorted(set(re.findall(r"\b(?:SFX-L|SFX|TFX|ATX)\b",value.upper())))
     psu_type = psu_forms(field("form_factor","Kiểu nguồn","Chuẩn nguồn") or name)
+    psu_dims = ("form_factor","Kích thước","Kích thước nguồn","KÍCH THƯỚC (DXWXH)","Kích thước (D x R x C)","Kích thước (CxRxD)",
+                "Kích thước ( W / H / D )","Size quy chuẩn (Dimensions)","Kích thước sản phẩm","- Kích thước")
+    psu_shape, psu_length = parsed(lambda v: (lambda s: s if s[0] else None)(psu_size(v)), *psu_dims) or (None, None)
+    if not psu_type and psu_shape:
+        psu_type = [psu_shape]
+    psu_pcie = parsed(pcie_connectors,"Số cổng cắm","Kết nối","CỔNG KẾT NỐI","Cáp kết nối","Cổng kết nối","Số lượng cable kết nối",
+                      "Đầu cấp điện cho hệ thống","Đầu kết nối","Đầu nối PCIe","PCIe Connectors","Đầu cấp nguồn VGA",
+                      "Đầu kết nối PCI-E 6+2 pin","PCI-E (6 + 2 PIN)")
+    pcie_count = field("Đầu kết nối PCI-E 6+2 pin","PCI-E (6 + 2 PIN)")
+    if not psu_pcie and re.fullmatch(r"\d{1,2}", pcie_count) and 0 < int(pcie_count) <= 12:
+        psu_pcie = f"{int(pcie_count)} x 8-pin"
+    air_height = None if liquid else (parsed(lambda v: limit_mm(v, 30, 200, largest=True), "Chiều cao tản nhiệt","Cooler Height","Chiều cao",
+                                             "Chiều cao - tản nhiệt khí CPU")
+                                      or parsed(cooler_height, "Overall Dimension","Kích thước","Dimensions"))
+    height_cm = field("Chiều cao (cm)")
+    if not liquid and not air_height and re.fullmatch(r"\d{1,2}(?:[.,]\d+)?", height_cm) and 30 <= float(height_cm.replace(",", ".")) * 10 <= 200:
+        air_height = round(float(height_cm.replace(",", ".")) * 10)
+    memory_keys = ("RAM hỗ trợ","Hỗ trợ RAM","Bộ nhớ","Khe cắm RAM","Khe RAM tối đa","Memory","Bộ nhớ trong","RAM")
+    storage_keys = ("Lưu trữ","Khe cắm ổ cứng","Storage","Bộ lưu trữ","Khe cắm trong","Lưu trữ mở rộng")
+    max_ram = field("max_ram_gb","Dung lượng RAM tối đa","Hỗ trợ bộ nhớ tối đa")
+    air_bound = None if liquid or air_height else parsed(cooler_bound, "Overall Dimension","Kích thước","Dimensions","Kích thước tản nhiệt",
+                                                          "Kích thước sản phẩm","Kích thước Radiator (cm)","radiator_size")
     wireless = fold(field("wifi_bluetooth","Kết nối không dây","Wi-Fi / Bluetooth") + " " + name)
-    case_type = fold(field("case_type","Loại vỏ","Kiểu case") + " " + name)
+    case_type = fold(field("case_type","Loại vỏ","Kiểu case","Loại case","Case Form Factor") + " " + name)
     enclosure = next((key for key,pattern in {"sff":r"\bsff\b|\bsmall form factor\b","mini":r"\bmini[ -]+tower\b",
                      "mid":r"\bmid[ -]+tower\b","full":r"\bfull[ -]+tower\b"}.items() if re.search(pattern,case_type)),None)
     shared = {"socket": socket, "ddr": ddr}
     specs = {
         "cpu": {**shared, "cores": cores, "tdp_w": number(field("tdp_watt", "TDP", "Công suất cơ bản của bộ xử lý (W)")), "igpu": field("igpu", "Đồ họa tích hợp") or None},
-        "gpu": {"vram_gb": vram, "tdp_w": number(field("tdp_watt","TDP","Công suất tiêu thụ")), "length_mm": number(field("length_mm","Chiều dài card","Card length")), "power_connectors": field("power_connectors","Đầu cấp nguồn","Power Connectors") or None},
-        "mainboard": {**shared, "chipset": chipset or None, "form_factor": form[0] if len(form)==1 else None, "ram_slots": number(field("ram_slots","Số khe RAM","Khe cắm bộ nhớ")), "max_ram_gb": number(field("max_ram_gb","Dung lượng RAM tối đa")), "m2_slots": number(field("m2_slots","Số khe M.2")), "sata_ports": number(field("sata_ports","Số cổng SATA")), "wifi": True if re.search(r"\bwi[ -]?fi\b",wireless) and not re.search(r"\bkhong (?:co )?wi[ -]?fi\b",wireless) else None,
+        "gpu": {"vram_gb": vram, "tdp_w": number(field("tdp_watt","TDP","Công suất tiêu thụ")), "length_mm": parsed(gpu_length,"length_mm","Chiều dài card","Card length","Kích thước card","Kích thước"), "power_connectors": field("power_connectors","Đầu cấp nguồn","Power Connectors") or None},
+        "mainboard": {**shared, "chipset": chipset or None, "form_factor": form[0] if len(form)==1 else None, "ram_slots": within(number(field("ram_slots","Số khe RAM","Khe cắm bộ nhớ")),16) or parsed(ram_slot_count,*memory_keys),
+                      "max_ram_gb": capacity(max_ram) or number(max_ram) or parsed(max_ram_text,*memory_keys),
+                      "m2_slots": within(number(field("m2_slots","Số khe M.2")),12) or parsed(m2_count,*storage_keys),
+                      "sata_ports": within(number(field("sata_ports","Số cổng SATA")),12) or parsed(sata_count,*storage_keys), "wifi": True if re.search(r"\bwi[ -]?fi\b",wireless) and not re.search(r"\bkhong (?:co )?wi[ -]?fi\b",wireless) else None,
                       "bluetooth":True if re.search(r"\bbluetooth\s*[3456](?:\.\d)?\b",wireless) else None},
         "ram": {"ddr": ddr, "capacity_gb": capacity(name) or capacity(field("capacity","Dung lượng")) or (int(ram_kit[1])*int(ram_kit[2]) if ram_kit else None), "modules": int(ram_kit[1]) if ram_kit else number(field("kit_type")), "form_factor": "SODIMM" if re.search(r"SO[- ]?DIMM|laptop",name,re.I) else "DIMM" if re.search(r"\bdesktop\b|\bUDIMM\b",name,re.I) else None},
         "psu": {"wattage": watt, "form_factor": psu_type[0] if len(psu_type)==1 else None,
-                "length_mm": number(field("PSU Length","Chiều dài bộ nguồn")), "efficiency": field("efficiency_rating","Hiệu suất") or None,
-                "gpu_connectors": field("Đầu nối PCIe","PCIe Connectors","Đầu cấp nguồn VGA") or None},
-        "case": {"supported_form_factors": supported or None, "gpu_max_mm": number(field("gpu_length_max","Chiều dài VGA tối đa","Max GPU Length")), "cooler_max_mm": number(field("cpu_cooler_height_max","Chiều cao tản nhiệt CPU tối đa")), "radiator_support": field("radiator_support","Hỗ trợ radiator") or None,
-                 "psu_max_mm": number(field("psu_length_max","Chiều dài PSU tối đa")), "psu_forms":psu_forms(field("PSU Form Factors","Hỗ trợ loại nguồn","Chuẩn nguồn hỗ trợ")) or None,
+                "length_mm": parsed(lambda v: limit_mm(v, 90, 260, largest=True),"PSU Length","Chiều dài bộ nguồn") or psu_length, "efficiency": field("efficiency_rating","Hiệu suất") or None,
+                "gpu_connectors": psu_pcie},
+        "case": {"supported_form_factors": supported or None,
+                 "gpu_max_mm": parsed(lambda v: case_limit(v, 150, 500, r"vga|gpu|card"),"gpu_length_max","Chiều dài VGA tối đa","Max GPU Length","Độ dài GPU tối đa","Chiều dài card đồ họa tối đa","Hỗ trợ VGA dài tối đa"),
+                 "cooler_max_mm": parsed(lambda v: case_limit(v, 40, 220, r"tan nhiet cpu|cpu cooler|cooler"),"cpu_cooler_height_max","Chiều cao tản nhiệt CPU tối đa","Chiều cao tối đa tản nhiệt CPU","Hỗ trợ tản nhiệt CPU cao"),
+                 "radiator_support": field("radiator_support","Hỗ trợ radiator","Kích thước radiator tối đa","Radiator Support") or None,
+                 "psu_max_mm": parsed(lambda v: case_limit(v, 120, 300, r"psu|nguon|power supply"),"psu_length_max","Chiều dài PSU tối đa","Độ dài PSU tối đa"), "psu_forms":psu_forms(field("PSU Form Factors","Hỗ trợ loại nguồn","Chuẩn nguồn hỗ trợ")) or None,
                  "case_size":enclosure},
-        "cooler": {"sockets": sockets(field("socket_support","Socket hỗ trợ","CPU Socket Support") + " " + name) or None, "height_mm": number(field("Chiều cao tản nhiệt","Cooler Height")), "radiator_mm": radiator, "type": cooler_type or ("Tản nước" if liquid else None)},
+        "cooler": {"sockets": sockets(field("socket_support","Socket hỗ trợ","CPU Socket Support") + " " + name) or None, "height_mm": air_height, "height_max_mm": air_bound, "radiator_mm": radiator, "type": cooler_type or ("Tản nước" if liquid else None)},
         "ssd": {"capacity_gb": capacity(name) or capacity(field("capacity","Dung lượng")), "interface": interface, "form_factor": field("form_factor") or None},
         "hdd": {"capacity_gb": capacity(name) or capacity(field("capacity","Dung lượng")), "interface": interface, "form_factor": field("form_factor") or None},
         "monitor": {"refresh_hz": number(field("refresh_rate","Tần số quét")), "resolution": field("resolution","Độ phân giải") or None, "panel": field("panel_type","Tấm nền") or None},

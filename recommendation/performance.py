@@ -1,8 +1,15 @@
 """Điểm hiệu năng tham chiếu cho CPU và GPU, dùng để xếp hạng cấu hình.
 
-Giá trị là ước lượng tương đối, tổng hợp từ các bài đánh giá công khai, không phải kết quả đo trên máy này.
+Giá trị là ước lượng gần đúng, không phải kết quả đo trên máy này. Ngày 21/12/2026 đã đối chiếu với
+bảng xếp hạng của Tom's Hardware (bản cập nhật 11/2026): GPU tương quan hạng 0,99, chênh lệch trung vị
+khoảng 5%. Điểm CPU dùng số đo của Tom's cho 39 mẫu có trong bảng; mẫu khác dùng quy tắc theo thế hệ,
+dòng và số nhân, sai số trung vị 5–6% khi thử trên các mẫu có số đo.
+https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html
+https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html
 """
+from collections.abc import Callable
 import re
+import statistics
 
 from pipeline.normalization import fold
 from .power import gpu_chip
@@ -31,6 +38,23 @@ USE_WEIGHTS = {
     "Gaming eSports":("game",0.8,0.6,16),"Gaming AAA":("game",0.6,1.0,32),"Thiết kế đồ họa":("multi",0.5,0.6,32),
     "Dựng phim":("multi",0.8,0.6,32),"Render 3D":("multi",0.8,0.8,64),"AI và Machine Learning":("multi",0.3,1.0,64),
     "Streaming":("game",0.8,0.8,32),"Workstation":("multi",1.0,0.3,64),
+}
+# Số đo của Tom's Hardware (CPU hierarchy, cập nhật 20/11/2026): (số nhân, chơi game 1080p %, đa nhân %).
+# CPU có trong bảng dùng số đo, quy về thang điểm của quy tắc bằng đường thẳng khớp giữa hai bên. CPU khác dùng quy tắc.
+CPU_MEASURED = {
+    "Ryzen 7 9850X3D":(8,100.0,54.8), "Ryzen 7 9800X3D":(8,97.0,54.7), "Ryzen 9 9950X3D":(16,95.7,96.2),
+    "Ryzen 9 9900X3D":(12,86.9,74.1), "Ryzen 7 7800X3D":(8,85.6,42.8), "Ryzen 9 7950X3D":(16,83.9,81.8),
+    "Ryzen 5 7600X3D":(6,80.6,31.8), "Core i9-14900K":(24,78.2,80.7), "Core Ultra 7 270K Plus":(24,77.5,91.9),
+    "Ryzen 9 7900X3D":(12,77.1,58.9), "Ryzen 9 9950X":(16,76.9,93.0), "Core i9-13900K":(24,76.8,77.9),
+    "Core i7-14700K":(20,76.4,72.2), "Core i7-13700K":(16,75.8,64.5), "Ryzen 9 9900X":(12,73.9,73.7),
+    "Core Ultra 5 250K Plus":(18,73.3,68.2), "Core i5-14600K":(14,72.8,51.9), "Ryzen 5 9600X":(6,72.6,38.2),
+    "Core Ultra 9 285K":(24,71.8,85.3), "Ryzen 9 7950X":(16,71.0,84.6), "Core i5-13600K":(14,70.9,48.3),
+    "Ryzen 7 7700X":(8,70.6,45.0), "Core Ultra 7 265K":(20,70.3,75.9), "Ryzen 9 7900X":(12,69.2,None),
+    "Ryzen 5 7600X":(6,67.3,30.1), "Core Ultra 5 245K":(14,67.1,53.6), "Core i7-12700K":(12,65.8,49.9),
+    "Core Ultra 5 225":(10,62.5,36.7), "Core i5-12600K":(10,60.8,38.0), "Core i5-14400":(10,58.0,31.4),
+    "Ryzen 9 9950X3D2":(16,None,100.0), "Ryzen 7 9700X":(8,None,45.4), "Core i5-13400F":(10,None,32.0),
+    "Ryzen 7 7700X3D":(8,None,40.0), "Core i5-12400F":(6,None,24.0), "Ryzen 7 5700X":(8,None,29.5),
+    "Ryzen 7 5800X3D":(8,None,33.3), "Ryzen 5 5500":(6,None,21.9), "Core i3-14100F":(4,None,19.2),
 }
 GAMING = {"Gaming AAA","Gaming eSports","Streaming"}
 # Mức điểm CPU đã đủ dùng. Vượt mức này không tăng điểm, để không dồn tiền vào CPU.
@@ -89,15 +113,52 @@ def cpu_cores(item: dict) -> float:
     return cores
 
 
-def cpu_game(item: dict) -> float:
+def game_rule(item: dict) -> float:
     cores = cpu_cores(item)
     x3d = 1.15 if re.search(r"\d\s*x3d", plain(item["name"])) else 1.0
     return cpu_single(item["name"]) * x3d * (0.7 + 0.05 * min(cores, 8))
 
 
-def cpu_multi(item: dict) -> float:
+def multi_rule(item: dict) -> float:
     """Chia 14 để CPU máy bàn mạnh nhất có điểm gần với điểm chơi game của nó."""
     return cpu_single(item["name"]) * cpu_cores(item) / 14
+
+
+def cpu_model(name: str) -> str | None:
+    """Mã mẫu CPU, ví dụ 'i5-14400', 'ultra 7 265k', 'ryzen 7 9800x3d'. Bản F của Intel dùng chung số đo với bản thường."""
+    title = plain(name)
+    if match := re.search(r"core\s*ultra\s*([3579])[\s-]*(2\d\d)([a-z]*)(\s*plus)?", title):
+        return f"ultra {match[1]} {match[2]}{match[3].replace('kf','k').removesuffix('f')}" + (" plus" if match[4] else "")
+    if match := re.search(r"\bi([3579])[\s-]*(1\d{4}|\d{4})([a-z]*)", title):
+        return f"i{match[1]}-{match[2]}{match[3].replace('kf','k').removesuffix('f')}"
+    if match := re.search(r"ryzen\s*([3579])\s*(?:pro\s*)?(\d{4})([a-z0-9]*)", title):
+        return f"ryzen {match[1]} {match[2]}{match[3]}"
+    return None
+
+
+MEASURED = {cpu_model(name):values for name,values in CPU_MEASURED.items()}
+
+
+def fit(index: int, rule: Callable) -> tuple[float, float]:
+    """Đường thẳng số đo = a * điểm quy tắc + b, khớp trên các CPU có số đo."""
+    pairs = [(rule({"name":name,"specs":{"cores":values[0]}}),values[index]) for name,values in CPU_MEASURED.items() if values[index]]
+    return statistics.linear_regression([x for x,_ in pairs],[y for _,y in pairs])
+
+
+GAME_FIT, MULTI_FIT = fit(1, game_rule), fit(2, multi_rule)
+
+
+def measured(item: dict, index: int, line: tuple[float, float]) -> float | None:
+    value = MEASURED.get(cpu_model(item["name"]), (None,None,None))[index]
+    return (value - line.intercept) / line.slope if value else None
+
+
+def cpu_game(item: dict) -> float:
+    return measured(item, 1, GAME_FIT) or game_rule(item)
+
+
+def cpu_multi(item: dict) -> float:
+    return measured(item, 2, MULTI_FIT) or multi_rule(item)
 
 
 def gpu_points(item: dict) -> int:

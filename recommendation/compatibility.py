@@ -1,5 +1,6 @@
 """Kiểm tra quy tắc bằng thông số đã quan sát."""
 from collections.abc import Callable
+import math
 import re
 
 from .performance import cpu_family, plain
@@ -35,27 +36,39 @@ def form(value: str) -> str:
 
 
 def connectors(source: str | None, *, explicit_count:bool=False) -> dict[str,int] | None:
+    """Số đầu cấp nguồn theo loại 6, 8 (gồm 6+2) và 16 chân (12VHPWR, 12V-2x6). {} là GPU không cần nguồn phụ."""
     if not source:
         return None
-    value=source.upper().replace("×","X").replace("+ ","+")
-    tags=r"12V-2X6|12VHPWR|6\+2\s*[- ]?PIN|[68]\s*[- ]?PIN"
-    found={}
+    if re.search(r"khong\s+(?:can\s+)?(?:cap\s+)?nguon\s+phu|no\s+(?:external|additional|auxiliary)\s+power",plain(source)):
+        return {}
+    value=re.sub(r"\([^)]*\)"," ",source.replace("\u200e","")).upper().replace("×","X").replace("CHÂN","PIN").replace("+ ","+")
+    value=re.sub(r"\b([68])\s*\+\s*([68])\s*[- ]?PIN",r"\1-PIN+\2-PIN",value)
+    tags=r"12V-2X6|12VHPWR|12\+4\s*[- ]?PIN|16\s*[- ]?PIN|6\+2\s*[- ]?PIN|[68]\s*[- ]?PIN"
+    counted,loose={},{}
     for match in re.finditer(r"\b(?:(\d+)\s*[X*]\s*)?("+tags+r")(?:\s*[\)\]]?\s*[X*]\s*(\d+))?\b",value):
-        if explicit_count and not (match[1] or match[3]):
+        count=match[1] or match[3]
+        if explicit_count and not count:
             return None
-        type_="8" if "6+2" in match[2] else re.sub(r"[\s-]+","",match[2]).removesuffix("PIN")
-        found[type_]=found.get(type_,0)+int(match[1] or match[3] or 1)
-    return found or None
+        type_="16" if re.match(r"1[26]",match[2]) else "8" if match[2][0]=="8" or "6+2" in match[2] else "6"
+        found=counted if count else loose
+        found[type_]=found.get(type_,0)+int(count or 1)
+    # Một đầu cắm thường được ghi hai lần, ví dụ "1x 16-pin ... 12V-2x6". Số ghi rõ được ưu tiên.
+    return {**loose,**counted} or None
 
 
-def connector_fit(required:dict,available:dict) -> bool:
-    if any(value>available.get(key,0) for key,value in required.items() if key not in {"6","8"}):
-        return False
-    connectors_8=available.get("8",0)-required.get("8",0)
-    return connectors_8>=0 and available.get("6",0)+connectors_8>=required.get("6",0)
+def adapter_plugs(required:dict,available:dict,watts:int|None=None) -> int:
+    """GPU 16 chân đi kèm cáp chuyển từ đầu 8 chân. Mỗi đầu 8 chân cấp 150 W theo chuẩn PCIe.
+    Không rõ công suất GPU thì tính 600 W, mức cao nhất của đầu 16 chân."""
+    short=max(0,required.get("16",0)-available.get("16",0))
+    return short and short*math.ceil((watts or 600)/required["16"]/150)
 
 
-def pair_checks(left: str, a: dict, right: str, b: dict, count: int = 1) -> list[dict]:
+def connector_fit(required:dict,available:dict,watts:int|None=None) -> bool:
+    spare_8=available.get("8",0)-required.get("8",0)-max(0,required.get("6",0)-available.get("6",0))
+    return spare_8>=0 and spare_8>=adapter_plugs(required,available,watts)
+
+
+def pair_checks(left: str, a: dict, right: str, b: dict, count: int = 1, gpu_w: int | None = None) -> list[dict]:
     pair = (left,right)
     if pair == ("cpu","mainboard"):
         return [make_rule("socket","Socket CPU và bo mạch chủ",a.get("socket"),b.get("socket"),
@@ -90,22 +103,35 @@ def pair_checks(left: str, a: dict, right: str, b: dict, count: int = 1) -> list
                   "Cửa hàng chưa ghi chiều dài GPU hoặc chiều dài GPU tối đa của vỏ. Hãy so trên trang nhà sản xuất.")]
     if pair == ("gpu","psu"):
         need = a.get("power_connectors")
-        return [make_rule("gpu_power","Đầu cấp nguồn GPU",connectors(need),
-                          connectors(b.get("gpu_connectors"),explicit_count=True),connector_fit,
-                          "Chưa có đủ đầu cấp nguồn GPU theo cấu hình đầu cắm đã ghi nhận.",
-                          "Cửa hàng chưa ghi số đầu cấp nguồn PCIe của bộ nguồn."+(f" GPU cần: {need}." if need else ""))]
+        required, available = connectors(need), connectors(b.get("gpu_connectors"),explicit_count=True)
+        if required == {}:
+            return [{"key":"gpu_power","label":"Đầu cấp nguồn GPU","status":"compatible","message":"GPU không cần đầu cấp nguồn phụ."}]
+        rule = make_rule("gpu_power","Đầu cấp nguồn GPU",required,available,lambda x,y:connector_fit(x,y,gpu_w),
+                         "Chưa có đủ đầu cấp nguồn GPU theo cấu hình đầu cắm đã ghi nhận.",
+                         "Cửa hàng chưa ghi số đầu cấp nguồn PCIe của bộ nguồn."+(f" GPU cần: {need}." if need else ""))
+        if rule["status"]=="compatible" and (plugs := adapter_plugs(required,available,gpu_w)):
+            rule["message"] = f"Bộ nguồn không có đầu 16 chân. Dùng cáp chuyển đi kèm GPU, cắm vào {plugs} đầu 8 chân."
+        return [rule]
     if pair == ("psu","case"):
         if not b.get("psu_forms") and a.get("form_factor")=="ATX" and b.get("case_size") in {"mid","full"}:
             form_rule = {"key":"psu_case","label":"Kích thước bộ nguồn và vỏ","status":"compatible",
                          "message":"Vỏ Mid/Full Tower dùng bộ nguồn ATX tiêu chuẩn."}
+        elif not b.get("psu_forms") and a.get("form_factor")=="ATX" and "ATX" in (b.get("supported_form_factors") or []):
+            form_rule = {"key":"psu_case","label":"Kích thước bộ nguồn và vỏ","status":"compatible",
+                         "message":"Vỏ nhận bo mạch ATX nên theo chuẩn ATX có chỗ cho bộ nguồn ATX."}
         else:
             form_rule = make_rule("psu_case","Kích thước bộ nguồn và vỏ",a.get("form_factor"),b.get("psu_forms"),
                            lambda kind,forms:kind in forms,"Vỏ máy không hỗ trợ chuẩn bộ nguồn này.",
                            "Cửa hàng chưa ghi chuẩn bộ nguồn hoặc cỡ vỏ máy.")
-        return [make_rule("psu_length","Khoảng trống bộ nguồn",a.get("length_mm"),b.get("psu_max_mm"),
+        length_rule = make_rule("psu_length","Khoảng trống bộ nguồn",a.get("length_mm"),b.get("psu_max_mm"),
                            lambda length,limit:length<=limit,"Bộ nguồn dài hơn khoảng trống của vỏ.",
-                           "Cửa hàng chưa ghi chiều dài bộ nguồn. Bộ nguồn ATX dài trên 180 mm nên kiểm tra với vỏ."),
-                form_rule]
+                           "Cửa hàng chưa ghi chiều dài bộ nguồn. Bộ nguồn ATX dài trên 180 mm nên kiểm tra với vỏ.")
+        # Chuẩn ATX quy định bộ nguồn sâu 140 mm, nên vỏ nhận nguồn ATX luôn có đủ chỗ cho bộ nguồn dài 140 mm.
+        if (length_rule["status"]=="unknown" and form_rule["status"]=="compatible" and a.get("form_factor")=="ATX"
+                and a.get("length_mm") and a["length_mm"]<=140):
+            length_rule = {"key":"psu_length","label":"Khoảng trống bộ nguồn","status":"compatible",
+                           "message":"Bộ nguồn dài 140 mm, đúng kích thước chuẩn ATX mà vỏ hỗ trợ."}
+        return [length_rule,form_rule]
     if pair == ("cpu","cooler"):
         return [make_rule("cooler_socket","Socket tản nhiệt",a.get("socket"),b.get("sockets"),lambda x,y:x in y,
                   "Danh sách socket của tản nhiệt không có socket CPU này.")]
@@ -113,11 +139,20 @@ def pair_checks(left: str, a: dict, right: str, b: dict, count: int = 1) -> list
         radiator = a.get("radiator_mm")
         if radiator:
             slots = [int(x) for x in re.findall(r"\b(\d{3})\s*(?:mm)?\b", b.get("radiator_support",""))]
-            return [make_rule("radiator","Kích thước radiator",radiator,slots or None,lambda x,y:x in y,
+            # Vị trí ghi "lên đến 360 mm" cũng lắp được radiator 240 hoặc 120 mm cùng cỡ quạt 120 mm. Tương tự với quạt 140 mm.
+            fan = 140 if radiator%140==0 and radiator%120 else 120
+            return [make_rule("radiator","Kích thước radiator",radiator,slots or None,
+                       lambda x,y:any(size>=x and size%fan==0 for size in y),
                        "Không có vị trí lắp radiator cỡ này trong thông số vỏ máy.")]
-        return [make_rule("cooler_height","Chiều cao tản nhiệt",a.get("height_mm"),b.get("cooler_max_mm"),
+        rule = make_rule("cooler_height","Chiều cao tản nhiệt",a.get("height_mm"),b.get("cooler_max_mm"),
                   lambda x,y:x<=y,"Tản nhiệt vượt chiều cao hỗ trợ của vỏ máy.",
-                  "Cửa hàng chưa ghi chiều cao tản nhiệt hoặc giới hạn của vỏ. Hãy so trên trang nhà sản xuất.")]
+                  "Cửa hàng chưa ghi chiều cao tản nhiệt hoặc giới hạn của vỏ. Hãy so trên trang nhà sản xuất.")
+        # Chiều cao không vượt cạnh lớn nhất của tản nhiệt, dù cửa hàng ghi kích thước theo thứ tự nào.
+        bound, limit = a.get("height_max_mm"), b.get("cooler_max_mm")
+        if rule["status"]=="unknown" and bound and limit and bound<=limit:
+            rule = {"key":"cooler_height","label":"Chiều cao tản nhiệt","status":"compatible",
+                    "message":f"Cạnh lớn nhất của tản nhiệt là {bound} mm, không vượt chiều cao {limit} mm mà vỏ hỗ trợ."}
+        return [rule]
     if left == "mainboard" and right in {"ssd","hdd"}:
         interface = b.get("interface")
         slots = a.get("m2_slots") if interface=="nvme" else a.get("sata_ports") if interface=="sata" else None
@@ -127,6 +162,18 @@ def pair_checks(left: str, a: dict, right: str, b: dict, count: int = 1) -> list
 
 PAIRS = (("cpu","mainboard"),("mainboard","ram"),("mainboard","case"),("gpu","case"),("gpu","psu"),("psu","case"),
          ("cpu","cooler"),("cooler","case"),("mainboard","ssd"),("mainboard","hdd"))
+# Thông số mà các quy tắc tương thích cần đến, ngoài socket và chuẩn RAM.
+RULE_FIELDS = {"mainboard":("form_factor","ram_slots","max_ram_gb","m2_slots","sata_ports"),"ram":("modules",),
+               "gpu":("length_mm","power_connectors"),"psu":("form_factor","length_mm","gpu_connectors"),
+               "case":("supported_form_factors","case_size","gpu_max_mm","cooler_max_mm","psu_max_mm"),
+               "cooler":("height_mm","height_max_mm","radiator_mm")}
+
+
+def evidence(item: dict) -> int:
+    """Số thông số cần cho quy tắc mà linh kiện có ghi. Đầu cấp nguồn GPU chỉ tính khi đọc được."""
+    specs = item["specs"]
+    return sum(specs.get(key) is not None and (key!="power_connectors" or connectors(specs[key]) is not None)
+               for key in RULE_FIELDS.get(item["category"],()))
 
 
 def bios_rule(cpu: dict, board: dict) -> dict:
@@ -161,7 +208,8 @@ def evaluate(items: list[dict], budget: int | None) -> dict:
     checks = []
     for left,right in PAIRS:
         if left in by_category and right in by_category:
-            checks.extend(pair_checks(left,desktop_specs(by_category[left]),right,desktop_specs(by_category[right]),by_category[right]["quantity"]))
+            checks.extend(pair_checks(left,desktop_specs(by_category[left]),right,desktop_specs(by_category[right]),by_category[right]["quantity"],
+                                      gpu_watts(by_category[left]) if left=="gpu" else None))
             if (left,right)==("cpu","mainboard") and checks[-1]["status"]=="compatible":
                 checks.append(bios_rule(by_category["cpu"],by_category["mainboard"]))
     power = None
