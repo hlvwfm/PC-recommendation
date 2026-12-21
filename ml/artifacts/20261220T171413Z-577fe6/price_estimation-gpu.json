@@ -1,0 +1,158 @@
+{
+  "task": "price_estimation:gpu",
+  "name": "XGBoost",
+  "version": "20261220T171413Z-577fe6",
+  "data_mode": "live",
+  "metrics": {
+    "Linear Regression": {
+      "validation": {
+        "mae": 9398792.07,
+        "rmse": 17417010.15,
+        "smape": 35.57,
+        "r2": 0.683
+      },
+      "training_seconds": 0.01441,
+      "inference_ms_per_row": 0.01092,
+      "hyperparameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "positive": false
+      }
+    },
+    "Random Forest": {
+      "validation": {
+        "mae": 7931287.22,
+        "rmse": 12485864.49,
+        "smape": 31.3,
+        "r2": 0.83709
+      },
+      "training_seconds": 0.19735,
+      "inference_ms_per_row": 0.09097,
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 10,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "XGBoost": {
+      "validation": {
+        "mae": 6964245.0,
+        "rmse": 10676903.0,
+        "smape": 30.17,
+        "r2": 0.88088
+      },
+      "training_seconds": 0.0427,
+      "inference_ms_per_row": 0.01426,
+      "hyperparameters": {
+        "objective": "reg:squarederror",
+        "enable_categorical": false,
+        "learning_rate": 0.06,
+        "max_depth": 4,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "random_state": 42
+      },
+      "test": {
+        "mae": 10686757.0,
+        "rmse": 15987368.0,
+        "smape": 44.7,
+        "r2": 0.8381
+      }
+    },
+    "LightGBM": {
+      "validation": {
+        "mae": 11180619.75,
+        "rmse": 21926902.18,
+        "smape": 35.06,
+        "r2": 0.49759
+      },
+      "training_seconds": 0.04087,
+      "inference_ms_per_row": 0.01541,
+      "hyperparameters": {
+        "boosting_type": "gbdt",
+        "colsample_bytree": 1.0,
+        "importance_type": "split",
+        "learning_rate": 0.1,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "num_leaves": 16,
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbosity": -1
+      }
+    },
+    "CatBoost": {
+      "validation": {
+        "mae": 7320033.78,
+        "rmse": 11285840.28,
+        "smape": 30.28,
+        "r2": 0.8669
+      },
+      "training_seconds": 0.10003,
+      "inference_ms_per_row": 0.02302,
+      "hyperparameters": {
+        "iterations": 100,
+        "depth": 4,
+        "loss_function": "RMSE",
+        "thread_count": 2,
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false
+      }
+    }
+  },
+  "training_date": "2026-12-20T17:14:17.485208+00:00",
+  "rows": {
+    "train": 1276,
+    "validation": 504,
+    "test": 171
+  },
+  "grouping": "GroupShuffleSplit theo model, fallback tên chuẩn hóa",
+  "feature_schema": [
+    "vram_gb",
+    "tdp_w",
+    "length_mm",
+    "brand"
+  ],
+  "preprocessor": "Điền median thông số trong tập train và one-hot thương hiệu, huấn luyện log(1+giá)",
+  "baseline_test": {
+    "mae": 17018415.2,
+    "rmse": 41728832.13,
+    "smape": 60.29,
+    "r2": -0.10298
+  },
+  "feature_importance": {
+    "vram_gb": 10984186.5,
+    "tdp_w": 0.0,
+    "length_mm": -181489.75,
+    "brand": 882538.5
+  },
+  "artifact": "ml/artifacts/20261220T171413Z-577fe6/gpu-price.joblib",
+  "checksum": "809941f91676c99061a017c6304b9f45f2360d5598c0c6569616802935580652",
+  "figure": "reports/figures/20261220T171413Z-577fe6/gpu-regression.png",
+  "quality_pass": true,
+  "dataset_version": "e93b40b19508c33c45bd46d5000668cc1a53cf46802b2141a4f82052b935f02a",
+  "source_exclusions": [
+    "gearvn"
+  ]
+}

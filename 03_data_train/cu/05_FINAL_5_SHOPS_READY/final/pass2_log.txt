@@ -1,0 +1,71 @@
+
+═══ GPU (pass 2) ═══
+  Xóa 6 dòng không phải GPU (RAM/Laptop/... lọt file)
+  gpu_chipset: vá 220 null từ product_name → còn 12
+  tdp_watt: vá 258 null → còn 102
+  length_mm: vá 498 null → còn 159
+  ✓ FINAL_GPU.csv — 1340 dòng
+
+═══ LAPTOP (pass 2) ═══
+  ram_capacity: vá 2598 null/0 → còn 1825
+  storage_capacity: vá 1367 null/0 → còn 831
+  ✓ FINAL_LAPTOP.csv — 3340 dòng
+
+═══ MAINBOARD (pass 2) ═══
+  chipset: vá 365 null → còn 209
+  form_factor: chuẩn hóa (ATX/Micro-ATX/Mini-ITX/E-ATX)
+  ✓ FINAL_MAINBOARD.csv — 1586 dòng
+
+═══ CPU (pass 2) ═══
+  socket: vá 70 null → còn 23
+  base_boost_clock: vá 282 null → còn 39
+  ✓ FINAL_CPU.csv — 603 dòng
+
+═══ RAM (pass 2) ═══
+  ram_type: chuẩn hóa (DDR4/DDR5/...) → còn 460 null
+  capacity: vá 377 null → còn 2
+  speed_mhz: vá 407 null → còn 36
+  ✓ FINAL_RAM.csv — 1478 dòng
+
+═══ STORAGE (pass 2) ═══
+  capacity: vá 269 null → còn 44
+  form_factor: chuẩn hóa (M.2 2280 / 2.5" / 3.5")
+  ✓ FINAL_STORAGE.csv — 1344 dòng
+
+═══ MONITOR (pass 2) ═══
+  refresh_rate: vá 252 null → còn 21
+  screen_size: vá 785 null → còn 785
+  panel_type: chuẩn hóa (IPS/VA/TN/OLED)
+  ✓ FINAL_MONITOR.csv — 2840 dòng
+
+═══ PSU (pass 2) ═══
+  wattage: vá 8 null → còn 2
+  form_factor: chuẩn hóa (ATX/SFX/TFX)
+  ✓ FINAL_PSU.csv — 302 dòng
+
+═══ CASE (pass 2) ═══
+  case_type: chuẩn hóa (Mid/Full/Mini/Micro Tower)
+  ✓ FINAL_CASE.csv — 706 dòng
+
+═══ PC_BUILD (pass 2) ═══
+  ram_capacity: vá thêm 329 null → còn 327
+  ✓ FINAL_PC_BUILD.csv — 790 dòng
+
+═══ COOLING (pass 2) ═══
+  ✓ FINAL_COOLING.csv — 141 dòng
+
+
+============================================================
+HOÀN TẤT PASS 2
+============================================================
+  FINAL_CASE.csv                     706 dòng × 17 cột  |  null: 18.2%
+  FINAL_COOLING.csv                  141 dòng × 15 cột  |  null: 24.0%
+  FINAL_CPU.csv                      603 dòng × 16 cột  |  null: 17.1%
+  FINAL_GPU.csv                     1340 dòng × 17 cột  |  null: 17.7%
+  FINAL_LAPTOP.csv                  3340 dòng × 18 cột  |  null: 35.9%
+  FINAL_MAINBOARD.csv               1586 dòng × 17 cột  |  null: 22.9%
+  FINAL_MONITOR.csv                 2840 dòng × 17 cột  |  null: 28.2%
+  FINAL_PC_BUILD.csv                 790 dòng × 16 cột  |  null: 32.7%
+  FINAL_PSU.csv                      302 dòng × 15 cột  |  null: 28.1%
+  FINAL_RAM.csv                     1478 dòng × 16 cột  |  null: 24.8%
+  FINAL_STORAGE.csv                 1344 dòng × 16 cột  |  null: 26.3%

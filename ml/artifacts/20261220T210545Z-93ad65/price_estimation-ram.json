@@ -1,0 +1,156 @@
+{
+  "task": "price_estimation:ram",
+  "name": "CatBoost",
+  "version": "20261220T210545Z-93ad65",
+  "data_mode": "live",
+  "metrics": {
+    "Linear Regression": {
+      "validation": {
+        "mae": 132057008.5,
+        "rmse": 1118106574.83,
+        "smape": 45.62,
+        "r2": -6356.25735
+      },
+      "training_seconds": 0.00935,
+      "inference_ms_per_row": 0.05761,
+      "hyperparameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "positive": false
+      }
+    },
+    "Random Forest": {
+      "validation": {
+        "mae": 3657022.58,
+        "rmse": 8235388.84,
+        "smape": 28.55,
+        "r2": 0.65512
+      },
+      "training_seconds": 0.12942,
+      "inference_ms_per_row": 0.37403,
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 10,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "XGBoost": {
+      "validation": {
+        "mae": 3441380.5,
+        "rmse": 7701512.5,
+        "smape": 27.45,
+        "r2": 0.69838
+      },
+      "training_seconds": 0.02378,
+      "inference_ms_per_row": 0.06474,
+      "hyperparameters": {
+        "objective": "reg:squarederror",
+        "enable_categorical": false,
+        "learning_rate": 0.06,
+        "max_depth": 4,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "random_state": 42
+      }
+    },
+    "LightGBM": {
+      "validation": {
+        "mae": 4307786.45,
+        "rmse": 11198323.06,
+        "smape": 32.74,
+        "r2": 0.36231
+      },
+      "training_seconds": 0.01657,
+      "inference_ms_per_row": 0.06585,
+      "hyperparameters": {
+        "boosting_type": "gbdt",
+        "colsample_bytree": 1.0,
+        "importance_type": "split",
+        "learning_rate": 0.1,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "num_leaves": 16,
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbosity": -1
+      }
+    },
+    "CatBoost": {
+      "validation": {
+        "mae": 3159175.36,
+        "rmse": 7028946.53,
+        "smape": 26.39,
+        "r2": 0.74876
+      },
+      "training_seconds": 0.0523,
+      "inference_ms_per_row": 0.0894,
+      "hyperparameters": {
+        "iterations": 100,
+        "depth": 4,
+        "loss_function": "RMSE",
+        "thread_count": 2,
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false
+      },
+      "test": {
+        "mae": 4036075.33,
+        "rmse": 7565636.01,
+        "smape": 34.17,
+        "r2": 0.76563
+      }
+    }
+  },
+  "training_date": "2026-12-20T21:05:49.885586+00:00",
+  "rows": {
+    "train": 342,
+    "validation": 77,
+    "test": 74
+  },
+  "grouping": "GroupShuffleSplit theo model, fallback tên chuẩn hóa",
+  "feature_schema": [
+    "capacity_gb",
+    "modules",
+    "brand"
+  ],
+  "preprocessor": "Điền median thông số trong tập train và one-hot thương hiệu, huấn luyện log(1+giá)",
+  "baseline_test": {
+    "mae": 10625310.81,
+    "rmse": 17315784.52,
+    "smape": 79.6,
+    "r2": -0.2277
+  },
+  "feature_importance": {
+    "capacity_gb": 11509950.78,
+    "modules": 19598.71,
+    "brand": 2499009.47
+  },
+  "artifact": "ml/artifacts/20261220T210545Z-93ad65/ram-price.joblib",
+  "checksum": "7c39aad393a3b36ace625235ae6c57b3c770d1d49283c0e07ed9477037ba2e1e",
+  "figure": "reports/figures/20261220T210545Z-93ad65/ram-regression.png",
+  "quality_pass": true,
+  "dataset_version": "dbe6671a53332c95bb5fd3d25e3bbee37b0e64192ff669b54b9098a5d615880c",
+  "source_exclusions": [
+    "gearvn"
+  ]
+}

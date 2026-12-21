@@ -1,0 +1,65 @@
+{
+  "task": "clustering:cpu",
+  "name": "K-Means",
+  "version": "20261220T171413Z-577fe6",
+  "data_mode": "live",
+  "training_date": "2026-12-20T17:14:16.354240+00:00",
+  "feature_schema": [
+    "price",
+    "cores",
+    "tdp_w"
+  ],
+  "rows": 630,
+  "metrics": {
+    "2": {
+      "silhouette": 0.79925,
+      "inertia": 1079.28
+    },
+    "3": {
+      "silhouette": 0.81478,
+      "inertia": 717.53
+    },
+    "4": {
+      "silhouette": 0.70565,
+      "inertia": 533.57
+    },
+    "5": {
+      "silhouette": 0.73169,
+      "inertia": 307.6
+    },
+    "6": {
+      "silhouette": 0.59286,
+      "inertia": 199.08
+    }
+  },
+  "hyperparameters": {
+    "selected_k": 3,
+    "n_init": 10
+  },
+  "preprocessor": "Điền median và StandardScaler",
+  "profiles": [
+    {
+      "id": 0,
+      "count": 593,
+      "average_price": 9962435
+    },
+    {
+      "id": 1,
+      "count": 31,
+      "average_price": 157421419
+    },
+    {
+      "id": 2,
+      "count": 6,
+      "average_price": 13141500
+    }
+  ],
+  "artifact": "ml/artifacts/20261220T171413Z-577fe6/cpu-clusters.joblib",
+  "checksum": "036e7353628e29d57788a2e3a494e3f529f14f05860794b8c34c97d1f233eda8",
+  "figure": "reports/figures/20261220T171413Z-577fe6/cpu-clustering.png",
+  "quality_pass": true,
+  "dataset_version": "e93b40b19508c33c45bd46d5000668cc1a53cf46802b2141a4f82052b935f02a",
+  "source_exclusions": [
+    "gearvn"
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "task": "price_estimation:ssd",
+  "name": "CatBoost",
+  "version": "20261202T084330Z-2db08c",
+  "data_mode": "live",
+  "metrics": {
+    "Linear Regression": {
+      "validation": {
+        "mae": 3124218.84,
+        "rmse": 10883153.38,
+        "smape": 53.28,
+        "r2": 0.34145
+      },
+      "training_seconds": 0.00777,
+      "inference_ms_per_row": 0.02962,
+      "hyperparameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "positive": false
+      }
+    },
+    "Random Forest": {
+      "validation": {
+        "mae": 2956844.3,
+        "rmse": 11260871.8,
+        "smape": 44.71,
+        "r2": 0.29494
+      },
+      "training_seconds": 0.10407,
+      "inference_ms_per_row": 0.14324,
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 10,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "XGBoost": {
+      "validation": {
+        "mae": 2989482.5,
+        "rmse": 11912767.0,
+        "smape": 44.28,
+        "r2": 0.21095
+      },
+      "training_seconds": 0.02532,
+      "inference_ms_per_row": 0.02763,
+      "hyperparameters": {
+        "objective": "reg:squarederror",
+        "enable_categorical": false,
+        "learning_rate": 0.06,
+        "max_depth": 4,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "random_state": 42
+      }
+    },
+    "LightGBM": {
+      "validation": {
+        "mae": 3060998.14,
+        "rmse": 11936056.21,
+        "smape": 45.03,
+        "r2": 0.20786
+      },
+      "training_seconds": 0.0195,
+      "inference_ms_per_row": 0.02401,
+      "hyperparameters": {
+        "boosting_type": "gbdt",
+        "colsample_bytree": 1.0,
+        "importance_type": "split",
+        "learning_rate": 0.1,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "num_leaves": 16,
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbosity": -1
+      }
+    },
+    "CatBoost": {
+      "validation": {
+        "mae": 2858528.93,
+        "rmse": 11585385.81,
+        "smape": 42.41,
+        "r2": 0.25372
+      },
+      "training_seconds": 0.04991,
+      "inference_ms_per_row": 0.03484,
+      "hyperparameters": {
+        "iterations": 100,
+        "depth": 4,
+        "loss_function": "RMSE",
+        "thread_count": 2,
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false
+      },
+      "test": {
+        "mae": 2105883.48,
+        "rmse": 5705426.19,
+        "smape": 39.19,
+        "r2": 0.37828
+      }
+    }
+  },
+  "training_date": "2026-12-02T08:43:37.975216+00:00",
+  "rows": {
+    "train": 887,
+    "validation": 185,
+    "test": 208
+  },
+  "grouping": "GroupShuffleSplit theo model, fallback tên chuẩn hóa",
+  "feature_schema": [
+    "capacity_gb",
+    "brand"
+  ],
+  "preprocessor": "Điền median thông số trong tập train và one-hot thương hiệu, huấn luyện log(1+giá)",
+  "baseline_test": {
+    "mae": 3265750.0,
+    "rmse": 7453311.41,
+    "smape": 68.51,
+    "r2": -0.061
+  },
+  "feature_importance": {
+    "capacity_gb": 2342667.33,
+    "brand": 249499.11
+  },
+  "artifact": "ml/artifacts/20261202T084330Z-2db08c/ssd-price.joblib",
+  "checksum": "d081da76b8ae8bc48170c681e6808664b4a2ef1bec322e4b103ebc1dda23fee2",
+  "figure": "reports/figures/20261202T084330Z-2db08c/ssd-regression.png",
+  "quality_pass": true,
+  "dataset_version": "c05fd8a4335a4de9aad57372b5f32523d76d237a1bb0be7b873acc5747c21790"
+}

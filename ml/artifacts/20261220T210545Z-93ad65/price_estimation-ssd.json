@@ -1,0 +1,154 @@
+{
+  "task": "price_estimation:ssd",
+  "name": "CatBoost",
+  "version": "20261220T210545Z-93ad65",
+  "data_mode": "live",
+  "metrics": {
+    "Linear Regression": {
+      "validation": {
+        "mae": 35851869.13,
+        "rmse": 153100904.32,
+        "smape": 55.28,
+        "r2": -101.47543
+      },
+      "training_seconds": 0.00856,
+      "inference_ms_per_row": 0.10441,
+      "hyperparameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "positive": false
+      }
+    },
+    "Random Forest": {
+      "validation": {
+        "mae": 3455375.25,
+        "rmse": 8757386.64,
+        "smape": 27.68,
+        "r2": 0.66472
+      },
+      "training_seconds": 0.13456,
+      "inference_ms_per_row": 0.71636,
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 10,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "XGBoost": {
+      "validation": {
+        "mae": 3403654.75,
+        "rmse": 8408248.0,
+        "smape": 29.73,
+        "r2": 0.69092
+      },
+      "training_seconds": 0.02313,
+      "inference_ms_per_row": 0.11993,
+      "hyperparameters": {
+        "objective": "reg:squarederror",
+        "enable_categorical": false,
+        "learning_rate": 0.06,
+        "max_depth": 4,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "random_state": 42
+      }
+    },
+    "LightGBM": {
+      "validation": {
+        "mae": 4452839.51,
+        "rmse": 13238839.53,
+        "smape": 35.21,
+        "r2": 0.23376
+      },
+      "training_seconds": 0.01423,
+      "inference_ms_per_row": 0.11191,
+      "hyperparameters": {
+        "boosting_type": "gbdt",
+        "colsample_bytree": 1.0,
+        "importance_type": "split",
+        "learning_rate": 0.1,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "num_leaves": 16,
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbosity": -1
+      }
+    },
+    "CatBoost": {
+      "validation": {
+        "mae": 3245514.23,
+        "rmse": 7866988.68,
+        "smape": 27.85,
+        "r2": 0.72943
+      },
+      "training_seconds": 0.05307,
+      "inference_ms_per_row": 0.28573,
+      "hyperparameters": {
+        "iterations": 100,
+        "depth": 4,
+        "loss_function": "RMSE",
+        "thread_count": 2,
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false
+      },
+      "test": {
+        "mae": 1029249.92,
+        "rmse": 1831819.65,
+        "smape": 20.05,
+        "r2": 0.9149
+      }
+    }
+  },
+  "training_date": "2026-12-20T21:05:50.590288+00:00",
+  "rows": {
+    "train": 194,
+    "validation": 42,
+    "test": 47
+  },
+  "grouping": "GroupShuffleSplit theo model, fallback tên chuẩn hóa",
+  "feature_schema": [
+    "capacity_gb",
+    "brand"
+  ],
+  "preprocessor": "Điền median thông số trong tập train và one-hot thương hiệu, huấn luyện log(1+giá)",
+  "baseline_test": {
+    "mae": 3236595.74,
+    "rmse": 6406261.71,
+    "smape": 58.43,
+    "r2": -0.04086
+  },
+  "feature_importance": {
+    "capacity_gb": 3589149.57,
+    "brand": 577564.86
+  },
+  "artifact": "ml/artifacts/20261220T210545Z-93ad65/ssd-price.joblib",
+  "checksum": "4f1e125ab2fc694d51f8d3a2e3050c892f00288b85d2f728ec611cc6d1a7b4a3",
+  "figure": "reports/figures/20261220T210545Z-93ad65/ssd-regression.png",
+  "quality_pass": true,
+  "dataset_version": "dbe6671a53332c95bb5fd3d25e3bbee37b0e64192ff669b54b9098a5d615880c",
+  "source_exclusions": [
+    "gearvn"
+  ]
+}

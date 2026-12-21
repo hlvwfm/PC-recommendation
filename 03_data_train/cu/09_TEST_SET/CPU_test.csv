@@ -1,0 +1,126 @@
+﻿product_url,shop_name,main_category,sub_category,product_name,price,ram_gb,ssd_gb,socket,cores_threads,base_boost_clock,cache,tdp_watt,max_ram_speed,igpu,category,brand,sku
+https://memoryzone.com.vn/cpu-amd-ryzen-7-5800x3d-3-4ghz-8-cores-16-threads-100mb-100-100000651wof,MemoryZone,Unknown,Unknown,CPU AMD Ryzen 7 5800X3D 3.4GHz 8 cores 16 threads 100MB 100-100000651WOF,8590000.0,0.0,0.0,AM4,8.0,Unknown,L1: 512KB L2: 4MB L3: 96MB,105.0,4.0,Unknown,Component,AMD,100-100000651WOF
+https://nguyencongpc.vn/cpu-amd-athlon-3000g,NguyenCongPC,COMPONENT,CPU,Bộ Vi Xử Lý AMD Athlon 3000G Tray ( 3.5GHz / 2 Nhân 4 Luồng / 5MB / AM4),800000.0,0.0,0.0,AM4,Unknown,Unknown,5.0,35.0,2667.0,Unknown,CPU,Unknown,Unknown
+https://phongvu.vn/cpu-intel-core-i3-14100--s231204438,PhongVu,Unknown,Unknown,CPU Intel Core i3-14100 (4 nhân 8 luồng - Boost to 4.7 GHz - 12MB - 1700),4390000.0,0.0,0.0,1700,4.0,"- Tần số Turbo tối đa 4.7 GHz
+- Tốc độ Turbo tối đa của P-core 4.7 GHz
+- Tốc độ cơ bản của P-core 3.5 GHz",12MB,60.0,5.0,Intel® UHD Graphics 730,Component,Intel,231204438.0
+https://nguyencongpc.vn/cpu-intel-xeon-platinum-8269cy-25ghz-turbo-up-to-38ghz-26-nhan-52-luong-5575mb-cache,NguyenCongPC,COMPONENT,CPU,"CPU Intel Xeon Platinum 8269CY (2.5GHz Turbo Up To 3.8GHz, 26 Nhân 52 Luồng, 55.75MB Cache)",39900000.0,0.0,0.0,Unknown,Unknown,2.5ghz/3.8ghz,75.0,65.0,2400.0,Unknown,CPU,Unknown,Unknown
+https://memoryzone.com.vn/cpu-amd-ryzen-5-5600x-3-7ghz-6-cores-12-threads-32mb-100-100000065box,MemoryZone,Unknown,Unknown,CPU AMD Ryzen 5 5600X 3.7GHz 6 cores 12 threads 32MB 100-100000065BOX,3190000.0,0.0,0.0,AM4,6.0,Unknown,L2: 3MB L3: 32MB,65.0,4.0,Unknown,Component,AMD,100-100000065BOX
+https://memoryzone.com.vn/cpu-amd-ryzen-threadripper-pro-7995wx-2-5ghz-96-cores-192-threads-384mb-100-100000884wof,MemoryZone,Unknown,Unknown,CPU AMD Ryzen Threadripper Pro 7995WX 2.5GHz 96 cores 192 threads 384MB 100-100000884WOF,288000000.0,0.0,0.0,STR5,96.0,Unknown,L1: 6MB L2: 96MB L3: 384MB,350.0,5.0,Unknown,Component,AMD,100-100000884WOF
+https://phongvu.vn/cpu-intel-core-ultra-5-245--s250116205,PhongVu,Unknown,Unknown,CPU Intel Core Ultra 5-245 (14 nhân 14 luồng - Boost tối đa 5.1 GHz - 24MB - 1851),8190000.0,0.0,0.0,1851,14.0,"- Tần số Turbo tối đa 5.1 GHz
+- Tốc độ Turbo tối đa của P-core 5.1 GHz
+- Tốc độ Turbo tối đa của E-core 4.5 GHz
+- Tốc độ cơ bản của P-core 3.5 GHz
+- Tốc độ cơ bản của E-core 3.0 GHz",24MB,65.0,5.0,Unknown,Component,Intel,250116205.0
+https://nguyencongpc.vn/cpu-intel-xeon-e5-2680-v3,NguyenCongPC,COMPONENT,CPU,"CPU Intel Xeon E5-2680v3 (2.5GHz Turbo Up To 3.3GHz, 12 Nhân 24 Luồng, 30MB Cache, LGA 2011)",390000.0,0.0,0.0,LGA2011,Unknown,Unknown,30.0,65.0,1600.0,Unknown,CPU,Unknown,Unknown
+https://phongvu.vn/cpu-amd-ryzen-9-5950x-3-40-ghz-boost-to-4-90-ghz--s201100011,PhongVu,Unknown,Unknown,CPU AMD Ryzen 9 5950X (16 nhân 32 luồng - Boost to 4.9 GHz - 64MB - AM4),10600000.0,0.0,0.0,AM4,16.0,"- Xung nhịp cơ bản: 3.4GHz
+- Xung nhịp tối đa lên tới: 4.9 GHz",64MB,105.0,4.0,Unknown,Component,AMD,201100011.0
+https://phongvu.vn/cpu-intel-core-i5-10400-comet-lake--s200500549,PhongVu,Unknown,Unknown,CPU Intel® Core™ i5-10400 Comet Lake (2.90 GHz up to 4.30 GHz/6 Nhân 12 Luồng/12MB/LGA1200),4790000.0,0.0,0.0,1200,6.0,"- Tần số Turbo tối đa 4.3 GHz
+- Tần số cơ bản của bộ xử lý 2.9 GHz",12MB,65.0,4.0,Intel® UHD Graphics 630,Component,Intel,200500549.0
+https://memoryzone.com.vn/cpu-amd-ryzen-7-8700g-up-to-5-1ghz-8-cores-16-threads-16mb-100-100001236box,MemoryZone,Unknown,Unknown,CPU AMD Ryzen 7 8700G Up to 5.1GHz 8 cores 16 threads 16MB 100-100001236BOX,7990000.0,0.0,0.0,AM5,8.0,"4.2 GHz
+Up to 5.1 GHz",16 MB,65.0,2.0,AMD Radeon 780M,Component,UNKNOWN,100-100001236BOX
+https://nguyencongpc.vn/cpu-intel-xeon-e5-2686-v4-23ghz-45mb-18-core-36-thread-socket-2011-3,NguyenCongPC,COMPONENT,CPU,CPU Intel Xeon E5 2686 V4 / 2.3GHz / 45MB / 18 Core / 36 Thread / Socket 2011-3,1490000.0,0.0,0.0,LGA2011,Unknown,Unknown,45.0,145.0,1600.0,Unknown,CPU,Unknown,Unknown
+https://phongvu.vn/cpu-intel-core-i3-13100f-4-nhan-8-luong-boost-toi-da-4-5-ghz-12mb-1700--s230100130,PhongVu,Unknown,Unknown,CPU Intel Core i3-13100F (4 nhân 8 luồng - Boost tối đa 4.5 GHz - 12MB - 1700),6559000.0,0.0,0.0,1700,4.0,"- Tần số Turbo tối đa 4.5 GHz
+- Tốc độ Turbo tối đa của P-core 4.5 GHz
+- Tốc độ cơ bản của P-core 3.4 GHz",12MB,58.0,5.0,Unknown,Component,Intel,230100130.0
+https://memoryzone.com.vn/cpu-amd-ryzen-7-9850x3d-up-to-5-6ghz-8-cores-16-threads-96mb-100-100001973wof,MemoryZone,Unknown,Unknown,CPU AMD Ryzen 7 9850X3D Up to 5.6GHz 8 cores 16 threads 96MB 100-100001973WOF,14390000.0,0.0,0.0,AM5,8.0,Up to 5.6 GHz,96 MB,120.0,2.0,AMD Radeon Graphics,Component,UNKNOWN,100-100001973WOF
+https://nguyencongpc.vn/cpu-amd-ryzen-7-5700g-8-nhan-16-luong,NguyenCongPC,COMPONENT,CPU,CPU AMD Ryzen 7 5700G (8 Nhân / 16 Luồng | 3.8GHz Boost 4.6GHz | 16MB Cache | TDP 65W),4650000.0,0.0,0.0,AM4,Unknown,Unknown,4.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-core-i9-12900f-50ghz-16-nhan-24-luong-30m-cache-alder-lake,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core I9-12900F (5.0GHz, 16 Nhân 24 Luồng, 30M Cache, Alder Lake)",11590000.0,0.0,0.0,LGA1700,Unknown,Unknown,25.0,65.0,4800.0,Unknown,CPU,Unknown,Unknown
+https://hacom.vn/cpu-intel-core-ultra-7-265kf-cpui0678,HACOM,Unknown,Unknown,"CPU Intel Core Ultra 7 265KF TRAY NEW (UP TO 5.5Ghz, 20 NHÂN 20 LUỒNG, 30MB CACHE) - Socket Intel LGA 1700/ARROW LAKE",6499000.0,0.0,0.0,LGA1851,20C / 20T,5.5 GHZ,30MB,250.0,5.0,KHÔNG,CPU,INTEL,CPUI0678
+https://nguyencongpc.vn/cpu-amd-ryzen-5-pro-4650g,NguyenCongPC,COMPONENT,CPU,"CPU AMD RYZEN 5 PRO 4650G MPK (3.7 GHZ TURBO UPTO 4.2GHZ / 11MB / 6 CORES, 12 THREADS / 65W / SOCKET AM4)",2900000.0,0.0,0.0,AM4,Unknown,Unknown,3.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-xeon-e5-2698-v3-23-ghz-36ghz-40-mb-16c32t-135-w,NguyenCongPC,COMPONENT,CPU,"CPU Intel Xeon E5 2698 V3 (2.3 GHz/ 3.6Ghz, 40 MB, 16C/32T, 135 W)",1590000.0,768.0,0.0,Unknown,Unknown,Unknown,40.0,65.0,1600.0,Unknown,CPU,Unknown,Unknown
+https://hacom.vn/cpu-intel-core-ultra-7-270k-plus-cpui0681,HACOM,Unknown,Unknown,"CPU Intel Core Ultra 7 270K Plus (Upto 5.3 GHz, 24 Nhân 16 Luồng, 40MB Cache)-Socket Intel LGA 1851/ARROW LAKE",8599000.0,0.0,0.0,1851,24C / 16T,5.4 GHZ,40MB,125.0,0.0,KHÔNG,CPU,INTEL,CPUI0681
+https://hacom.vn/cpu-amd-ryzen-7-7500x3d-cpua0321,HACOM,Unknown,Unknown,"CPU AMD Ryzen 5 7500X3D (4.0 GHz Upto 4.5 GHz / 102MB / 6 Cores, 12 Threads / Socket AM5)-(Chính hãng không vỏ hộp)",6199000.0,0.0,0.0,AM5,6C / 12T,4.0 GHZ,6 MB,65.0,5.0,KHÔNG,CPU,AMD,CPUA0321
+https://hacom.vn/cpu-intel-core-i5-13400f-tray-new,HACOM,Unknown,Unknown,"CPU Intel Core i5-13400F TRAY NEW (Up to 4.6GHz, 10 Nhân 16 Luồng, 20MB Cache, 65W) - Socket Intel LGA 1700/Raptor Lake)",3499000.0,0.0,0.0,LGA1700,10C / 16T,4.6GHZ,20 MB,154.0,4.0,KHÔNG,CPU,INTEL,CPUI0528
+https://memoryzone.com.vn/cpu-intel-core-i7-12700kf-up-to-5-0ghz-12-cores-20-threads-25mb,MemoryZone,Unknown,Unknown,CPU Intel Core i7-12700KF Up to 5.0GHz 12 cores 20 threads 25MB,10190000.0,0.0,0.0,1700,8.0,Unknown,25MB,125.0,4800.0,Unknown,Component,INTEL,i7-12700KF
+https://nguyencongpc.vn/cpu-intel-core-i7-13700,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core I7-13700 (2.10 GHz Up To 5.20 GHz, 30M 16 Nhân 24 Luồng, Socket 1700)",6990000.0,0.0,0.0,LGA1700,Unknown,Unknown,30.0,65.0,5600.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-core-i5-13600kf-350-ghz-up-to-510ghz-14-nhan-20-luong-24-mb-cache-raptor-lake-s,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core I5-13600KF (3,50 GHz, Up To 5.10GHz, 14 Nhân 20 Luồng, 24 MB Cache, Raptor Lake S)",7700000.0,128.0,0.0,LGA1700,Unknown,Unknown,24.0,181.0,5600.0,Unknown,CPU,Unknown,Unknown
+https://phongvu.vn/cpu-intel-core-i9-13900f-16-nhan-24-luong-boost-toi-da-5-1-ghz-30mb-1700--s211208137,PhongVu,Unknown,Unknown,CPU Intel Core i9 13900F (16 nhân 24 luồng - Boost tối đa 5.1 GHz - 30MB - 1700),10499000.0,0.0,0.0,1700,16.0,"- Tần số Turbo tối đa 5.1 GHz
+- Tốc độ Turbo tối đa của P-core 5.0 GHz
+- Tốc độ Turbo tối đa của E-core 3.8 GHz
+- Tốc độ cơ bản của P-core 2.4 GHz
+- Tốc độ cơ bản của E-core 1.8 GHz",30MB,65.0,5.0,Unknown,Component,Intel,211208137.0
+https://nguyencongpc.vn/cpu-amd-ryzen-5-2600-3-4-ghz,NguyenCongPC,COMPONENT,CPU,"CPU AMD Ryzen 5 2600 (3.4GHz Turbo Up To 3.9GHz, 6 Nhân 12 Luồng, 19MB Cache, Socket AM4)",1990000.0,0.0,0.0,AM4,6C/12T,Unknown,19.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://memoryzone.com.vn/cpu-intel-core-i7-12700k-up-to-5-0ghz-12-cores-20-threads-25mb,MemoryZone,Unknown,Unknown,CPU Intel Core i7-12700K Up to 5.0GHz 12 cores 20 threads 25MB,8790000.0,0.0,0.0,Unknown,8.0,Unknown,Unknown,125.0,0.0,Unknown,Component,INTEL,i7-12700K
+https://hacom.vn/cpu-amd-ryzen-threadripper-pro-9975wx-cpua0324,HACOM,Unknown,Unknown,"CPU AMD Ryzen Threadripper PRO 9975WX (4.0 GHz Upto 5.4GHz / 160MB / 32 Cores, 64 Threads Socket sTR5)",129999000.0,0.0,0.0,Unknown,32C / 64T,4.0 GHZ,32 MB,65.0,5.0,KHÔNG,CPU,AMD,CPUA0324
+https://hacom.vn/cpu-intel-core-ultra-5-225-up-to-4.9ghz-10-nhan-10-luong-20mb-cache-125w-socket-intel-lga-1851-arrow-lake,HACOM,Unknown,Unknown,"CPU Intel Core Ultra 5 225 (UP TO 4.9Ghz, 10 NHÂN 10 LUỒNG, 20MB CACHE, INTEL LGA1851)",4299000.0,0.0,0.0,1851,10C / 10T,4.9GHZ,20MB,125.0,5.0,CÓ,CPU,INTEL,CPUI0672
+https://nguyencongpc.vn/cpu-intel-core-i7-12700-up-to-480ghz-12-nhan-20-luong-25m-cache-alder-lake,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core I7-12700 (Up To 4.80GHz, 12 Nhân 20 Luồng, 25M Cache, Alder Lake)",8990000.0,0.0,0.0,LGA1700,Unknown,Unknown,25.0,125.0,3200.0,Unknown,CPU,Unknown,Unknown
+https://hacom.vn/cpu-intel-core-ultra-5-235-cpui0675,HACOM,Unknown,Unknown,"CPU Intel Core Ultra 5 235 (UP TO 5.0Ghz, 14 NHÂN 14 LUỒNG, 24MB CACHE, INTEL LGA1851)",6499000.0,0.0,0.0,LGA1851,14C / 14T,5.0GHZ,24 MB,121.0,5.0,CÓ,CPU,INTEL,CPUI0675
+https://hacom.vn/cpu-intel-xeon-e5-2686-v4-tray-cu-dep,HACOM,Unknown,Unknown,"CPU Intel Xeon E5-2686 v4 (Tray, cũ đẹp)",799000.0,0.0,0.0,Unknown,?C / ?T,2.3 GHZ,45 MB,65.0,0.0,KHÔNG,CPU,INTEL,CPUC00001
+https://nguyencongpc.vn/cpu-intel-core-i9-10850k-avengers-edition,NguyenCongPC,COMPONENT,CPU,CPU Intel Core I9-10850K Avengers Edition,11500000.0,0.0,0.0,LGA1200,Unknown,Unknown,20.0,125.0,2933.0,intel uhd 630,CPU,Unknown,Unknown
+https://memoryzone.com.vn/cpu-intel-core-i5-14400f-up-to-4-7ghz-10-cores-16-threads-20mb-tray-new,MemoryZone,Unknown,Unknown,CPU Intel Core i5-14400F Up to 4.7GHz 10 cores 16 threads 20MB (Tray New),4250000.0,0.0,0.0,1700,10.0,"P-Cores: 2.5 GHz E-Cores: 1.8 GHz
+P-Cores: 4.7 GHz E-Cores: 3.5 GHz
+Up to 4.7 GHz",20 MB,65.0,5.0,Unknown,Component,UNKNOWN,i5-14400F-TRAY
+https://nguyencongpc.vn/ram-kingbank-16gb-ddr4-2666mhz,NguyenCongPC,COMPONENT,CPU,RAM KINGBANK 16GB DDR4/2666MHz (Tản Nhiệt) Sử Dụng Cho CPU Intel,2000000.0,16.0,0.0,Unknown,Unknown,Unknown,0.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://phongvu.vn/cpu-intel-core-i9-13900f-24-nhan-32-luong-boost-toi-da-5-6-ghz-36mb-1700--s230100136,PhongVu,Unknown,Unknown,CPU Intel Core i9-13900F (24 nhân 32 luồng - Boost tối đa 5.6 GHz - 36MB - 1700),16390000.0,0.0,0.0,1700,24.0,"- Tần số Turbo tối đa 5.6 GHz
+- Tốc độ Turbo tối đa của P-core 5.5 GHz
+- Tốc độ Turbo tối đa của E-core 4.2 GHz
+- Tốc độ cơ bản của P-core 2.0 GHz
+- Tốc độ cơ bản của E-core 1.5 GHz",36MB,65.0,5.0,Unknown,Component,Intel,230100136.0
+https://memoryzone.com.vn/cpu-amd-ryzen-5-9600x-up-to-5-4ghz-6-cores-12-threads-38mb-100-100001405wof,MemoryZone,Unknown,Unknown,CPU AMD Ryzen 5 9600X Up to 5.4GHz 6 cores 12 threads 38MB 100-100001405WOF,6990000.0,0.0,0.0,AM5,8.0,"3.9 GHz
+5.4 GHz
+Up to 5.4 GHz",38 MB,65.0,5.0,AMD Radeon Graphics,Component,UNKNOWN,100-100001405WOF
+https://hacom.vn/cpu-amd-ryzen-7-9850x3d-cpua0319,HACOM,Unknown,Unknown,"CPU AMD Ryzen 7 9850X3D (4.7 GHz Upto 5.6GHz / 104MB / 8 Cores, 16 Threads / Socket AM5)",13999000.0,0.0,0.0,AM5,8C / 16T,4.7 GHZ,8 MB,120.0,5.0,KHÔNG,CPU,AMD,CPUA0319
+https://memoryzone.com.vn/cpu-intel-core-i7-12700-up-to-4-9ghz-12-cores-20-threads-25mb,MemoryZone,Unknown,Unknown,CPU Intel Core i7-12700 Up to 4.9GHz 12 cores 20 threads 25MB,7440000.0,0.0,0.0,1700,8.0,Unknown,25MB,65.0,4800.0,Unknown,Component,INTEL,i7-12700
+https://phongvu.vn/cpu-intel-core-i5-10400f-comet-lake--s200600676,PhongVu,Unknown,Unknown,CPU Intel® Core™ i5-10500F Comet Lake (2.90 GHz up to 4.30 GHz/6 Nhân 12 Luồng/12MB/LGA1200),6559000.0,0.0,0.0,1200,6.0,"- Tần số Turbo tối đa 4.3 GHz
+- Tần số Công nghệ Intel® Turbo Boost 2.0 4.3 GHz
+- Tần số cơ bản của bộ xử lý 2.9 GHz",12MB,65.0,4.0,Unknown,Component,Intel,200600676.0
+https://nguyencongpc.vn/cpu-amd-ryzen-5-3600x-4-0ghz,NguyenCongPC,COMPONENT,CPU,"CPU AMD Ryzen 5 3600X (3.8 GHz/ 36MB Cache/ 6 Cores, 12 Threads/ Socket AM4)",3250000.0,0.0,0.0,AM4,6C/12T,Unknown,3.0,95.0,0.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-core-i9-9900-31ghz-turbo-50ghz-8-nhan-16-luong-16mb-cache,NguyenCongPC,COMPONENT,CPU,CPU Intel Core I9-9900 (3.1GHz Turbo 5.0GHz | 8 Nhân | 16 Luồng | 16MB Cache),7800000.0,0.0,0.0,LGA1151,Unknown,Unknown,16.0,65.0,2666.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-xeon-platinum-p-8136-2-0ghz-28cores-56threads,NguyenCongPC,COMPONENT,CPU,CPU Intel Xeon Platinum 8136 2.0Ghz 28 Cores / 56 Threads,169000000.0,768.0,0.0,LGA3647,Unknown,Unknown,38.5,165.0,2133.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-core-ultra-9-275,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core Ultra 9 275 (24 Nhân 24 Luồng, Arrow Lake-S)",9999000.0,0.0,0.0,Unknown,Unknown,Unknown,0.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-xeon-e5-2660-v2,NguyenCongPC,COMPONENT,CPU,CPU Intel Xeon E5-2660 V2,500000.0,768.0,0.0,LGA2011,Unknown,Unknown,25.0,95.0,0.0,Unknown,CPU,Unknown,Unknown
+https://hacom.vn/cpu-intel-core-i5-14600kf-tray-new,HACOM,Unknown,Unknown,CPU Intel Core i5-14600KF (Tray),5399000.0,0.0,0.0,LGA1700,?C / ?T,5.3 GHZ,33 MB,253.0,4.0,CÓ,CPU,INTEL,CPUI0558
+https://nguyencongpc.vn/cpu-intel-core-ultra-9-285,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core Ultra 9 285 (24 Nhân 24 Luồng, Arrow Lake-S)",9999000.0,0.0,0.0,Unknown,Unknown,Unknown,0.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://memoryzone.com.vn/cpu-amd-ryzen-threadripper-7980x-3-2ghz-64-cores-128-threads-256mb-100-100001350wof,MemoryZone,Unknown,Unknown,CPU AMD Ryzen Threadripper 7980X 3.2GHz 64 cores 128 threads 256MB 100-100001350WOF,140390000.0,0.0,0.0,STR5,64.0,Unknown,L1: 4MB L2: 64MB L3: 256MB,350.0,5.0,Unknown,Component,AMD,100-100001350WOF
+https://memoryzone.com.vn/cpu-amd-ryzen-threadripper-pro-7975wx-4-0ghz-32-cores-64-threads-128mb-100-100000453wof,MemoryZone,Unknown,Unknown,CPU AMD Ryzen Threadripper Pro 7975WX 4.0GHz 32 cores 64 threads 128MB 100-100000453WOF,115990000.0,0.0,0.0,STR5,32.0,Unknown,L1: 2MB L2: 32MB L3: 128MB,350.0,5.0,Unknown,Component,AMD,100-100000453WOF - 1100-100000453WOF
+https://nguyencongpc.vn/cpu-intel-core-i9-10980xe-cascade-lake-x,NguyenCongPC,COMPONENT,CPU,CPU Intel Core I9-10980XE Cascade Lake-X,26990000.0,0.0,0.0,LGA2066,Unknown,Unknown,24.75,165.0,2933.0,Unknown,CPU,Unknown,Unknown
+https://memoryzone.com.vn/cpu-amd-ryzen-7-5700-up-to-4-6ghz-8-cores-16-threads-16mb-100-000000743box,MemoryZone,Unknown,Unknown,CPU AMD Ryzen 7 5700 Up to 4.6GHz 8 cores 16 threads 16MB 100-000000743BOX,4690000.0,0.0,0.0,AM4,8.0,Unknown,L1:512KB L2: 4MB L3: 16MB,65.0,4.0,Unknown,Component,AMD,100-000000743BOX
+https://phongvu.vn/cpu-intel-core-i7-14700f-3-4-ghz-5-6-ghz-turbo-boost--s231204444,PhongVu,Unknown,Unknown,CPU Intel Core i7-14700F (20 nhân 28 luồng - Boost to 5.4 GHz - 33MB - 1700),10990000.0,0.0,0.0,1700,20.0,"- Tần số Turbo tối đa 5.4 GHz
+- Tốc độ Turbo tối đa của P-core 5.3 GHz
+- Tốc độ Turbo tối đa của E-core 4.2 GHz
+- Tốc độ cơ bản của P-core 2.1 GHz
+- Tốc độ cơ bản của E-core 1.5 GHz",33MB,65.0,192.0,Unknown,Component,Intel,231204444.0
+https://nguyencongpc.vn/cpu-intel-core-ultra-5-240,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core Ultra 5 240 (10 Nhân 10 Luồng, Arrow Lake-S)",9999000.0,0.0,0.0,Unknown,Unknown,Unknown,0.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-xeon-e5-2683-v4-16-nhan32-luong-21ghz-turbo-30ghz-40mb-cache,NguyenCongPC,COMPONENT,CPU,CPU Intel Xeon E5 2683 V4 (16 Nhân/32 Luồng | 2.1GHz Turbo 3.0GHz | 40MB Cache),690000.0,0.0,0.0,LGA2011,Unknown,Unknown,40.0,120.0,1600.0,Unknown,CPU,Unknown,Unknown
+https://hacom.vn/cpu-intel-core-ultra-5-250kf-plus-cpui0682,HACOM,Unknown,Unknown,"CPU Intel Core Ultra 5 250K Plus (Upto 5.3 GHz, 18 Nhân 18 Luồng, 30MB Cache)-Socket Intel LGA 1851/ARROW LAKE",5799000.0,0.0,0.0,LGA1851,18C / 18T,5.3 GHZ,30 MB,159.0,5.0,CÓ,CPU,INTEL,CPUI0682
+https://hacom.vn/cpu-intel-core-i5-12400-tray-new,HACOM,Unknown,Unknown,"CPU Intel Core i5-12400 TRAY NEW (Upto 4.4GHz, 6 Nhân 12 Luồng, 18MB Cache, 65W) - Socket Intel LGA 1700)",4599000.0,0.0,0.0,LGA1700,6C / 12T,4.4GHZ,18MB,65.0,4.0,CÓ,CPU,INTEL,CPUI0524
+https://nguyencongpc.vn/cpu-amd-ryzen-7-9850x3d-tray,NguyenCongPC,COMPONENT,CPU,CPU AMD Ryzen 7 9850X3D Tray Chính Hãng (8 Core 16 Thread | Base 4.7Ghz - Turbo 5.6Ghz | Cache 104MB),14200000.0,192.0,0.0,AM5,2C/16T,Unknown,8.0,120.0,5600.0,Unknown,CPU,Unknown,Unknown
+https://phongvu.vn/cpu-amd-ryzen-threadripper-7960x-4-2ghz-boost-to-5-3ghz--s231103637,PhongVu,Unknown,Unknown,CPU AMD Ryzen Threadripper 7960X (24 nhân 48 luồng - Boost to 5.3 GHz - 152MB - sTR5),44990000.0,0.0,0.0,STR5,24.0,"- Xung nhịp cơ bản: 4.2GHz
+- Xung nhịp tối đa lên tới: 5.3 GHz",152MB,350.0,5.0,Unknown,Component,AMD,231103637.0
+https://nguyencongpc.vn/cpu-intel-core-ultra-7-270k-plus,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core Ultra 7 270K Plus (24 Nhân 24 Luồng, 3.2GHz Up To 5.5GHz, 40MB Cache, Socket LGA1851)",10590000.0,256.0,0.0,LGA1851,24C/24T,Unknown,36.0,125.0,0.0,Unknown,CPU,Unknown,Unknown
+https://phongvu.vn/cpu-intel-core-i5-13400f-10-nhan-16-luong-boost-toi-da-4-6-ghz-20mb-1700--s230100132,PhongVu,Unknown,Unknown,CPU Intel Core i5-13400F (10 nhân 16 luồng - Boost tối đa 4.6 GHz - 20MB - 1700),5090000.0,0.0,0.0,1700,10.0,"- Tần số Turbo tối đa 4.6 GHz
+- Tốc độ Turbo tối đa của P-core 4.6 GHz
+- Tốc độ Turbo tối đa của E-core 3.3 GHz
+- Tốc độ cơ bản của P-core 2.5 GHz
+- Tốc độ cơ bản của E-core 1.8 GHz",20MB,65.0,192.0,Intel® UHD Graphics 730,Component,Intel,230100132.0
+https://hacom.vn/cpu-intel-pentium-gold-g7400,HACOM,Unknown,Unknown,"CPU Intel Pentium Gold G7400 (3.7GHz, 2 nhân 4 luồng, 6MB Cache, 46W) - Socket Intel LGA 1700)",2099000.0,0.0,0.0,LGA1700,2C / 4T,3.7GHZ,6MB,46.0,4.0,CÓ,CPU,INTEL,CPUI0458
+https://nguyencongpc.vn/cpu-intel-xeon-e5-2690-v4-14-nhan-28-luong-26ghz-turbo-35ghz-35mb-cache,NguyenCongPC,COMPONENT,CPU,CPU Intel Xeon E5-2690 V4 (14 Nhân | 28 Luồng | 2.6GHz Turbo 3.5GHz | 35MB Cache),7500000.0,0.0,0.0,LGA2011,Unknown,Unknown,35.0,135.0,1600.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-xeon-gold-6148-240ghz-275mb-20-cores-40-threads-lga3647,NguyenCongPC,COMPONENT,CPU,"CPU Intel Xeon Gold 6148 (2.40GHz / 27.5MB / 20 Cores, 40 Threads / LGA3647)",1990000.0,0.0,0.0,Unknown,Unknown,Unknown,27.5,150.0,2666.0,Unknown,CPU,Unknown,Unknown
+https://memoryzone.com.vn/cpu-intel-core-i5-13400f-up-to-4-6ghz-10-cores-16-threads-20mb,MemoryZone,Unknown,Unknown,CPU Intel Core i5-13400F Up to 4.6GHz 10 cores 16 threads 20MB,3290000.0,0.0,0.0,1700,6.0,Unknown,20MB,65.0,4800.0,Unknown,Component,INTEL,i5-13400F
+https://nguyencongpc.vn/cpu-intel-core-i9-9900k-3-6-ghz-turbo-up-to-5-0-ghz-8-cores-16-threads-16mb-socket-1151-coffee-lake,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core I9-9900K (3.60GHz Turbo Up To 5.00GHz, 8 Nhân 16 Luồng, 16M Cache, Coffee Lake)",6990000.0,0.0,0.0,LGA1151,Unknown,Unknown,16.0,95.0,2666.0,intel uhd,CPU,Unknown,Unknown
+https://memoryzone.com.vn/cpu-intel-core-i5-13600kf-up-to-5-1ghz-14-cores-20-threads-24mb,MemoryZone,Unknown,Unknown,CPU Intel Core i5-13600KF Up to 5.1GHz 14 cores 20 threads 24MB,7690000.0,0.0,0.0,1700,6.0,Unknown,24MB,125.0,5600.0,Unknown,Component,INTEL,i5-13600KF
+https://phongvu.vn/cpu-amd-ryzen-7-9800x3d--s241100295,PhongVu,Unknown,Unknown,CPU AMD Ryzen 7 9800X3D (8 nhân 16 luồng - Boost to 5.2 GHz - 104MB - AM5),14990000.0,0.0,0.0,AM5,8.0,"- Xung nhịp cơ bản: 4.7GHz
+- Xung nhịp tối đa lên tới: 5.2 GHz",104MB,120.0,5.0,AMD Radeon Graphics,Component,AMD,241100295.0
+https://phongvu.vn/cpu-intel-core-i7-14700kf-3-2-ghz-6-0-ghz-turbo-boost--s231002131,PhongVu,Unknown,Unknown,CPU Intel Core i7-14700KF (20 nhân 28 luồng - Boost to 5.6 GHz - 33MB - 1700),11190000.0,0.0,0.0,1700,20.0,"- Tần số Turbo tối đa 5.6 GHz
+- Tốc độ Turbo tối đa của P-core 5.5 GHz
+- Tốc độ Turbo tối đa của E-core 4.3 GHz
+- Tốc độ cơ bản của P-core 3.4 GHz
+- Tốc độ cơ bản của E-core 2.5 GHz",33MB,125.0,5.0,Unknown,Component,Intel,231002131.0
+https://nguyencongpc.vn/cpu-intel-core-i7-9700kf-36ghz-turbo-up-to-49ghz-8-nhan-8-luong-12mb-cache-95w-lga-1151,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core I7-9700KF (3.6GHz Turbo Up To 4.9GHz, 8 Nhân 8 Luồng, 12MB Cache, 95W) - LGA 1151",5990000.0,64.0,0.0,LGA1151,Unknown,Unknown,12.0,95.0,2666.0,Unknown,CPU,Unknown,Unknown
+https://phongvu.vn/bo-vi-xu-ly-cpu-amd-athlon-3000g-35ghz--s191101463,PhongVu,Unknown,Unknown,CPU AMD Athlon 3000G (2 Core/4 Threads - 3.5 GHz - 4MB Cache - AM4),1390000.0,0.0,0.0,AM4,2.0,- Xung nhịp cơ bản: 3.5 GHz,4MB,35.0,4.0,AMD Radeon Vega 3,Component,AMD,191101463.0
+https://memoryzone.com.vn/cpu-intel-core-i3-14100f-up-to-4-7ghz-4-cores-8-threads-12mb,MemoryZone,Unknown,Unknown,CPU Intel Core i3-14100F Up to 4.7GHz 4 cores 8 threads 12MB,2350000.0,0.0,0.0,FC1700,4.0,Unknown,20MB,60.0,4800.0,Unknown,Component,INTEL,i3-14100F
+https://nguyencongpc.vn/cpu-intel-core-i5-13400,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core I5-13400 TRAY (Up To 4.60GHz, 10 Nhân 16 Luồng, 20MB Cache, LGA 1700)",5890000.0,128.0,0.0,LGA1700,Unknown,Unknown,20.0,65.0,4800.0,Unknown,CPU,Unknown,Unknown
+https://memoryzone.com.vn/cpu-intel-core-i7-11700k-3-6ghz-8-cores-16-threads-16mb,MemoryZone,Unknown,Unknown,CPU Intel Core i7-11700K 3.6GHz 8 cores 16 threads 16MB,9990000.0,0.0,0.0,1200,8.0,Unknown,16MB,95.0,3200.0,UHD 750 Graphics,Component,INTEL,i7-11700K
+https://memoryzone.com.vn/cpu-amd-ryzen-5-5600-3-5ghz-6-cores-12-threads-35mb-100-100000927box,MemoryZone,Unknown,Unknown,CPU AMD Ryzen 5 5600 3.5GHz 6 cores 12 threads 35MB 100-100000927BOX,2750000.0,0.0,0.0,AM4,6.0,Unknown,L1: 384KB L2: 3MB L3: 32MB,65.0,4.0,Unknown,Component,AMD,100-100000927BOX
+https://hacom.vn/cpu-amd-ryzen-7-9850x3d-cpua0320,HACOM,Unknown,Unknown,"CPU AMD Ryzen 7 9850X3D (4.7 GHz Upto 5.6 GHz / 104MB / 8 Cores, 16 Threads / Socket AM5)-(Chính hãng không vỏ hộp)",13199000.0,0.0,0.0,AM5,8C / 16T,4.7 GHZ,8 MB,120.0,5.0,KHÔNG,CPU,AMD,CPUA0320
+https://nguyencongpc.vn/cpu-intel-celeron-g5905,NguyenCongPC,COMPONENT,CPU,"CPU Intel Celeron G5905 (Intel LGA1200, 2 Core/ 2 Thread, Base 3.5Ghz, Cache 4MB)",1190000.0,0.0,0.0,LGA1200,2C/2T,Unknown,4.0,58.0,2666.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-core-ultra-7-265f,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core Ultra 7 265F (20 Nhân 20 Luồng, Arrow Lake-S)",9999000.0,0.0,0.0,Unknown,Unknown,Unknown,0.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://hacom.vn/cpu-intel-core-i5-13400f-up-to-4.6ghz-10-nhan-16-luong-20mb-cache-65w-socket-intel-lga-1700-raptor-lake,HACOM,Unknown,Unknown,"CPU Intel Core i5-13400F (up to 4.6Ghz, 10 nhân 16 luồng, 20MB Cache, 65W) - Socket Intel LGA 1700/Raptor Lake)",4099000.0,0.0,0.0,LGA1700,10C / 16T,4.6GHZ,20 MB,154.0,4.0,KHÔNG,CPU,INTEL,CPUI0479
+https://nguyencongpc.vn/cpu-intel-core-ultra-5-245,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core Ultra 5 245 (14 Nhân 14 Luồng, Arrow Lake-S)",9999000.0,0.0,0.0,Unknown,Unknown,Unknown,0.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-xeon-e5-1607-v3-10m-cache-310-ghz,NguyenCongPC,COMPONENT,CPU,"CPU Intel Xeon E5-1607 V3 (10M Cache, 3.10 GHz)",500000.0,0.0,0.0,LGA2011,Unknown,Unknown,10.0,140.0,1333.0,Unknown,CPU,Unknown,Unknown
+https://memoryzone.com.vn/cpu-amd-ryzen-threadripper-pro-7985wx-3-2ghz-64-cores-128-threads-256mb-100-100000454wof,MemoryZone,Unknown,Unknown,CPU AMD Ryzen Threadripper Pro 7985WX 3.2GHz 64 cores 128 threads 256MB 100-100000454WOF,209000000.0,0.0,0.0,STR5,64.0,Unknown,L1: 4MB L2: 64MB L3: 256MB,350.0,5.0,Unknown,Component,AMD,100-100000454WOF
+https://nguyencongpc.vn/cpu-intel-core-i9-12900-50ghz-16-nhan-24-luong-30m-cache-alder-lake,NguyenCongPC,COMPONENT,CPU,"CPU Intel Core I9-12900 (5.0GHz, 16 Nhân 24 Luồng, 30M Cache, Alder Lake)",12390000.0,0.0,0.0,LGA1700,Unknown,Unknown,30.0,65.0,3200.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-amd-ryzen-3-3200g-3-6ghz,NguyenCongPC,COMPONENT,CPU,CPU AMD Ryzen 3 3200G (3.6 - 4.0Ghz / 4 Core 4 Thread / Socket AM4),1390000.0,0.0,0.0,AM4,Unknown,Unknown,4.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-intel-xeon-processor-e5-2699-v4,NguyenCongPC,COMPONENT,CPU,CPU Intel Xeon Processor E5-2699 V4,4990000.0,0.0,0.0,Unknown,Unknown,Unknown,0.0,65.0,0.0,Unknown,CPU,Unknown,Unknown
+https://nguyencongpc.vn/cpu-amd-ryzen-7-3700x-4-2-ghz,NguyenCongPC,COMPONENT,CPU,"CPU AMD Ryzen 7 3700X (3.6 GHz Turbo Up To 4.4 GHz, 8 Nhân 16 Luồng, 32MB Cache, AM4)",3590000.0,0.0,0.0,AM4,Unknown,Unknown,4.0,65.0,3200.0,Unknown,CPU,Unknown,Unknown

@@ -1,0 +1,62 @@
+﻿product_name,sku,price,product_url,brand,shop_name,category,gpu_chipset,vram_capacity,vram_type,bus_width,pcie_version,tdp_watt,length_mm,power_connectors
+Card màn hình MSI RTX 5060 Ti 16G VENTUS 3X OC,VGMS0575,16999000,https://hacom.vn/vga-msi-rtx-5060-ti-16g-ventus-3x-oc,,HACOM,Component,,,,,,,,
+Card màn hình PALIT RTX 5070 GAMING PRO 12GB GDDR7,VGPL0058,19999000,https://hacom.vn/vga-palit-rtx-5070-gaming-pro,,HACOM,Component,,12 GB,GDDR7,,,250 W,,16-pin x1
+Card màn hình MSI RTX 5060 Ti 8G VENTUS 2X OC PLUS,VGMS0587,13999000,https://hacom.vn/vga-msi-rtx-5060-ti-8g-ventus-2x-oc-plus,,HACOM,Component,,8GB GDDR7,,128-bit,,,,16-pin x 1
+Card màn hình Asus DUAL RTX 5060 Ti O8G,VGAS0841,11599000,https://hacom.vn/vga-asus-dual-rtx-5060-ti-o8g,,HACOM,Component,NVIDIA® GeForce RTX™ 5060 Ti,,,,PCI Express 5.0,,,
+Card màn hình Gigabyte RTX 5070 EAGLE OC SFF 12G GDDR7 (GV-N5070EAGLE OC-12GD),VGGI0691,23999000,https://hacom.vn/vga-gigabyte-rtx-5070-eagle-oc-sff-12g-gddr7-gv-n5070eagle-oc-12gd,,HACOM,Component,GeForce RTX™ 5070,12 GB,GDDR7,192 bit,,,,16 Pin*1
+Card màn hình MSI RTX 5060 Ti 8G VENTUS 3X OC,VGMS0585,12999000,https://hacom.vn/vga-msi-rtx-5060-ti-8g-ventus-3x-oc,,HACOM,Component,,8GB GDDR7,,,,,,
+Card màn hình Gigabyte RTX 5060 Ti EAGLE OC 16GD (GV-N506TEAGLE OC-16GD),VGGI0708,15399000,https://hacom.vn/vga-gigabyte-rtx-5060-ti-eagle-oc-16gd,,HACOM,Component,GeForce RTX™ 5060 Ti,16 GB,GDDR7,448 GB/s,,650W,TBD,
+Card màn hình ASROCK RX 9060 XT STEEL LEGEND 8GB OC,VGAR0030,10199000,https://hacom.vn/vga-asrock-rx-9060-xt-steel-legend-8gb-oc,,HACOM,Component,,,,,,,,
+Card màn hình MSI RTX 5060 8G INSPIRE 2X OC,VGMS0595,10399000,https://hacom.vn/vga-msi-rtx-5060-8g-inspire-2x-oc-gddr7,MSI,HACOM,Component,NVIDIA GeForce RTX 5060 Ti,8 GB,GDDR7,128-bit,PCI Express 5.0,600W,204 x 117 x 50mm,1x 8-pin
+Card màn hình NVIDIA RTX PRO 4500 32GB (Leadtek),VGLE0085,92599000,https://hacom.vn/vga-leadtek-nvidia-rtx-pro-4500-32gb,,HACOM,Component,32 GB GDDR7 với ECC,,,256-bit,,200W,,
+Card màn hình Gigabyte RTX 5060 Ti AERO OC 16GD (GV-N506TAERO OC-16GD),VGGI0706,18499000,https://hacom.vn/vga-gigabyte-rtx-5060-ti-aero-oc-16gd,,HACOM,Component,,16 GB,GDDR7,128 bit,,,,8 Pin1
+Card màn hình MSI RTX 5060 Ti 8G GAMING OC,VGMS0583,13999000,https://hacom.vn/vga-msi-rtx-5060-ti-8g-gaming-oc,,HACOM,Component,,8GB GDDR7,,128-bit,,,,16-pin x 1
+Card màn hình Gigabyte RTX 5080 XTREME WATERFORCE WB 16G (GAN5080AORUSXWB_16GD),VGGI0705,50999000,https://hacom.vn/vga-gigabyte-rtx-5080-xtreme-waterforce-wb-16g,,HACOM,Component,,30 Gbps,,256 bit,DisplayPort 2.1b x3HDMI 2.1b x1,,L=208 W=156 H=29,16 Pin*1
+Card màn hình MSI RTX 5070 Ti 16GB VANGUARD SOC LAUNCH EDITION,VGMS0565,31999000,https://hacom.vn/vga-msi-rtx-5070-ti-16gb-vanguard-soc-launch-edition,,HACOM,Component,,16GB GDDR7,,,"DisplayPort x 3 (v2.1b)HDMI™ x 1 (As specified in HDMI™ 2.1b: up to 4K 480Hz or 8K 120Hz with DSC, Gaming VRR, HDR)",,357 x 151 x 66 mm,1 x 16-pin
+Card màn hình Asus PRIME RTX 5060 Ti 16G OC,VGAS0835,16799000,https://hacom.vn/vga-asus-prime-rtx-5060-ti-16g-oc,,HACOM,Component,NVIDIA® GeForce RTX™ 5060 Ti,,,,PCI Express 5.0,,,1 x 8-pin
+Card màn hình ASUS PRIME RX 9060 XT 16G OC,VGAS0846,15999000,https://hacom.vn/vga-asus-prime-rx-9060-xt-16g-oc,,HACOM,Component,Radeon RX 9060 XT,16Gb,,128 bit,PCI Express 4.0,,304 x 126 x 50mm,
+Card màn hình Asus PRIME RTX 5060 Ti O8G,VGAS0839,13999000,https://hacom.vn/vga-asus-prime-rtx-5060-ti-o8g,,HACOM,Component,NVIDIA® GeForce RTX™ 5060 Ti,28 Gbps,,PCI Express 5.0,DisplayPort 2.1b *3HDMI 2.1b *1,,304 x 120 x 50mm,8 Pin * 1
+Card màn hình INNO3D RTX 5070 TWIN X2 OC,VGIN0153,17999000,https://hacom.vn/vga-inno3d-rtx-5070-twin-x2-oc,,HACOM,Component,,12 GB,GDDR7,192 bit,,,,16 Pin*1
+Card màn hình MSI RTX 5060 8G GAMING TRIO OC WHITE GDDR7,VGMS0590,12499000,https://hacom.vn/vga-msi-rtx-5060-8g-gaming-trio-oc-white-gddr7,,HACOM,Component,NVIDIA® GeForce RTX™ 5060,28 Gbps,,128-bit,,,300 x 125 x 44 mm,
+Card màn hình MSI RTX 5060 Ti 8G GAMING TRIO OC WHITE,VGMS0581,14999000,https://hacom.vn/vga-msi-rtx-5060-ti-8g-gaming-trio-oc-white,,HACOM,Component,,8GB GDDR7,,128-bit,,,,16-pin x 1
+Card màn hình SAPPHIRE PULSE RX 9060 XT GAMING OC 16GB,VGSP0072,11999000,https://hacom.vn/vga-sapphire-pulse-rx-9060-xt-gaming-oc-16gb,,HACOM,Component,Radeon RX 9060 XT,16Gb,,128 bit,PCI Express 5.0,,Dimension: 240(L)X 124(W)X 46.1 (H)mm,
+Card màn hình MSI RTX 5060 Ti 16G VENTUS 2X PLUS,VGMS0579,15999000,https://hacom.vn/vga-msi-rtx-5060-ti-16g-ventus-2x-plus,,HACOM,Component,,,,,,,,
+VGA Card nVidia Quadro GV100 32GB HBM2,VGLE0042,261589000,https://hacom.vn/vga-cardnvidia-quadro-gv100-32gb-hbm2,,HACOM,Component,GV100,4096-bit,,UP to 870 GB/s,PCI Express 3.0 x16,,"4.4” H x 10.5” L Dual Slot,Full Height",
+Card màn hình MSI RTX 5070 Ti 16GB VENTUS 3X OC,VGMS0564,28099000,https://hacom.vn/vga-msi-rtx-5070-ti-16gb-ventus-3x-oc,,HACOM,Component,,16GB GDDR7,,256 bit,Display Port x 3 (v2.1a)HDMI x 1,,,TBD
+Card màn hình ASROCK RX 9060 XT CHALLENGER 8GB OC,VGAR0031,9499000,https://hacom.vn/vga-asrock-rx-9060-xt-challenger-8gb-oc,,HACOM,Component,,,,,,,,
+Card màn hình Colorful GeForce RTX 5070 Ultra W OC 12GB-V,VGCL0101,22399000,https://hacom.vn/vga-colorful-geforce-rtx-5070-ultra-w-oc-12gb-v,,HACOM,Component,,"12GB GDDR7, 28 Gbps, 192-bit",,672 GB/s,"3 x DP 2.1b, 1 x HDMI 2.1b",250W,300.5 x 120 x 50 mm,
+Card màn hình ASROCK RX 9060 XT STEEL LEGEND 16GB OC,VGAR0028,11799000,https://hacom.vn/vga-asrock-rx-9060-xt-steel-legend-16gb-oc,,HACOM,Component,,,,,,,,
+Card màn hình Gigabyte AORUS RTX 5080 XTREME WATERFORCE 16G GDDR7 (GV-N5080AORUSX W-16GD),VGGI0681,51999000,https://hacom.vn/vga-gigabyte-aorus-rtx-5080-xtreme-waterforce-16g-gddr7,,HACOM,Component,,,,,,,,
+Card màn hình NVIDIA RTX PRO 6000 96GB MAX-Q (Leadtek),VGLE0083,295989000,https://hacom.vn/vga-leadtek-nvidia-rtx-pro-6000-96gb-max-q,,HACOM,Component,96 GB GDDR7 với ECC,,,512-bit,,300W,,
+Card màn hình NVIDIA RTX PRO 6000 96GB WORKSTATION (Leadtek),VGLE0082,345599000,https://hacom.vn/vga-leadtek-nvidia-rtx-pro-6000-96gb-workstation,,HACOM,Component,96 GB GDDR7 với ECC,,,512-bit,,600W,,
+Card màn hình Gigabyte RX 9060 XT GAMING OC_16GD (GV-R9060XTGAMING OC_16GD),VGGI0729,12799000,https://hacom.vn/vga-gigabyte-rx-9060-xt-gaming-oc_16gd,Gigabyte,HACOM,Component,,16GB,GDDR6,128 bit,,,,8 pin*1
+Card màn hình MSI RTX 5060 Ti 16G VENTUS 2X OC PLUS,VGMS0577,16599000,https://hacom.vn/vga-msi-rtx-5060-ti-16g-ventus-2x-oc-plus,,HACOM,Component,,,,,,,,
+Card màn hình Asus DUAL RTX 5060 Ti 16G OC,VGAS0836,16299000,https://hacom.vn/vga-asus-dual-rtx-5060-ti-16g-oc,,HACOM,Component,NVIDIA® GeForce RTX™ 5060 Ti,,,,PCI Express 5.0,,,1 x 8-pin
+Card màn hình Gigabyte RTX 5060 WINDFORCE-8GD GDDR7 (GV-N5060WF2-8GD),VGGI0726,9799000,https://hacom.vn/vga-gigabyte-rtx-5060-windforce-8gd-gddr7,,HACOM,Component,,28 Gbps,,128 bit,DisplayPort 2.1b *3HDMI 2.1b *1,,L=199 W=116 H=40,8‎ pin*1
+Card màn hình MSI RTX 5060 8G VENTUS 2X OC WHITE GDDR7,VGMS0593,9899000,https://hacom.vn/vga-msi-rtx-5060-8g-ventus-2x-oc-white-gddr7,,HACOM,Component,3840 Units,28 Gbps,,128-bit,"DisplayPort x 3 (v2.1b)HDMI™ x 1 (As specified in HDMI™ 2.1b: up to 4K 480Hz or 8K 120Hz with DSC, Gaming VRR, HDR)",,197 x 120 x 41 mm,8-pin x1
+Card màn hình NVIDIA RTX PRO 4000 24GB (Leadtek),VGLE0086,53690000,https://hacom.vn/vga-leadtek-hinh-nvidia-rtx-pro-4000-24gb,,HACOM,Component,24 GB GDDR7 với ECC,,,192-bit,,140W,,
+Card màn hình SAPPHIRE PURE RX 9060 XT GAMING OC 16GB,VGSP0073,12299000,https://hacom.vn/vga-sapphire-pure-rx-9060-xt-gaming-oc-16gb,,HACOM,Component,AMD Radeon™ RX 9060 XT Graphics Card,16GB/128 bit GDDR6,,,,,,
+Card màn hình ASROCK RX 9060 XT CHALLENGER 16GB OC,VGAR0029,11099000,https://hacom.vn/vga-asrock-rx-9060-xt-challenger-16gb-oc,,HACOM,Component,AMD Radeon™ RX 9060 XT,GDDR6 16GB,,,PCI® Express 5.0 x16,,,1 x 8-pin
+"Card màn hình ASUS PH-GT1030-O2G (2GB GDDR5, 64-bit, DVI+HDMI)",VGAS0404,2399000,https://hacom.vn/vga-card-asus-ph-gt1030-o2g,Asus,HACOM,Component,GeForce GT 1030,2Gb,,64 Bits,PCIE 3.0,,184 x 36 x 111 mm,
+Card màn hình Gigabyte RTX 5060 Ti WINDFORCE 16GD,VGGI0712,16999000,https://hacom.vn/vga-gigabyte-rtx-5060-ti-windforce-16gd,,HACOM,Component,,16 GB,GDDR7,128 bit,,,,8 Pin1
+Card màn hình Asus TUF RTX 5060 Ti O8G GAMING,VGAS0838,14599000,https://hacom.vn/vga-asus-tuf-rtx-5060-ti-o8g-gaming,,HACOM,Component,NVIDIA® GeForce RTX™ 5060 Ti,,,,PCI Express 5.0,,,
+Card màn hình MSI RTX 5060 8G GAMING TRIO OC GDDR7,VGMS0591,11549000,https://hacom.vn/vga-msi-rtx-5060-8g-gaming-trio-oc-gddr7,,HACOM,Component,NVIDIA GeForce RTX 5060,128-bit,,PCI Express Gen 5 x16 pin(uses x8),,,,
+Card màn hình MSI RTX 5070 12G VENTUS 2X OC,VGMS0561,18999000,https://hacom.vn/vga-msi-rtx-5070-12g-ventus-2x-oc,MSI,HACOM,Component,NVIDIA GeForce RTX 5070,12 GB,GDDR7,192-bit,PCI Express 5.0,650W,236 x 126 x 50 mm,1x 16-pin
+Card màn hình SAPPHIRE NITRO+ RX 9060 XT GAMING OC 16GB,VGSP0071,12999000,https://hacom.vn/vga-sapphire-nitro-rx-9060-xt-gaming-oc-16gb,,HACOM,Component,,,,,,,,
+Card màn hình Colorful RTX 5060 Ti NB DUO 16GB,VGCL0105,13999000,https://hacom.vn/vga-colorful-rtx-5060-ti-nb-duo-16gb-v,,HACOM,Component,,28Gbps,,1‎28 bit,3*DP2.1b+1*HDMI2.1b,,243.5*135.2*49.4mm（With Bracket）,
+Card màn hình MSI RTX 5060 Ti 8G INSPIRE 2X OC,VGMS0584,13999000,https://hacom.vn/vga-msi-rtx-5060-ti-8g-inspire-2x-oc,,HACOM,Component,,,,,,,,
+Card màn hình MSI RTX 5060 Ti 16G VANGUARD SOC,VGMS0570,18499000,https://hacom.vn/vga-msi-rtx-5060-ti-16g-vanguard-soc,,HACOM,Component,,16GB GDDR7,,128-bit,,,,16-pin x 1
+Card màn hình NVIDIA RTX 4500ADA (24GB GDDR6) (Leadtek),VGLE0071,84709000,https://hacom.vn/vga-leadtek-rtx-a4500ada-24gb-gddr6,,HACOM,Component,24 GB GDDR6 với ECC,,,192-bit,,210W,"Khe cắm kép 4,4” H x 10,5” L",
+Card màn hình MSI RTX 5060 Ti 16G GAMING OC,VGMS0573,16999000,https://hacom.vn/vga-msi-rtx-5060-ti-16g-gaming-oc,,HACOM,Component,,16GB GDDR7,,128-bit,,,,16-pin x 1
+Card màn hình MSI RTX 5060 Ti 8G GAMING TRIO OC,VGMS0582,14999000,https://hacom.vn/vga-msi-rtx-5060-ti-8g-gaming-trio-oc,,HACOM,Component,,8GB GDDR7,,128-bit,,,,16-pin x 1
+Card màn hình MSI RTX 5070 12G SHADOW 3X OC,VGMS0560,21599000,https://hacom.vn/vga-msi-rtx-5070-12g-shadow-3x-oc,,HACOM,Component,Extreme Performance: 2527 MHz (MSI Center) Boost: 2512 MHz,28 Gbps,,192-bit,,,303 x 121 x 49 mm,1x 16-pin
+Card màn hình Gigabyte RTX 5070 GAMING OC 12G GDDR7 (GV-N5070GAMING OC-12GD),VGGI0690,23999000,https://hacom.vn/vga-gigabyte-rtx-5070-gaming-oc-12g-gddr7,,HACOM,Component,,21 Gbps,,192 bit,DisplayPort 2.1a *3HDMI 2.1b *1,,Đang cập nhật,16 pin *1
+Card màn hình MSI RTX 5060 Ti 16G GAMING TRIO OC WHITE,VGMS0571,17699000,https://hacom.vn/vga-msi-rtx-5060-ti-16g-gaming-trio-oc-white,,HACOM,Component,,16GB GDDR7,,128-bit,,,,16-pin x 1
+Card màn hình Gigabyte RX 9060 XT GAMING OC 8GD (GV-R9060XTGAMING OC_8GD,VGGI0728,10499000,https://hacom.vn/vga-gigabyte-rx-9060-xt-gaming-oc-8gd,,HACOM,Component,AMD Radeon™ RX 9060 XT,128-bit,,320 GB/s,,150W,281 x 118 x 40 mm,1 x 8-pin
+Card màn hình MSI RTX 5060 8G SHADOW OC 2X GDDR7,VGMS0596,9399000,https://hacom.vn/vga-msi-rtx-5060-8g-shadow-oc-2x-gddr7,,HACOM,Component,,28 Gbps,,128-bit,"DisplayPort x 3 (v2.1b)HDMI™ x 1 (As specified in HDMI™ 2.1b: up to 4K 480Hz or 8K 120Hz with DSC, Gaming VRR, HDR)",,197 x 120 x 40 mm,8-pin x1
+VGA Gigabyte RTX 4070 WINDFORCE 2X OC V2 12GB,VGGI0704,15999000,https://hacom.vn/vga-gigabyte-rtx-4070-windforce-2x-oc-v2-12gb,,HACOM,Component,,20 Gbps,,192 bit,DisplayPort 1.4a *3HDMI 2.1a *1,,L=201 W=122.3 H=48.4 mm,8 pin *1
+Card màn hình MSI RTX 5060 8G VENTUS 3X OC GDDR7,VGMS0594,11399000,https://hacom.vn/vga-msi-rtx-5060-8g-ventus-3x-oc-gddr7,,HACOM,Component,NVIDIA® GeForce RTX™ 5060,28 Gbps,,128-bit,,,303 x 121 x 41 mm,
+Card màn hình MSI RTX 5060 8G VENTUS 2X OC GDDR7,VGMS0592,9499000,https://hacom.vn/vga-msi-rtx-5060-8g-ventus-2x-oc-gddr7,,HACOM,Component,Extreme Performance: 2512 MHz (MSI Center) Boost: 2497 MHz,28 Gbps,,128-bit,,,197 x 120 x 41 mm,1x 8-pin
+Card màn hình Asus PRIME RTX 5060 Ti 8G,VGAS0840,13399000,https://hacom.vn/vga-asus-prime-rtx-5060-ti-8g,,HACOM,Component,NVIDIA® GeForce RTX™ 5060 Ti,,,,PCI Express 5.0,,,1 x 8-pin
+Card màn hình ASUS PRIME PRIME RX 9060 XT 8G OC,VGAS0847,10899000,https://hacom.vn/vga-asus-prime-prime-rx-9060-xt-8g-oc,,HACOM,Component,Radeon RX 9060 XT,8Gb,,128 bit,PCI Express 4.0,,312 x 130 x 50 mm12.3 x 5.1 x 2.0 inch,
+Card màn hình NVIDIA RTX PRO 5000 48GB (Leadtek),VGLE0084,159690000,https://hacom.vn/vga-leadtek-nvidia-rtx-pro-5000-48gb,,HACOM,Component,48 GB GDDR7 với ECC,,,384-bit,,300W,,

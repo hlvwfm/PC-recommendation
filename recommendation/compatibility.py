@@ -1,0 +1,189 @@
+"""Kiểm tra quy tắc bằng thông số đã quan sát."""
+from collections.abc import Callable
+import re
+
+from .performance import cpu_family, plain
+from .power import cpu_watts, gpu_watts
+
+REQUIRED = ("cpu","mainboard","ram","gpu","ssd","psu","case","cooler")
+# Thế hệ CPU mà chipset hỗ trợ ngay khi ra mắt. Thế hệ mới hơn có thể cần cập nhật BIOS.
+NATIVE = {
+    **dict.fromkeys(("H310","B360","H370","Z370","Q370"),{("intel",8)}), **dict.fromkeys(("B365","Z390"),{("intel",8),("intel",9)}),
+    **dict.fromkeys(("H410","B460","H470","Z490"),{("intel",10)}), **dict.fromkeys(("H510","B560","H570","Z590"),{("intel",10),("intel",11)}),
+    **dict.fromkeys(("H610","B660","H670","Z690"),{("intel",12)}), **dict.fromkeys(("B760","H770","Z790"),{("intel",12),("intel",13)}),
+    **dict.fromkeys(("H810","B860","Z890"),{("intel",15)}),
+    **dict.fromkeys(("A320","B350","X370"),{("ryzen",1)}), **dict.fromkeys(("B450","X470"),{("ryzen",1),("ryzen",2)}),
+    **dict.fromkeys(("A520","B550"),{("ryzen",3)}), "X570":{("ryzen",2),("ryzen",3)},
+    **dict.fromkeys(("A620","B650","B650E","X670","X670E"),{("ryzen",7)}),
+    **dict.fromkeys(("B840","B850","X870","X870E"),{("ryzen",7),("ryzen",8),("ryzen",9)}),
+}
+# Mức RAM an toàn cho mỗi khe khi bo mạch không ghi dung lượng tối đa.
+SAFE_GB_PER_SLOT = {"DDR3":8,"DDR4":16,"DDR5":32}
+LABELS = {"cpu":"CPU","mainboard":"Bo mạch chủ","ram":"RAM","gpu":"GPU","ssd":"Ổ lưu trữ","psu":"Bộ nguồn","case":"Vỏ máy","cooler":"Tản nhiệt"}
+
+
+def make_rule(key: str, label: str, a, b, predicate: Callable, mismatch: str, missing: str = "Chưa đủ thông tin để xác nhận.") -> dict:
+    if a is None or b is None:
+        return {"key":key,"label":label,"status":"unknown","message":missing}
+    ok = predicate(a,b)
+    return {"key":key,"label":label,"status":"compatible" if ok else "incompatible",
+            "message":"Đã đối chiếu thông số." if ok else mismatch}
+
+
+def form(value: str) -> str:
+    return value.replace("-","").replace(" ","").replace("MICROATX","MATX").replace("MINIITX","ITX")
+
+
+def connectors(source: str | None, *, explicit_count:bool=False) -> dict[str,int] | None:
+    if not source:
+        return None
+    value=source.upper().replace("×","X").replace("+ ","+")
+    tags=r"12V-2X6|12VHPWR|6\+2\s*[- ]?PIN|[68]\s*[- ]?PIN"
+    found={}
+    for match in re.finditer(r"\b(?:(\d+)\s*[X*]\s*)?("+tags+r")(?:\s*[\)\]]?\s*[X*]\s*(\d+))?\b",value):
+        if explicit_count and not (match[1] or match[3]):
+            return None
+        type_="8" if "6+2" in match[2] else re.sub(r"[\s-]+","",match[2]).removesuffix("PIN")
+        found[type_]=found.get(type_,0)+int(match[1] or match[3] or 1)
+    return found or None
+
+
+def connector_fit(required:dict,available:dict) -> bool:
+    if any(value>available.get(key,0) for key,value in required.items() if key not in {"6","8"}):
+        return False
+    connectors_8=available.get("8",0)-required.get("8",0)
+    return connectors_8>=0 and available.get("6",0)+connectors_8>=required.get("6",0)
+
+
+def pair_checks(left: str, a: dict, right: str, b: dict, count: int = 1) -> list[dict]:
+    pair = (left,right)
+    if pair == ("cpu","mainboard"):
+        return [make_rule("socket","Socket CPU và bo mạch chủ",a.get("socket"),b.get("socket"),
+                       lambda x,y:x==y,f"Socket CPU {a.get('socket')} khác socket bo mạch chủ {b.get('socket')}.")]
+    if pair == ("mainboard","ram"):
+        module_count = b.get("modules")
+        capacity = b.get("capacity_gb")
+        total = capacity * count if capacity else None
+        safe = a.get("ram_slots") and SAFE_GB_PER_SLOT.get(a.get("ddr")) and a["ram_slots"]*SAFE_GB_PER_SLOT[a["ddr"]]
+        if not a.get("max_ram_gb") and safe and total and total <= safe:
+            capacity_rule = {"key":"ram_capacity","label":"Dung lượng RAM","status":"compatible",
+                             "message":"Trong mức an toàn theo số khe và chuẩn RAM của bo mạch."}
+        else:
+            capacity_rule = make_rule("ram_capacity","Dung lượng RAM",a.get("max_ram_gb"),total,
+                      lambda x,y:y<=x,"Dung lượng RAM vượt giới hạn của bo mạch.",
+                      "Bo mạch chưa ghi dung lượng RAM tối đa. Hãy xem trang nhà sản xuất.")
+        return [
+            make_rule("ddr","Chuẩn RAM",a.get("ddr"),b.get("ddr"),lambda x,y:x==y,
+                      f"Bo mạch dùng {a.get('ddr')}, RAM dùng {b.get('ddr')}."),
+            make_rule("ram_slots","Số khe RAM",a.get("ram_slots"),module_count * count if module_count else None,
+                      lambda x,y:y<=x,"Số thanh RAM vượt số khe."),
+            capacity_rule,
+            make_rule("desktop_memory","Kiểu thanh RAM",True,b.get("form_factor"),
+                      lambda _,v:v!="SODIMM","RAM SO-DIMM dùng cho laptop. Hãy kiểm tra khe RAM của bo mạch desktop.")
+        ]
+    if pair == ("mainboard","case"):
+        return [make_rule("board_case","Kích thước bo mạch và vỏ",a.get("form_factor"),b.get("supported_form_factors"),
+                 lambda x,y:form(x) in map(form,y),"Vỏ máy không hỗ trợ kích thước bo mạch này.")]
+    if pair == ("gpu","case"):
+        return [make_rule("gpu_length","Khoảng trống lắp GPU",a.get("length_mm"),b.get("gpu_max_mm"),lambda x,y:x<=y,
+                  "Chiều dài GPU vượt giới hạn của vỏ máy.",
+                  "Cửa hàng chưa ghi chiều dài GPU hoặc chiều dài GPU tối đa của vỏ. Hãy so trên trang nhà sản xuất.")]
+    if pair == ("gpu","psu"):
+        need = a.get("power_connectors")
+        return [make_rule("gpu_power","Đầu cấp nguồn GPU",connectors(need),
+                          connectors(b.get("gpu_connectors"),explicit_count=True),connector_fit,
+                          "Chưa có đủ đầu cấp nguồn GPU theo cấu hình đầu cắm đã ghi nhận.",
+                          "Cửa hàng chưa ghi số đầu cấp nguồn PCIe của bộ nguồn."+(f" GPU cần: {need}." if need else ""))]
+    if pair == ("psu","case"):
+        if not b.get("psu_forms") and a.get("form_factor")=="ATX" and b.get("case_size") in {"mid","full"}:
+            form_rule = {"key":"psu_case","label":"Kích thước bộ nguồn và vỏ","status":"compatible",
+                         "message":"Vỏ Mid/Full Tower dùng bộ nguồn ATX tiêu chuẩn."}
+        else:
+            form_rule = make_rule("psu_case","Kích thước bộ nguồn và vỏ",a.get("form_factor"),b.get("psu_forms"),
+                           lambda kind,forms:kind in forms,"Vỏ máy không hỗ trợ chuẩn bộ nguồn này.",
+                           "Cửa hàng chưa ghi chuẩn bộ nguồn hoặc cỡ vỏ máy.")
+        return [make_rule("psu_length","Khoảng trống bộ nguồn",a.get("length_mm"),b.get("psu_max_mm"),
+                           lambda length,limit:length<=limit,"Bộ nguồn dài hơn khoảng trống của vỏ.",
+                           "Cửa hàng chưa ghi chiều dài bộ nguồn. Bộ nguồn ATX dài trên 180 mm nên kiểm tra với vỏ."),
+                form_rule]
+    if pair == ("cpu","cooler"):
+        return [make_rule("cooler_socket","Socket tản nhiệt",a.get("socket"),b.get("sockets"),lambda x,y:x in y,
+                  "Danh sách socket của tản nhiệt không có socket CPU này.")]
+    if pair == ("cooler","case"):
+        radiator = a.get("radiator_mm")
+        if radiator:
+            slots = [int(x) for x in re.findall(r"\b(\d{3})\s*(?:mm)?\b", b.get("radiator_support",""))]
+            return [make_rule("radiator","Kích thước radiator",radiator,slots or None,lambda x,y:x in y,
+                       "Không có vị trí lắp radiator cỡ này trong thông số vỏ máy.")]
+        return [make_rule("cooler_height","Chiều cao tản nhiệt",a.get("height_mm"),b.get("cooler_max_mm"),
+                  lambda x,y:x<=y,"Tản nhiệt vượt chiều cao hỗ trợ của vỏ máy.",
+                  "Cửa hàng chưa ghi chiều cao tản nhiệt hoặc giới hạn của vỏ. Hãy so trên trang nhà sản xuất.")]
+    if left == "mainboard" and right in {"ssd","hdd"}:
+        interface = b.get("interface")
+        slots = a.get("m2_slots") if interface=="nvme" else a.get("sata_ports") if interface=="sata" else None
+        return [make_rule("storage_" + right,"Cổng lưu trữ",slots,count,lambda x,y:x>=y,"Không đủ cổng lưu trữ.")]
+    return []
+
+
+PAIRS = (("cpu","mainboard"),("mainboard","ram"),("mainboard","case"),("gpu","case"),("gpu","psu"),("psu","case"),
+         ("cpu","cooler"),("cooler","case"),("mainboard","ssd"),("mainboard","hdd"))
+
+
+def bios_rule(cpu: dict, board: dict) -> dict:
+    label = "Danh sách CPU và phiên bản BIOS"
+    match = re.search(r"\b([ABHQXZ]\d{3}E?)\b", (board["specs"].get("chipset") or "").upper())
+    native = NATIVE.get(match[1]) if match else None
+    family = cpu_family(cpu.get("name",""))
+    if native is None or family[1] is None:
+        return {"key":"bios","label":label,"status":"unknown",
+                "message":"Kiểm tra danh sách CPU hỗ trợ và BIOS theo đúng phiên bản bo mạch chủ."}
+    if family in native:
+        return {"key":"bios","label":label,"status":"compatible","message":f"Chipset {match[1]} hỗ trợ sẵn thế hệ CPU này."}
+    return {"key":"bios","label":label,"status":"warning",
+            "message":f"Chipset {match[1]} ra mắt trước hoặc khác thế hệ CPU này: có thể cần cập nhật BIOS. Hỏi cửa hàng trước khi mua."}
+
+
+def desktop_specs(item: dict) -> dict:
+    """RAM không ghi kiểu thanh: tên không nhắc laptop hoặc SO-DIMM thì coi là RAM máy bàn."""
+    specs = item["specs"]
+    if item["category"]=="ram" and not specs.get("form_factor") and not re.search(r"laptop|notebook|so-?dimm",plain(item.get("name",""))):
+        return {**specs,"form_factor":"DIMM"}
+    return specs
+
+
+def evaluate(items: list[dict], budget: int | None) -> dict:
+    by_category = {item["category"]:item for item in items}
+    if "hdd" in by_category and "ssd" not in by_category:
+        required = tuple(x if x!="ssd" else "hdd" for x in REQUIRED)
+    else:
+        required = REQUIRED
+    missing = [LABELS[x] if x in LABELS else "Ổ lưu trữ" for x in required if x not in by_category]
+    checks = []
+    for left,right in PAIRS:
+        if left in by_category and right in by_category:
+            checks.extend(pair_checks(left,desktop_specs(by_category[left]),right,desktop_specs(by_category[right]),by_category[right]["quantity"]))
+            if (left,right)==("cpu","mainboard") and checks[-1]["status"]=="compatible":
+                checks.append(bios_rule(by_category["cpu"],by_category["mainboard"]))
+    power = None
+    if all(x in by_category for x in ("cpu","gpu","psu")):
+        gpu = gpu_watts(by_category["gpu"])
+        power = cpu_watts(by_category["cpu"])+gpu+100 if gpu else None
+        checks.append(make_rule("psu","Công suất nguồn dự kiến",power,by_category["psu"]["specs"].get("wattage"),
+                     lambda want,have:want<=have,"Công suất nguồn thấp hơn mức dự kiến."))
+    sata=[item for item in items if item["category"] in {"ssd","hdd"} and item["specs"].get("interface")=="sata"]
+    if len(sata)>1 and "mainboard" in by_category:
+        checks.append(make_rule("sata_total","Tổng số cổng SATA",sum(item["quantity"] for item in sata),
+                     by_category["mainboard"]["specs"].get("sata_ports"),lambda want,have:want<=have,
+                     "Tổng số ổ SATA vượt số cổng đã ghi nhận."))
+    total = sum(item["price"]*item["quantity"] for item in items if item["price"] is not None)
+    incomplete = any(item["price"] is None for item in items)
+    if budget is not None:
+        checks.append(make_rule("budget","Ngân sách",total,budget,lambda x,y:x<=y,"Phần giá đã biết vượt ngân sách."))
+        if incomplete and total <= budget:
+            checks[-1].update(status="unknown",message="Một hoặc nhiều linh kiện chưa có giá.")
+    if len(items) != len(by_category):
+        checks.append({"key":"duplicates","label":"Số nhóm linh kiện","status":"incompatible","message":"Chọn một mẫu cho mỗi nhóm tương thích."})
+    status = "incompatible" if any(x["status"]=="incompatible" for x in checks) else "unknown" if missing or any(x["status"]=="unknown" for x in checks) else "compatible"
+    return {"items":items,"status":status,"checks":checks,"missing":missing,"total":total,
+            "known_total":not incomplete,"remaining":budget-total if budget is not None and not incomplete else None,
+            "estimated_psu_w":power}

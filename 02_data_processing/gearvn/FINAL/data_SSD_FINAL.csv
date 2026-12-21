@@ -1,0 +1,22 @@
+﻿product_name,sku,price,product_url,brand,shop_name,category,capacity,form_factor,interface,read_speed,write_speed,nand_type,tbw
+Ổ Cứng SSD GIGABYTE AORUS Gen4 5000E SSD 500GB (AG450E500G-G),,,,,,Component,500GB,M.2 2280 | 80 x 22 x 2.3 mm,"NVMe PCIe Gen 4.0 x4 | PCI-Express 4.0x4, NVMe 1.4","Lên đến 5,000 MB/giây","Lên đến 3,800 MB/giây",3D TLC NAND | 3D TLC NAND Flash,"1,5 triệu giờ"
+Ổ cứng SSD Corsair MP600 CORE XT 4TB PCIe 4.0 Gen4 (CSSD-F4000GBMP600CXT),,,,,,Component,"1,500,000 hours | 900",M.2 2280,NVMe PCIe Gen 4.0 x4 | PCIE* 4 x 4,"Up to 5,000MB/s","Up to 4,400MB/s",3D TLC NAND | 3D QLC,900TBW | 900
+Ổ cứng SSD Corsair MP600 CORE XT 2TB PCIe 4.0 Gen4 (CSSD-F2000GBMP600CXT),,,,,,Component,"1,500,000 hours | 450",M.2 2280,NVMe PCIe Gen 4.0 x4 | PCIE* 4 x 4,"Up to 5,000MB/s","Up to 3,500MB/s",QLC (Quad-Level Cell) | 3D QLC,450TBW | 450
+Ổ cứng SSD Corsair MP600 CORE XT 1TB PCIe 4.0 Gen4 (CSSD-F1000GBMP600CXT),,,,,,Component,"1,500,000 hours | 250",M.2 2280,NVMe PCIe Gen 4.0 x4 | PCIE* 4 x 4,"Up to 5,000MB/s","Up to 3,500MB/s",3D QLC NAND | 3D QLC,250TBW | 250
+Ổ Cứng SSD PNY CS900 500GB Sata3,,,,,,Component,"200 TB | 500 GB | 2,000,000 giờ",2.5 inch,SATA III (6Gb/s),550 MB/s,500 MB/s,3D NAND,200 TB
+Ổ cứng SSD MSI SPATIUM M480 PRO PCIe 4.0 NVMe M.2 1TB,,,,,,Component,1500000 giờ,M.2 2280 | 80.40mm (L) x 24.00mm (W) x 10.70mm (H),"NVMe PCIe Gen 4.0 x4 | PCIe Gen4x4, NVMe 1.4",7400 MB/s,6000 MB/s,3D NAND,
+Ổ cứng SSD MSI Spatium S270 960GB SATA3,,,,,,Component,,"2.5 inch | SATA 2.5"" | 100.20mm (L) x 69.85mm (W) x 7.00mm (H)",SATA III (6Gb/s) | SATA III 6Gbs,500 MB/s,450 MB/s,3D NAND,
+Ổ cứng SSD Samsung 9100 PRO NVMe M.2 2TB Gen5,,,,,,Component,600 TB TB | 2 TB GB | 1500000 giờ,M.2 2280,NVMe PCIe Gen 5.0 x4,Up to 14700 MB/s MB/s,Up to 13300 MB/s MB/s,3D V-NAND,600 TB TB
+Ổ cứng SSD Samsung 9100 PRO NVMe M.2 1TB Gen5,,,,,,Component,600 TB TB | 1 TB GB | 1500000 giờ,M.2 2280,NVMe PCIe Gen 5.0 x4,Up to 14700 MB/s MB/s,Up to 13300 MB/s MB/s,3D V-NAND,600 TB TB
+Ổ cứng SSD Kingston NV3 2TB M.2 PCIe NVMe Gen4,,,,,,Component,640 TB | 2000 GB | 2000000 giờ | 500GB,"M.2 2280 | 22 mm x 80 mm x 2,1 mm",NVMe PCIe Gen 4.0 x4 | PCIe 4.0 x4 NVMe,6000 MB/s,5000 MB/s | 6.000/5.000 MB/giây,QLC (Quad-Level Cell) | 3D,640 TB | 2.000.000 giờ)
+Ổ cứng SSD Kingston NV3 1TB M.2 PCIe NVMe Gen4,,,,,,Component,320TB TB | 1TB GB | 2000000 giờ | 1TB,"M.2 2280 | 22 mm x 80 mm x 2,1 mm",NVMe PCIe Gen 4.0 x4 | PCIe 4.0 x4 NVMe,6000 MB/s,4000 MB/s | 6.000/4.000 MB/giây,3D NAND | 3D,320TB TB | 2.000.000 giờ)
+Ổ cứng SSD Kingston NV3 500GB M.2 PCIe NVMe Gen4,,,,,,Component,320TB TB | 500 GB | 2000000 giờ | 500GB,"M.2 2280 | 22 mm x 80 mm x 2,1 mm",NVMe PCIe Gen 4.0 x4 | PCIe 4.0 x4 NVMe,6000 MB/s | 5000 MB/s,4000 MB/s | 3000 MB/s | 5.000/3.000 MB/giây,3D NAND | 3D,320TB TB | 2.000.000 giờ)
+Ổ Cứng SSD Samsung 990 PRO 4TB M.2 PCIe Gen4 NVMe (MZ-V9P4T0BW),,,,,,Component,2400 TB | 4000 GB | 4 TB | 1500000 giờ,M.2 2280,"NVMe PCIe Gen 4.0 x4 | PCIe Gen4.0 x4, NVMe1.3c","7450 MB/s | 1,600,000 IOPS","6900 MB/s | 1,550,000 IOPS",3D TLC NAND | Samsung V-NAND TLC,2400 TB
+Ổ cứng SSD Samsung 990 EVO Plus 1TB M.2 PCIe Gen4 NVMe (MZ-V9S1T0BW),,,,,,Component,600 TB | 1000 GB | 1500000 giờ,M.2 2280,NVMe PCIe Gen 4.0 x4,7150 MB/s,6300 MB/s,3D TLC NAND,600 TB
+Ổ cứng SSD MSI SPATIUM M580 PCIe 5.0 NVMe M.2 FROZR 4TB,,,,,,Component,"3,000 | Up to 1,600,000 Hours",M.2 2280 | 94.80mm (L) x 24.00mm (W) x 71.65mm (H),"NVMe PCIe Gen 5.0 x4 | PCIe Gen5x4, NVMe 2.0","14,100 MB/s","12,600 MB/s",3D NAND,"3,000"
+Ổ Cứng SSD GIGABYTE NVMe V2 256GB (G3NVMEV2256G),,,,,,Component,"100TBW TB | 256 GB | 1,500,000 giờ",M.2 2280,NVMe PCIe Gen 3.0 x4,"3,200 MB/s MB/s","1,200MB/s MB/s",3D TLC NAND,100TBW TB
+Ổ cứng SSD KINGMAX Zeus 512GB PQ3480 NVMe M.2 2280 PCIe Gen 3.0 x4,,,,,,Component,360TB TB,,,1950-2500 MB/s MB/s,1550-2100 MB/s MB/s,3D NAND,360TB TB
+Ổ Cứng SSD Samsung 990 PRO 2TB PCIe Gen4 NVMe (MZ-V9P2T0BW),,,,,,Component,2 TB | 1200 TB,M.2 2280,"NVMe PCIe Gen 4.0 x4 | PCIe Gen4.0 x4, NVMe1.3c",7450 MB/s,6900 MB/s,TLC (Triple-Level Cell) | Samsung V-NAND 3-bit TLC,1200 TB
+Ổ cứng SSD Kingston KC2500 500GB PCIe Gen 3.0,,,,,,Component,,M.2 2280,NVMe PCIe Gen 3.0 x4,,,3D TLC NAND,
+Ổ cứng SSD Kingston KC2500 250GB PCIe Gen 3.0,,,,,,Component,,M.2 2280,NVMe PCIe Gen 3.0 x4,,,3D TLC NAND,
+Ổ Cứng SSD Samsung 990 PRO 1TB PCIe Gen4 NVMe (MZ-V9P1T0BW),,,,,,Component,,M.2 2280,NVMe PCIe Gen 4.0 x4,,,TLC (Triple-Level Cell),

@@ -1,0 +1,94 @@
+{
+  "name": "LightGBM trực tiếp đa kỳ",
+  "version": "20261202T095030Z-c5590a",
+  "feature_schema": [
+    "lag1",
+    "lag7",
+    "lag14",
+    "lag30",
+    "moving7",
+    "std7",
+    "weekday",
+    "month"
+  ],
+  "validation": "Huấn luyện theo thời gian, khoảng cách đủ chân trời giữa target train và mốc dự báo test.",
+  "metrics": {
+    "7": {
+      "LightGBM": {
+        "mae": 409719.85,
+        "rmse": 1384503.64,
+        "smape": 4.88,
+        "direction_accuracy": 0.7054
+      },
+      "Naive": {
+        "mae": 462499.61,
+        "rmse": 1473119.87,
+        "smape": 5.52,
+        "direction_accuracy": 0.0078
+      },
+      "Moving Average": {
+        "mae": 366767.54,
+        "rmse": 1019708.74,
+        "smape": 4.3,
+        "direction_accuracy": 0.5669
+      },
+      "train_rows": 13621,
+      "test_rows": 2570,
+      "validation_rows": 1542,
+      "test_start": "2026-11-16"
+    },
+    "14": {
+      "LightGBM": {
+        "mae": 109994.1,
+        "rmse": 388094.16,
+        "smape": 1.1,
+        "direction_accuracy": 0.9961
+      },
+      "Naive": {
+        "mae": 371035.02,
+        "rmse": 1117417.53,
+        "smape": 4.11,
+        "direction_accuracy": 0.0039
+      },
+      "Moving Average": {
+        "mae": 436401.61,
+        "rmse": 1151627.18,
+        "smape": 5.05,
+        "direction_accuracy": 0.2335
+      },
+      "train_rows": 12593,
+      "test_rows": 514,
+      "validation_rows": 0,
+      "test_start": "2026-11-17"
+    },
+    "30": {
+      "LightGBM": {
+        "mae": 139276.57,
+        "rmse": 507393.4,
+        "smape": 1.53,
+        "direction_accuracy": 0.6381
+      },
+      "Naive": {
+        "mae": 119636.46,
+        "rmse": 380537.37,
+        "smape": 1.37,
+        "direction_accuracy": 0.0156
+      },
+      "Moving Average": {
+        "mae": 152995.16,
+        "rmse": 523692.44,
+        "smape": 1.62,
+        "direction_accuracy": 0.5497
+      },
+      "train_rows": 5911,
+      "test_rows": 1799,
+      "validation_rows": 0,
+      "test_start": "2026-10-27"
+    }
+  },
+  "artifact": "ml/artifacts/20261202T095030Z-c5590a/forecast-lightgbm-demo.joblib",
+  "quality_pass": false,
+  "source_exclusions": [
+    "gearvn"
+  ]
+}

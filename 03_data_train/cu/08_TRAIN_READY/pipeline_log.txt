@@ -1,0 +1,146 @@
+
+═══ [1/11] CPU ═══
+  ✓ 603 dòng | tdp null=0 | socket null=68
+
+═══ [2/11] GPU ═══
+  Xóa 839 duplicate → còn 1346 dòng
+  Đặt NaN cho 43 length_mm < 100mm (sai chiều)
+  length_mm null còn: 11
+  tdp_watt null còn: 21
+  pcie_version unique: ['PCIe 2.0', 'PCIe 3.0', 'PCIe 4.0', 'PCIe 5.0']
+  ✓ 1346 dòng | price null=0
+
+═══ [3/11] MAINBOARD ═══
+  form_factor: {'ATX': 1545, 'MINI-ITX': 38, 'E-ATX': 2}
+  ✓ 1586 dòng | socket null=698 | vrm null=1474
+
+═══ [4/11] RAM ═══
+  Lọc non-RAM products → còn 1478 dòng
+    capacity: vá 442/454 null → còn 12
+    speed_mhz: vá 534/548 null → còn 14
+  ✓ 1478 dòng | capacity null=12 | speed null=14
+
+═══ [5/11] STORAGE ═══
+  ✓ 1344 dòng | interface null=843 | nand null=1017
+
+═══ [6/11] PSU ═══
+    wattage: vá 0/4 null → còn 4
+  ✓ 302 dòng | wattage null=4
+
+═══ [7/11] COOLING ═══
+    radiator_size: vá 7/128 null → còn 121
+  ✓ 141 dòng | Air=104 Liquid=37
+
+═══ [8/11] MONITOR ═══
+    screen_size: vá 124/961 null → còn 837
+  ✓ 2840 dòng | resolution null=443 | screen_size null=837
+
+═══ [9/11] CASE ═══
+  ✓ 706 dòng | case_type: {'Mid Tower': 607, 'Mini Tower': 42, 'Full Tower': 31, 'Micro Tower': 4}
+
+═══ [10/11] LAPTOP ═══
+    storage_capacity: vá 1604/2444 null → còn 840
+    ram_capacity: vá 2107/2598 null → còn 491
+    weight_kg: vá 0/295 null → còn 295
+  ✓ 3340 dòng | ram null=491 | storage null=840 | weight null=369
+
+═══ [11/11] PC_BUILD ═══
+    psu_wattage: vá 59/398 null → còn 339
+    ram_capacity: vá 309/764 null → còn 455
+  group_cpu_gpu_names: cpu_model 172 → 13 nhóm
+  group_cpu_gpu_names: gpu_model 184 → 29 nhóm
+  ✓ 790 dòng | psu_wattage null=339
+
+
+=================================================================
+GIAI ĐOẠN 2: SKLEARN FEATURE ENGINEERING (Scaling + Encoding)
+=================================================================
+
+[CPU]
+  Input : (603, 15)
+  Output: (603, 64) (6 numeric → MinMaxScaler | 2 cat → OHE)
+  Saved : TRAIN_READY_CPU.csv + pipeline_CPU.joblib
+  Numeric range: min=1.000 max=292999008.000 (kỳ vọng [0.0, 1.0])
+
+[GPU]
+  Input : (1346, 15)
+  Output: (1346, 129) (5 numeric → MinMaxScaler | 3 cat → OHE)
+  Saved : TRAIN_READY_GPU.csv + pipeline_GPU.joblib
+  Numeric range: min=2.000 max=345599008.000 (kỳ vọng [0.0, 1.0])
+
+[MAINBOARD]
+  Input : (1586, 15)
+  Output: (1586, 143) (4 numeric → MinMaxScaler | 4 cat → OHE)
+  Saved : TRAIN_READY_MAINBOARD.csv + pipeline_MAINBOARD.joblib
+  Numeric range: min=0.000 max=39990000.000 (kỳ vọng [0.0, 1.0])
+
+[RAM]
+  Input : (1478, 14)
+  Output: (1478, 17) (5 numeric → MinMaxScaler | 2 cat → OHE)
+  Saved : TRAIN_READY_RAM.csv + pipeline_RAM.joblib
+  Numeric range: min=1.000 max=80000000.000 (kỳ vọng [0.0, 1.0])
+
+[STORAGE]
+  Input : (1344, 14)
+  Output: (1344, 26) (5 numeric → MinMaxScaler | 3 cat → OHE)
+  Saved : TRAIN_READY_STORAGE.csv + pipeline_STORAGE.joblib
+  Numeric range: min=1.000 max=165000000.000 (kỳ vọng [0.0, 1.0])
+
+[PSU]
+  Input : (302, 13)
+  Output: (302, 18) (2 numeric → MinMaxScaler | 2 cat → OHE)
+  Saved : TRAIN_READY_PSU.csv + pipeline_PSU.joblib
+  Numeric range: min=110.000 max=94990000.000 (kỳ vọng [0.0, 1.0])
+
+[COOLING]
+  Input : (141, 13)
+  Output: (141, 11) (4 numeric → MinMaxScaler | 1 cat → OHE)
+  Saved : TRAIN_READY_COOLING.csv + pipeline_COOLING.joblib
+  Numeric range: min=1.000 max=10900000.000 (kỳ vọng [0.0, 1.0])
+
+[MONITOR]
+  Input : (2840, 15)
+  Output: (2840, 35) (4 numeric → MinMaxScaler | 3 cat → OHE)
+  Saved : TRAIN_READY_MONITOR.csv + pipeline_MONITOR.joblib
+  Numeric range: min=0.020 max=345820000.000 (kỳ vọng [0.0, 1.0])
+
+[CASE]
+  Input : (706, 19)
+  Output: (706, 23) (4 numeric → MinMaxScaler | 2 cat → OHE)
+  Saved : TRAIN_READY_CASE.csv + pipeline_CASE.joblib
+  Numeric range: min=4.000 max=99990000.000 (kỳ vọng [0.0, 1.0])
+
+[LAPTOP]
+  Input : (3340, 16)
+  Output: (3340, 17) (5 numeric → MinMaxScaler | 1 cat → OHE)
+  Saved : TRAIN_READY_LAPTOP.csv + pipeline_LAPTOP.joblib
+  Numeric range: min=0.000 max=182990000.000 (kỳ vọng [0.0, 1.0])
+
+[PC_BUILD]
+  Input : (790, 14)
+  Output: (790, 52) (3 numeric → MinMaxScaler | 2 cat → OHE)
+  Saved : TRAIN_READY_PC_BUILD.csv + pipeline_PC_BUILD.joblib
+  Numeric range: min=1.000 max=479000000.000 (kỳ vọng [0.0, 1.0])
+
+
+=================================================================
+✅ HOÀN TẤT — KẾT QUẢ CUỐI CÙNG
+=================================================================
+  📁 Clean data : D:\DACSM\03_data_train\07_PASSFINAL
+  📁 Train data : D:\DACSM\03_data_train\08_TRAIN_READY
+
+  Cách dùng TRAIN_READY_*.csv để train model:
+
+    import pandas as pd
+    from sklearn.model_selection import train_test_split
+
+    df = pd.read_csv('TRAIN_READY_GPU.csv')
+    X  = df.drop(columns=['product_name','sku','shop_name','brand','category'])
+    X_train, X_test = train_test_split(X, test_size=0.2, random_state=42)
+
+  Cách dùng pipeline khi predict (sản phẩm mới):
+
+    import joblib
+    pipe = joblib.load('pipeline_GPU.joblib')
+    X_new = pipe.transform(df_new_products)   # tự scale + encode
+=================================================================

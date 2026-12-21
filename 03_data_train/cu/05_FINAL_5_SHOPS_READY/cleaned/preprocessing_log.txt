@@ -1,0 +1,72 @@
+
+═══ GPU ═══
+  tdp_watt: sửa 1522 dòng sai (PSU wattage) → TDP thực
+  length_mm: sửa 2111 dòng không hợp lệ (<50mm / =0)
+  Dedup: xóa 839 dòng trùng (còn 1346)
+  ✓ Lưu CLEANED_GPU.csv — 1346 dòng
+
+═══ LAPTOP ═══
+  storage_capacity: fix 2444 dòng (dùng ssd_gb + regex)
+  ram_capacity: đồng bộ với ram_gb
+  cpu_detail: bổ sung 1753 dòng từ cột raw 'cpu'
+  gpu_detail: bổ sung 1667 dòng từ cột raw 'vga'
+  ram_type: bổ sung 1347 dòng từ cột raw 'loai_ram'
+  display_detail: bổ sung 1749 dòng từ cột raw 'man_hinh'
+  ✓ Lưu CLEANED_LAPTOP.csv — 3340 dòng
+
+═══ PC_BUILD ═══
+  ram_capacity: bóc từ product_name cho 789 dòng
+  case_airflow: xóa 21 giá trị 'kính/glass' → NaN
+  ✓ Lưu CLEANED_PC_BUILD.csv — 790 dòng
+
+═══ MAINBOARD ═══
+  socket: vá 660/709 dòng null từ product_name (còn 49 chưa vá)
+  vrm_phases: thay 0 dòng = 0 → NaN
+  ✓ Lưu CLEANED_MAINBOARD.csv — 1586 dòng
+
+═══ MONITOR ═══
+  resolution: chuẩn hóa về format WxH
+  screen_size: xử lý 2168 dòng = 0/null
+  response_time: xử lý 2225 dòng = 0/null
+  ✓ Lưu CLEANED_MONITOR.csv — 2840 dòng
+
+═══ STORAGE ═══
+  interface: chuẩn hóa + vá 772 null từ product_name
+  nand_type: bóc được 9/799 dòng null từ product_name
+  ✓ Lưu CLEANED_STORAGE.csv — 1344 dòng
+
+═══ PSU ═══
+  modularity: chuẩn hóa format + vá 58/192 null từ product_name
+  efficiency_rating: chuẩn hóa format + vá 42/110 null từ product_name
+  ✓ Lưu CLEANED_PSU.csv — 302 dòng
+
+═══ COOLING ═══
+  socket_support: dọn ký tự \xa0 và xuống dòng cho 20 dòng
+  ✓ Lưu CLEANED_COOLING.csv — 141 dòng
+
+═══ CASE ═══
+  airflow_design: xóa 288 giá trị 'kính/glass' → NaN
+  ✓ Lưu CLEANED_CASE.csv — 706 dòng
+
+═══ CPU ═══
+  ✓ Lưu CLEANED_CPU.csv — 603 dòng (drop ram_gb/ssd_gb)
+
+═══ RAM ═══
+  ✓ Lưu CLEANED_RAM.csv — 1478 dòng (drop ram_gb/ssd_gb)
+
+
+=======================================================
+HOÀN TẤT TIỀN XỬ LÝ
+=======================================================
+File đầu ra: D:\DACSM\03_data_train\05_FINAL_5_SHOPS_READY\cleaned/
+  CLEANED_CASE.csv                 706 dòng × 17 cột  |  null: 18.2%
+  CLEANED_COOLING.csv              141 dòng × 15 cột  |  null: 24.0%
+  CLEANED_CPU.csv                  603 dòng × 16 cột  |  null: 20.1%
+  CLEANED_GPU.csv                 1346 dòng × 17 cột  |  null: 20.9%
+  CLEANED_LAPTOP.csv              3340 dòng × 18 cột  |  null: 37.5%
+  CLEANED_MAINBOARD.csv           1586 dòng × 17 cột  |  null: 23.4%
+  CLEANED_MONITOR.csv             2840 dòng × 17 cột  |  null: 28.7%
+  CLEANED_PC_BUILD.csv             790 dòng × 16 cột  |  null: 32.7%
+  CLEANED_PSU.csv                  302 dòng × 15 cột  |  null: 28.3%
+  CLEANED_RAM.csv                 1478 dòng × 16 cột  |  null: 28.0%
+  CLEANED_STORAGE.csv             1344 dòng × 16 cột  |  null: 27.3%

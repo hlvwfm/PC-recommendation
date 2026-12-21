@@ -1,0 +1,60 @@
+{
+  "task": "clustering:gpu",
+  "name": "K-Means",
+  "version": "20261220T234021Z-72823c",
+  "data_mode": "live",
+  "training_date": "2026-12-20T23:40:26.614436+00:00",
+  "feature_schema": [
+    "price",
+    "vram_gb",
+    "length_mm"
+  ],
+  "rows": 1214,
+  "metrics": {
+    "2": {
+      "silhouette": 0.73762,
+      "inertia": 2322.66
+    },
+    "3": {
+      "silhouette": 0.59552,
+      "inertia": 1564.27
+    },
+    "4": {
+      "silhouette": 0.60352,
+      "inertia": 1045.13
+    },
+    "5": {
+      "silhouette": 0.4673,
+      "inertia": 731.02
+    },
+    "6": {
+      "silhouette": 0.46201,
+      "inertia": 499.25
+    }
+  },
+  "hyperparameters": {
+    "selected_k": 2,
+    "n_init": 10
+  },
+  "preprocessor": "Điền median và StandardScaler",
+  "profiles": [
+    {
+      "id": 0,
+      "count": 1167,
+      "average_price": 22767711
+    },
+    {
+      "id": 1,
+      "count": 47,
+      "average_price": 231962659
+    }
+  ],
+  "artifact": "ml/artifacts/20261220T234021Z-72823c/gpu-clusters.joblib",
+  "checksum": "ea2c9fd4df2fe4242bc04ebbe0cce5342bf6cd1a5dc5fd979d013c8b951e1e25",
+  "figure": "reports/figures/20261220T234021Z-72823c/gpu-clustering.png",
+  "quality_pass": true,
+  "dataset_version": "98229dde81550bbd3c5714671318de7532136f2e42fd5f278484a678ec0675ca",
+  "source_exclusions": [
+    "gearvn"
+  ]
+}

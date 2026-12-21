@@ -1,0 +1,707 @@
+product_name,sku,shop_name,brand,category,num__price,num__gpu_length_max,num__cpu_cooler_height_max,num__psu_length_max,cat__case_type__Full Tower,cat__case_type__Micro Tower,cat__case_type__Mid Tower,cat__case_type__Mini Tower,cat__case_type__Unknown,cat__supported_mainboards__ATX,cat__supported_mainboards__ATX|MICRO-ATX,cat__supported_mainboards__ATX|MICRO-ATX|MINI-ITX,cat__supported_mainboards__ATX|MINI-ITX,cat__supported_mainboards__E-ATX|ATX,cat__supported_mainboards__E-ATX|ATX|MICRO-ATX|MINI-ITX,cat__supported_mainboards__E-ATX|ATX|MINI-ITX,cat__supported_mainboards__MINI-ITX,cat__supported_mainboards__Unknown
+Vỏ Case Xigmatek NYC Đen,Unknown,NguyenCongPC,Unknown,CASE,690000.0,295.0,160.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake Level 20 GT,Unknown,NguyenCongPC,Unknown,CASE,4390000.0,310.0,200.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake Core P3 TG Pro Black,Unknown,NguyenCongPC,Unknown,CASE,3450000.0,410.0,167.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case KENOO ESPORT G562 - Black (Mid Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,600000.0,320.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Case VITRA NEFERTITI G8 TEMPER GLASS,Unknown,NguyenCongPC,Unknown,CASE,1200000.0,380.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+"Vỏ Case Corsair ICUE 5000D RGB Airflow, True White (CC-9011243-WW)",Unknown,NguyenCongPC,Unknown,CASE,4990000.0,400.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 5000D Black Tempered Glass,Unknown,NguyenCongPC,Unknown,CASE,3450000.0,420.0,170.0,225.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Xigmatek Pura ML Arctic EN48470 (M-ATX, Premium Gaming, ARGB Lighting Bar)",Unknown,NguyenCongPC,Unknown,CASE,850000.0,280.0,175.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Segotep Gank 360 White,Unknown,NguyenCongPC,Unknown,CASE,1790000.0,390.0,175.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case X-TECH Gaming Starfall T4,Unknown,NguyenCongPC,Unknown,CASE,690000.0,315.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair ICUE 5000X RGB TG Black,Unknown,NguyenCongPC,Unknown,CASE,4490000.0,420.0,225.0,305.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case LIAN-LI O11 Dynamic XL ROG Certified White ( Model O11DXL-W ) (Full Tower/Màu Trắng),Unknown,NguyenCongPC,Unknown,CASE,5990000.0,446.0,167.0,210.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case VSP V212 (Hồng),Unknown,NguyenCongPC,Unknown,CASE,490000.0,150.0,225.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MSI MAG SHIELD 110R,Unknown,NguyenCongPC,Unknown,CASE,980000.0,300.0,160.0,270.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H7 WH/WH Elite White (CM-H71EW-01),Unknown,NguyenCongPC,Unknown,CASE,3900000.0,400.0,185.0,272.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon RGB SLIDER White,Unknown,NguyenCongPC,Unknown,CASE,930000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Mini Cooler Master Elite 343 (Mini Tower/ Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,750000.0,250.0,148.0,210.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek AQUARIUS S BLACK - EN46508,Unknown,NguyenCongPC,Unknown,CASE,1190000.0,320.0,240.0,200.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake Cube Level 20 XT CA-1L1-00F1WN-00,Unknown,NguyenCongPC,Unknown,CASE,1990000.0,400.0,250.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS TUF Gaming GT502 HORIZON WHITE,Unknown,NguyenCongPC,Unknown,CASE,4290000.0,400.0,120.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox NR200 (Mini ITX/Màu Trắng),Unknown,NguyenCongPC,Unknown,CASE,1590000.0,120.0,92.0,130.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Vỏ Case Cooler Master MasterBox MB400L With ODD,Unknown,NguyenCongPC,Unknown,CASE,1000000.0,360.0,280.0,140.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Asus TUF Gaming GT501 White Edition,Unknown,NguyenCongPC,Unknown,CASE,3990000.0,420.0,180.0,240.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+VỎ CASE COUGAR CONQUER,Unknown,NguyenCongPC,Unknown,CASE,5990000.0,360.0,160.0,210.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek XA-20,Unknown,NguyenCongPC,Unknown,CASE,330000.0,330.0,158.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MASTERBOX K501L ARGB (Mid Tower/E-ATX/Kính),Unknown,NguyenCongPC,Unknown,CASE,1190000.0,360.0,165.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case ASUS ROG Hyperion EVA-02 Edition,Unknown,NguyenCongPC,Unknown,CASE,13990000.0,460.0,120.0,240.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H7 Flow Black/White (CM-H71FG-01),Unknown,NguyenCongPC,Unknown,CASE,3740000.0,400.0,185.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS ROG Strix Helios GX601 White Edition,Unknown,NguyenCongPC,Unknown,CASE,6990000.0,450.0,190.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Gigabyte Aorus AC500G,Unknown,NguyenCongPC,Unknown,CASE,2900000.0,420.0,420.0,190.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case GIGABYTE C301 Glass Black,Unknown,NguyenCongPC,Unknown,CASE,2590000.0,100.0,170.0,100.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case NZXT H9 Flow Black (CM-H91FB-01),Unknown,NguyenCongPC,Unknown,CASE,3580000.0,435.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake The Tower 100 Snow White,Unknown,NguyenCongPC,Unknown,CASE,1490000.0,330.0,190.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Vỏ Case Thermaltake Core P8 Black Tempered Glass Full Tower Chassis,Unknown,NguyenCongPC,Unknown,CASE,4490000.0,280.0,180.0,200.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case MIK Nexus M - White,Unknown,NguyenCongPC,Unknown,CASE,650000.0,340.0,155.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek X Battleship,Unknown,NguyenCongPC,Unknown,CASE,1900000.0,320.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon LIT 100 RGB,Unknown,NguyenCongPC,Unknown,CASE,1190000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Gamemax Brufen C1 - BLACK (Mid Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,850000.0,340.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case VSP P18+ White (ATX | Màu Trắng),Unknown,NguyenCongPC,Unknown,CASE,600000.0,293.0,120.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MASTERBOX 520 MESH Black,Unknown,NguyenCongPC,Unknown,CASE,2050000.0,360.0,120.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox TD500,Unknown,NguyenCongPC,Unknown,CASE,1590000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case Cooler Master MasterBox MB400L Without ODD,Unknown,NguyenCongPC,Unknown,CASE,1000000.0,360.0,166.0,140.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VSP X4 AQUANAUT PREMIUM GAMING ATX WHITE,Unknown,NguyenCongPC,Unknown,CASE,940000.0,400.0,240.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H9 Flow White (CM-H91FW-01),Unknown,NguyenCongPC,Unknown,CASE,3250000.0,435.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H1 V2 MATTE BLACK,Unknown,NguyenCongPC,Unknown,CASE,9170000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Vỏ Case Asus ROG Strix Helios II Hatsune Miku Edition,Unknown,NguyenCongPC,Unknown,CASE,11040000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VSP ESPORT ROG ES1 Gaming White,Unknown,NguyenCongPC,Unknown,CASE,990000.0,360.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H7 BK/BK Flow Black (CM-H71FB-01),Unknown,NguyenCongPC,Unknown,CASE,3070000.0,400.0,185.0,272.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon MS-Z1000 Black,Unknown,NguyenCongPC,Unknown,CASE,1290000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair Carbide Series SPEC-01 Red LED Gaming (Mid Tower/Màu Đen ),Unknown,NguyenCongPC,Unknown,CASE,1250000.0,414.0,414.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK ALPHA - CUBI BLACK (EN41921),Unknown,NguyenCongPC,Unknown,CASE,2490000.0,420.0,360.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+VỎ CASE MIK AETHER BLACK (MATX/MID TOWER/MÀU ĐEN),Unknown,NguyenCongPC,Unknown,CASE,690000.0,310.0,310.0,210.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS PA602 PROART WOOD Edition - Tempered Glass Panel,Unknown,NguyenCongPC,Unknown,CASE,6990000.0,450.0,190.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case MIK STORM 360 BLACK – 3FA,Unknown,NguyenCongPC,Unknown,CASE,1590000.0,410.0,185.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK STORM 360 BLACK,Unknown,NguyenCongPC,Unknown,CASE,1230000.0,410.0,185.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon Shark Zone C10,Unknown,NguyenCongPC,Unknown,CASE,890000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case HYTE Y70 Cảm Ứng (Black/Black),Unknown,NguyenCongPC,Unknown,CASE,12300000.0,360.0,180.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK GAMING X ARCTIC 3FX (EN46720),Unknown,NguyenCongPC,Unknown,CASE,950000.0,320.0,160.0,165.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Antec C8 Wood,Unknown,NguyenCongPC,Unknown,CASE,2600000.0,440.0,175.0,210.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case Xigmatek TRIPLE X EN44245,Unknown,NguyenCongPC,Unknown,CASE,700000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case Cooler Master MASTERBOX MB520 ARGB,Unknown,NguyenCongPC,Unknown,CASE,1990000.0,410.0,165.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case NZXT H710i Smart Matte Black Red,Unknown,NguyenCongPC,Unknown,CASE,2890000.0,413.0,185.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ANTEC FLUX PRO WHITE,Unknown,NguyenCongPC,Unknown,CASE,3800000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+"Vỏ Case ASUS ROG Z11 (M-ATX , ITX /Màu Đen) - W Seven",Unknown,NguyenCongPC,Unknown,CASE,2490000.0,320.0,120.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Aqua III Arctic,Unknown,NguyenCongPC,Unknown,CASE,1390000.0,410.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Jetek 9015 (Mini Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,750000.0,255.0,75.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case HYTE Y70 Cảm Ứng (White/Black),Unknown,NguyenCongPC,Unknown,CASE,12300000.0,360.0,180.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master HAF 700 EVO (H700E-IGNN-S00),Unknown,NguyenCongPC,Unknown,CASE,9990000.0,360.0,166.0,200.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Sharkoon TG4M RGB,Unknown,NguyenCongPC,Unknown,CASE,1290000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair Carbide Series 678C - Trắng,Unknown,NguyenCongPC,Unknown,CASE,2990000.0,370.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case HYTE Y70 Cảm Ứng (White/White),Unknown,NguyenCongPC,Unknown,CASE,12600000.0,360.0,180.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK STORM 360 WHITE – 3FA,Unknown,NguyenCongPC,Unknown,CASE,1690000.0,410.0,185.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS ProArt PA602 Black (E-ATX),Unknown,NguyenCongPC,Unknown,CASE,6490000.0,450.0,120.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK BARBATOS M WHITE (M-ATX),Unknown,NguyenCongPC,Unknown,CASE,1200000.0,360.0,240.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Mini MicroATX ASUS Prime AP201 MESH BLACK (Matx / USB C / 33 Lit),Unknown,NguyenCongPC,Unknown,CASE,1350000.0,338.0,120.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech Air 900 ARGB White,Unknown,NguyenCongPC,Unknown,CASE,1040000.0,360.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Montech SKY TWO Black,Unknown,NguyenCongPC,Unknown,CASE,1890000.0,400.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case AeroCool Cipher-S-BK-V1,Unknown,NguyenCongPC,Unknown,CASE,1490000.0,290.0,160.0,229.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Infinity Raven – Mid Tower,Unknown,NguyenCongPC,Unknown,CASE,585000.0,289.0,160.0,170.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Máy Tính Corsair 7000D Airflow TG Black CC-9011218-WW,Unknown,NguyenCongPC,Unknown,CASE,5400000.0,450.0,190.0,225.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech Air X White,Unknown,NguyenCongPC,Unknown,CASE,1250000.0,360.0,163.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Thermaltake Suppressor F31 Power Cover Edition,Unknown,NguyenCongPC,Unknown,CASE,1890000.0,278.0,180.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake Core P3 TG,Unknown,NguyenCongPC,Unknown,CASE,3290000.0,280.0,180.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech Air 1000 Lite White (Mid Tower/Màu Trắng),Unknown,NguyenCongPC,Unknown,CASE,1250000.0,340.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake H570 TG ARGB Snow,Unknown,NguyenCongPC,Unknown,CASE,2990000.0,375.0,160.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case ASUS Prime AP201 CASE MESH White,Unknown,NguyenCongPC,Unknown,CASE,1390000.0,338.0,120.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Jetek G9018,Unknown,NguyenCongPC,Unknown,CASE,1890000.0,350.0,220.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair ICUE 5000X RGB TG White,Unknown,NguyenCongPC,Unknown,CASE,4490000.0,420.0,225.0,305.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+"Vỏ Case ASUS A21 White (M-ATX, Màu Trắng)",Unknown,NguyenCongPC,Unknown,CASE,1350000.0,380.0,120.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterCase SL600M Black Edition,Unknown,NguyenCongPC,Unknown,CASE,2990000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Sharkoon TG6 RGB,Unknown,NguyenCongPC,Unknown,CASE,1690000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VITRA POSEIDON G5 - 2 MẶT KÍNH,Unknown,NguyenCongPC,Unknown,CASE,730000.0,330.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox MB311L ARGB,Unknown,NguyenCongPC,Unknown,CASE,1550000.0,360.0,166.0,140.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK NYX AIR 3F EN40900,Unknown,NguyenCongPC,Unknown,CASE,650000.0,320.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon ELITE SHARK CA700 - NEW,Unknown,NguyenCongPC,Unknown,CASE,8999000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case JONSBO C4 Black Mid-Tower,Unknown,NguyenCongPC,Unknown,CASE,1500000.0,300.0,167.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Lian Li O11 Vision Compact – White (ATX, Mid Tower, Màu Trắng)",Unknown,NguyenCongPC,Unknown,CASE,3190000.0,408.0,167.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case Thermaltake Level 20 (Full Tower/Nhôm/Kính/CA-1J9-00F9WN-00),Unknown,NguyenCongPC,Unknown,CASE,23990000.0,260.0,200.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Infinity Hue - White - ATX Gaming Chassis (Mid Tower/Màu Trắng),Unknown,NguyenCongPC,Unknown,CASE,690000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech KING 95 PRO White,Unknown,NguyenCongPC,Unknown,CASE,3790000.0,420.0,175.0,190.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MSI MEG PROSPECT 700R,Unknown,NguyenCongPC,Unknown,CASE,8490000.0,400.0,185.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS TUF Gaming GT302 ARGB Black,Unknown,NguyenCongPC,Unknown,CASE,2590000.0,407.0,280.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech Air X Black,Unknown,NguyenCongPC,Unknown,CASE,1250000.0,360.0,163.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case VITRA CRYSTAL S1 LITE White ( MATX | Màu Trắng | Rad 240),Unknown,NguyenCongPC,Unknown,CASE,800000.0,320.0,155.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair Carbide Series 678C - Đen,Unknown,NguyenCongPC,Unknown,CASE,3990000.0,370.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case MONTECH KING 95 WHITE,Unknown,NguyenCongPC,Unknown,CASE,2790000.0,420.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case SAMA W03,Unknown,NguyenCongPC,Unknown,CASE,1400000.0,380.0,380.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case HYTE Y60 Mid Tower Black,Unknown,NguyenCongPC,Unknown,CASE,5490000.0,375.0,160.0,235.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case MSI MAG FORGE 100R,Unknown,NguyenCongPC,Unknown,CASE,1450000.0,330.0,160.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master COSMOS ALPHA,Unknown,NguyenCongPC,Unknown,CASE,8990000.0,400.0,160.0,210.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case César Bravery Trắng,Unknown,NguyenCongPC,Unknown,CASE,990000.0,360.0,157.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Segotep Memphis Black,Unknown,NguyenCongPC,Unknown,CASE,2050000.0,325.0,160.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case XIGMATEK NYX 3F EN40313,Unknown,NguyenCongPC,Unknown,CASE,690000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case NZXT H510 Elite MATTE WHITE,Unknown,NguyenCongPC,Unknown,CASE,3150000.0,360.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VSP T510 PINK,Unknown,NguyenCongPC,Unknown,CASE,650000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VSP GAMING FA01,Unknown,NguyenCongPC,Unknown,CASE,650000.0,360.0,120.0,120.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case HYTE Y60 Mid Tower White,Unknown,NguyenCongPC,Unknown,CASE,5490000.0,360.0,120.0,235.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK Focalors M Black,Unknown,NguyenCongPC,Unknown,CASE,890000.0,400.0,157.0,157.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VITRA CERES V305-M 3FRGB BLACK,Unknown,NguyenCongPC,Unknown,CASE,650000.0,280.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech Air 900 ARGB Black,Unknown,NguyenCongPC,Unknown,CASE,1040000.0,360.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Sharkoon RGB SLIDER Black,Unknown,NguyenCongPC,Unknown,CASE,690000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Cubi M NANO Black EN44953,Unknown,NguyenCongPC,Unknown,CASE,690000.0,330.0,158.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox MB511 Red Trim,Unknown,NguyenCongPC,Unknown,CASE,1390000.0,360.0,165.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox MB600L V2 Steel Panel,Unknown,NguyenCongPC,Unknown,CASE,1090000.0,360.0,161.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Antec C5 ARGB,Unknown,NguyenCongPC,Unknown,CASE,1700000.0,410.0,160.0,240.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case HYTE Y70 Cảm Ứng (Black/Red),Unknown,NguyenCongPC,Unknown,CASE,12300000.0,360.0,180.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Aquarius S Queen - EN46553,Unknown,NguyenCongPC,Unknown,CASE,1690000.0,320.0,240.0,200.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MASTERBOX 520 MESH White,Unknown,NguyenCongPC,Unknown,CASE,2300000.0,360.0,120.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case XIGMATEK SIROCON III,Unknown,NguyenCongPC,Unknown,CASE,880000.0,340.0,240.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case SAMA JAZOVO Plus XII Black,Unknown,NguyenCongPC,Unknown,CASE,750000.0,365.0,365.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech Air 100 Lite Black,Unknown,NguyenCongPC,Unknown,CASE,850000.0,161.0,161.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake S100 Tempered Glass Micro Chassis Black,Unknown,NguyenCongPC,Unknown,CASE,1090000.0,330.0,165.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox NR400 (M-ATX/Mini Tower/ Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,1380000.0,360.0,120.0,325.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS A23 Hatsune Miku Edition,Unknown,NguyenCongPC,Unknown,CASE,2600000.0,380.0,120.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon TG5 PRO RGB,Unknown,NguyenCongPC,Unknown,CASE,1690000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 5000D Airflow White,Unknown,NguyenCongPC,Unknown,CASE,3450000.0,420.0,170.0,225.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Xigmatek Pura ML EN48463 (M-ATX, Premium Gaming, ARGB Lighting Bar)",Unknown,NguyenCongPC,Unknown,CASE,790000.0,280.0,175.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case GIGABYTE AORUS GP AC300W Lite,Unknown,NguyenCongPC,Unknown,CASE,2550000.0,400.0,120.0,400.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK INFINITY QUEEN 1F (EN48977),Unknown,NguyenCongPC,Unknown,CASE,750000.0,310.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK XS-29 (MATX/Mid Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,268000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Máy Tính VSP 2882,Unknown,NguyenCongPC,Unknown,CASE,250000.0,220.0,145.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Corsair ICUE 4000D RGB Airflow, Black (CC-9011240-WW)",Unknown,NguyenCongPC,Unknown,CASE,3290000.0,360.0,170.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case Thermaltake Level 20 GT RGB Plus,Unknown,NguyenCongPC,Unknown,CASE,3500000.0,310.0,200.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case SAMA 3502,Unknown,NguyenCongPC,Unknown,CASE,590000.0,325.0,325.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS Prime AP201 TG MicroATX (Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,1550000.0,338.0,120.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 4000D Airflow Black,Unknown,NguyenCongPC,Unknown,CASE,1990000.0,360.0,170.0,180.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MASTERBOX K501L,Unknown,NguyenCongPC,Unknown,CASE,1290000.0,360.0,165.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case VITRA POSEIDON G1 - 2 MẶT KÍNH,Unknown,NguyenCongPC,Unknown,CASE,730000.0,330.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Máy Tính Xigmatek LUX G 3FX (Đen),Unknown,NguyenCongPC,Unknown,CASE,1290000.0,330.0,160.0,120.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech SKY TWO White,Unknown,NguyenCongPC,Unknown,CASE,1950000.0,400.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Asus TUF Gaming GT501,Unknown,NguyenCongPC,Unknown,CASE,3900000.0,420.0,180.0,240.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case ASUS A21 Black (M-ATX, Màu Đen)",Unknown,NguyenCongPC,Unknown,CASE,1290000.0,380.0,120.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek ZEUS M Spectrum Edition EN44023,Unknown,NguyenCongPC,Unknown,CASE,2390000.0,280.0,160.0,165.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Gamdias Atlas P2 CG (ATX, Màu Đen)",Unknown,NguyenCongPC,Unknown,CASE,2990000.0,430.0,180.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MSI MPG GUNGNIR 110R,Unknown,NguyenCongPC,Unknown,CASE,1900000.0,340.0,170.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H5 Flow White (CC-H51FW-01),Unknown,NguyenCongPC,Unknown,CASE,2100000.0,365.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 1000D Full Tempered Glass Aluminum,Unknown,NguyenCongPC,Unknown,CASE,11950000.0,400.0,180.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Xigmatek Aqua III Marvel Edition,Unknown,NguyenCongPC,Unknown,CASE,1340000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK ALPHA - META EN45004,Unknown,NguyenCongPC,Unknown,CASE,1690000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK ENDORPHIN M (EN41389) - GAMING M-ATX,Unknown,NguyenCongPC,Unknown,CASE,690000.0,300.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake View 51 Black ARGB Edition Tempered Glass,Unknown,NguyenCongPC,Unknown,CASE,2990000.0,300.0,175.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Montech Air 900 MESH White,Unknown,NguyenCongPC,Unknown,CASE,950000.0,165.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case NZXT H9 Elite White (CM-H91EW-01),Unknown,NguyenCongPC,Unknown,CASE,5290000.0,435.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H7 WH/WH Base White (CM-H71BW-01),Unknown,NguyenCongPC,Unknown,CASE,3070000.0,400.0,185.0,272.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Jonsbo D31 STD SCREEN Black,Unknown,NguyenCongPC,Unknown,CASE,2790000.0,360.0,168.0,100.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Asus TUF Gaming GT301,Unknown,NguyenCongPC,Unknown,CASE,1390000.0,320.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake AH T200 Black Micro Chassis,Unknown,NguyenCongPC,Unknown,CASE,3290000.0,320.0,150.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Gigabyte AORUS AC601G (E-ATX, Black, GB-AC601G)",Unknown,NguyenCongPC,Unknown,CASE,6990000.0,420.0,190.0,190.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case XIGMATEK X3 GD (EN48489) - PREMIUM GAMING M-ATX,Unknown,NguyenCongPC,Unknown,CASE,1689000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case Xigmatek BLAST M (M-ATX) - White,Unknown,NguyenCongPC,Unknown,CASE,850000.0,425.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case X-TECH Gaming F6,Unknown,NguyenCongPC,Unknown,CASE,750000.0,315.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Vitra Themis N1 Black,Unknown,NguyenCongPC,Unknown,CASE,790000.0,330.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Cubi M NANO Arctic EN44960 (Màu Trắng),Unknown,NguyenCongPC,Unknown,CASE,690000.0,330.0,158.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK LV12 MINI FLOW - WHITE,Unknown,NguyenCongPC,Unknown,CASE,590000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case XIGMATEK ENDORPHIN M ARTIC (EN41396) - GAMING M-ATX,Unknown,NguyenCongPC,Unknown,CASE,690000.0,300.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK HERO 3F (EN45129),Unknown,NguyenCongPC,Unknown,CASE,740000.0,310.0,165.0,165.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Gamdias Atlas M1 (White),Unknown,NguyenCongPC,Unknown,CASE,1450000.0,410.0,160.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MSI MPG SEKIRA 100P,Unknown,NguyenCongPC,Unknown,CASE,2490000.0,340.0,170.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case Asus ROG Strix Helios GUNDAM EDITION RGB EATX,Unknown,NguyenCongPC,Unknown,CASE,7590000.0,450.0,120.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Gamdias Atlas M1 (Black),Unknown,NguyenCongPC,Unknown,CASE,1450000.0,410.0,160.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Glacier FC-GL29A Black,Unknown,NguyenCongPC,Unknown,CASE,1190000.0,390.0,360.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK HERO II AIR 3F (EN41655),Unknown,NguyenCongPC,Unknown,CASE,690000.0,360.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK STORM 360 WHITE,Unknown,NguyenCongPC,Unknown,CASE,1330000.0,410.0,185.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Zeus M Queen Spectrum EN44030,Unknown,NguyenCongPC,Unknown,CASE,1990000.0,280.0,160.0,165.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Centaur Nova White (ATX, Mid Tower, Màu Trắng)",Unknown,NguyenCongPC,Unknown,CASE,990000.0,420.0,360.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake Core G21 Tempered Glass Edition,Unknown,NguyenCongPC,Unknown,CASE,1750000.0,410.0,160.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek XS-09 (M-ATX) EN46308,Unknown,NguyenCongPC,Unknown,CASE,235000.0,250.0,150.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case SEGOTEP SYNRAD 1,Unknown,NguyenCongPC,Unknown,CASE,690000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case Segotep Endura Pro+ Loong (White),Unknown,NguyenCongPC,Unknown,CASE,850000.0,360.0,178.0,260.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case MSI MPG SEKIRA 500G,Unknown,NguyenCongPC,Unknown,CASE,4890000.0,400.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ CASE MIK V30 ATX BLACK,Unknown,NguyenCongPC,Unknown,CASE,330000.0,370.0,160.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Antec C8 Aluminum White,Unknown,NguyenCongPC,Unknown,CASE,2800000.0,440.0,175.0,210.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case Montech KING 95 PRO Blue,Unknown,NguyenCongPC,Unknown,CASE,3790000.0,420.0,175.0,190.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Infinity N Classified Office,Unknown,NguyenCongPC,Unknown,CASE,330000.0,360.0,160.0,150.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Jonsbo MOD3 Black,Unknown,NguyenCongPC,Unknown,CASE,5850000.0,360.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Jonsbo MOD3 White,Unknown,NguyenCongPC,Unknown,CASE,5850000.0,360.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 4000D Airflow White,Unknown,NguyenCongPC,Unknown,CASE,1990000.0,360.0,170.0,180.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case VSP Aquanaut AX5 Black (Mid Tower, ATX)",Unknown,NguyenCongPC,Unknown,CASE,850000.0,330.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK LV12 – WHITE,Unknown,NguyenCongPC,Unknown,CASE,1750000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case Xigmatek NYC QUEEN Màu Hường,Unknown,NguyenCongPC,Unknown,CASE,790000.0,295.0,160.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 5000D White Tempered Glass,Unknown,NguyenCongPC,Unknown,CASE,3450000.0,420.0,170.0,225.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master CD600 Black (MidTower | Màu Đen | BTF Support),Unknown,NguyenCongPC,Unknown,CASE,1050000.0,360.0,175.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS TUF Gaming GT502,Unknown,NguyenCongPC,Unknown,CASE,3290000.0,400.0,120.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake Level 20 GT ARGB Black Edition,Unknown,NguyenCongPC,Unknown,CASE,2990000.0,310.0,200.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Infinity Nami – ATX Gaming Chassis,Unknown,NguyenCongPC,Unknown,CASE,650000.0,220.0,155.0,150.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech Air 100 Lite White,Unknown,NguyenCongPC,Unknown,CASE,990000.0,161.0,161.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Jetek Game Vector G9325 (Chưa Quạt),Unknown,NguyenCongPC,Unknown,CASE,550000.0,280.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MASTERBOX 520 Black,Unknown,NguyenCongPC,Unknown,CASE,2290000.0,360.0,165.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Montech Air 100 ARGB Black,Unknown,NguyenCongPC,Unknown,CASE,1250000.0,360.0,161.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MASTERBOX 520 White,Unknown,NguyenCongPC,Unknown,CASE,2390000.0,360.0,165.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Montech Air 900 MESH Black,Unknown,NguyenCongPC,Unknown,CASE,950000.0,165.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case NZXT H5 Elite Black (CC-H51EB-01),Unknown,NguyenCongPC,Unknown,CASE,2990000.0,265.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Jonsbo C4S Steel White,Unknown,NguyenCongPC,Unknown,CASE,990000.0,360.0,167.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case SAMA TG03,Unknown,NguyenCongPC,Unknown,CASE,2450000.0,430.0,430.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox MB520 TG Red (Mid Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,1090000.0,410.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek XA-24 (MidTower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,330000.0,330.0,155.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox Q300L (Mini Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,1930000.0,360.0,120.0,159.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK ENDORPHIN ULTRA (EN41341),Unknown,NguyenCongPC,Unknown,CASE,1590000.0,420.0,180.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H7BK/BK Elite Black (CM-H71EB-01),Unknown,NguyenCongPC,Unknown,CASE,4400000.0,400.0,185.0,272.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MONTECH KING 95 BLACK,Unknown,NguyenCongPC,Unknown,CASE,2690000.0,420.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Gigabyte AORUS C700 GLASS,Unknown,NguyenCongPC,Unknown,CASE,9990000.0,54.0,360.0,54.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+VỎ CASE MSI MPG VELOX 100P AIRFLOW (MPG-VELOX-100P-AIRFLOW),Unknown,NguyenCongPC,Unknown,CASE,2990000.0,380.0,175.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK TM06 – Black (Led Strip ARGB Sync Main),Unknown,NguyenCongPC,Unknown,CASE,700000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case ASUS ROG Strix Helios GX601 RGB,Unknown,NguyenCongPC,Unknown,CASE,6890000.0,450.0,190.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon MS-Y1000 Black,Unknown,NguyenCongPC,Unknown,CASE,1290000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Máy Tính NZXT S340 Elite Matte Black/Red Mid Tower,Unknown,NguyenCongPC,Unknown,CASE,1990000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case InWin Z-Tower Ultra Rare Limited Edition,Unknown,NguyenCongPC,Unknown,CASE,99990000.0,340.0,170.0,210.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Thermaltake DistroCase 350P Mid Tower Chassis,Unknown,NguyenCongPC,Unknown,CASE,15990000.0,320.0,130.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VITRA CRYSTAL S1 BLACK,Unknown,NguyenCongPC,Unknown,CASE,950000.0,370.0,120.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 5000D Airflow Black,Unknown,NguyenCongPC,Unknown,CASE,3450000.0,420.0,170.0,225.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake V150 Tempered Glass Micro Chassis,Unknown,NguyenCongPC,Unknown,CASE,1190000.0,350.0,155.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox NR200 (Mini ITX/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,1350000.0,120.0,92.0,130.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Vỏ Case Infinity Denki Elite - ATX -Tempered Glass,Unknown,NguyenCongPC,Unknown,CASE,445000.0,270.0,160.0,160.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Segotep Gank 360 Black,Unknown,NguyenCongPC,Unknown,CASE,1790000.0,390.0,175.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case VITRA ATLANTIS WX1 White (ATX/Màu Trắng),Unknown,NguyenCongPC,Unknown,CASE,890000.0,400.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+VỎ CASE COUGAR CONQUER 2,Unknown,NguyenCongPC,Unknown,CASE,7990000.0,360.0,160.0,210.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox TD500 ARGB (Mid Tower/Nhựa),Unknown,NguyenCongPC,Unknown,CASE,1700000.0,360.0,165.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Jonsbo MOD3 Pink,Unknown,NguyenCongPC,Unknown,CASE,5850000.0,360.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VITRA SAPHIRA NX11 E-ATX 3FRGB,Unknown,NguyenCongPC,Unknown,CASE,690000.0,320.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Jetek G9019B (Mid-Tower/Màu Bạc),Unknown,NguyenCongPC,Unknown,CASE,4490000.0,350.0,190.0,210.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case SAMA V60E (Mid Tower, Màu Đen)",Unknown,NguyenCongPC,Unknown,CASE,1190000.0,445.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 465X TG RGB (Mid Tower /Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,2500000.0,370.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case César Bravery Đen,Unknown,NguyenCongPC,Unknown,CASE,990000.0,360.0,157.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Asus ROG Strix Helios EVA Edition,Unknown,NguyenCongPC,Unknown,CASE,9140000.0,450.0,120.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox MB600L - Red,Unknown,NguyenCongPC,Unknown,CASE,1290000.0,360.0,120.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H7 BK/BK CM-H71BB-01 (Mid Tower / Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,3070000.0,400.0,185.0,272.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK Nexus M - Black,Unknown,NguyenCongPC,Unknown,CASE,550000.0,340.0,155.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake Level 20 VT Micro Chassis,Unknown,NguyenCongPC,Unknown,CASE,1800000.0,350.0,185.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Gaming X 3FX,Unknown,NguyenCongPC,Unknown,CASE,890000.0,360.0,160.0,165.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Jonsbo MOD3 Gray,Unknown,NguyenCongPC,Unknown,CASE,5990000.0,360.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case HYTE Y70 Touch Infinite (Snow White),Unknown,NguyenCongPC,Unknown,CASE,11990000.0,360.0,180.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H7 BK/WH Base Black/White (CM-H71BG-01),Unknown,NguyenCongPC,Unknown,CASE,3070000.0,400.0,185.0,272.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Xigmatek Cubi M Black EN42775 (MATX, Màu Đen)",Unknown,NguyenCongPC,Unknown,CASE,790000.0,358.0,165.0,165.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H5 Flow Black (CC-H51FB-01),Unknown,NguyenCongPC,Unknown,CASE,1790000.0,365.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake View 21 Tempered Glass RGB Plus Edition,Unknown,NguyenCongPC,Unknown,CASE,2590000.0,410.0,160.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake AHT200 TG Snow,Unknown,NguyenCongPC,Unknown,CASE,2500000.0,320.0,150.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H510 Black (Mid Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,1790000.0,381.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK LV12 MINI ELITE- BLACK,Unknown,NguyenCongPC,Unknown,CASE,1230000.0,320.0,140.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon MS-Z1000 White,Unknown,NguyenCongPC,Unknown,CASE,990000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Glacier FC-GL29A White,Unknown,NguyenCongPC,Unknown,CASE,1290000.0,390.0,360.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Gaming Galax Revolution-05 (Mid Tower/ Màu Trắng),Unknown,NguyenCongPC,Unknown,CASE,990000.0,330.0,160.0,330.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ANTEC FLUX PRO BLACK,Unknown,NguyenCongPC,Unknown,CASE,4890000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case Sharkoon LIT 200 RGB,Unknown,NguyenCongPC,Unknown,CASE,1190000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VITRA CERES V308 ARGB Black,Unknown,NguyenCongPC,Unknown,CASE,450000.0,280.0,158.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+VỎ CASE CENTAUR TITAN WHITE (MATX/ MÀU TRẮNG),Unknown,NguyenCongPC,Unknown,CASE,840000.0,360.0,280.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon M30 Black,Unknown,NguyenCongPC,Unknown,CASE,1490000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK ENDORPHIN ULTRA ARTIC (EN41358),Unknown,NguyenCongPC,Unknown,CASE,1590000.0,420.0,180.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 4000D Tempered Glass Black,Unknown,NguyenCongPC,Unknown,CASE,1850000.0,360.0,170.0,180.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Chanpion Magic Mirror,Unknown,NguyenCongPC,Unknown,CASE,890000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case Thermaltake The Tower 500 (Black),Unknown,NguyenCongPC,Unknown,CASE,4290000.0,325.0,399.0,355.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Micro The Tower 100 Black CA -1R3-00S1WN-00 Thermaltake,Unknown,NguyenCongPC,Unknown,CASE,1490000.0,330.0,190.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Vỏ Case Ocypus Gamma C52 - Black,Unknown,NguyenCongPC,Unknown,CASE,790000.0,425.0,170.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair ICUE 5000D RGB Airflow Black (CC-9011242-WW),Unknown,NguyenCongPC,Unknown,CASE,4790000.0,400.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Infinity Hue - Black - ATX Gaming Chassis (Mid Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,690000.0,300.0,155.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Jonsbo D31 STD SCREEN White,Unknown,NguyenCongPC,Unknown,CASE,1990000.0,360.0,168.0,100.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Darkflash A290 (ATX - Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,390000.0,260.0,160.0,120.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case DarkFlash DY470 White,Unknown,NguyenCongPC,Unknown,CASE,2090000.0,410.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Keno 2816 ATX,Unknown,NguyenCongPC,Unknown,CASE,330000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VITRA CRYSTAL S1 PRO BLACK ( RAD 360 ),Unknown,NguyenCongPC,Unknown,CASE,800000.0,400.0,158.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon M30 RGB,Unknown,NguyenCongPC,Unknown,CASE,1690000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox K501L RGB,Unknown,NguyenCongPC,Unknown,CASE,1490000.0,360.0,165.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case NZXT H6 Flow RGB Black (CC-H61FB-R1),Unknown,NguyenCongPC,Unknown,CASE,3190000.0,365.0,360.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case SAMA A333,Unknown,NguyenCongPC,Unknown,CASE,330000.0,290.0,290.0,290.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK AQUARIUS PLUS WHITE EN43668,Unknown,NguyenCongPC,Unknown,CASE,2050000.0,360.0,158.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master COSMOS Alpha Gold,Unknown,NguyenCongPC,Unknown,CASE,18990000.0,400.0,186.0,210.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case MSI MAG VAMPIRIC 100R,Unknown,NguyenCongPC,Unknown,CASE,1340000.0,300.0,160.0,270.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H710 MATTE BLACK,Unknown,NguyenCongPC,Unknown,CASE,2900000.0,413.0,185.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK ALPHA - CUBI ARTIC (EN41921),Unknown,NguyenCongPC,Unknown,CASE,2490000.0,420.0,360.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case NZXT H510i MATTE BLACK RED (Mid Tower/Màu Đen-Đỏ),Unknown,NguyenCongPC,Unknown,CASE,1790000.0,381.0,165.0,280.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 7000D Airflow TG - White,Unknown,NguyenCongPC,Unknown,CASE,5400000.0,450.0,190.0,225.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox NR600 (Mid Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,1490000.0,360.0,280.0,180.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case THERMALTAKE Mid Tower Level 20 MT ARGB (CA-1M7-00M1WN-00),Unknown,NguyenCongPC,Unknown,CASE,1690000.0,260.0,170.0,4.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Vitra Ceres V305-G 3FRGB Black,Unknown,NguyenCongPC,Unknown,CASE,650000.0,280.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK XG-20 (EN40092) - ATX,Unknown,NguyenCongPC,Unknown,CASE,330000.0,330.0,155.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H1 V2 MATTE WHITE,Unknown,NguyenCongPC,Unknown,CASE,9170000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Vỏ Case ASUS TUF Gaming GT502 HORIZON BLACK,Unknown,NguyenCongPC,Unknown,CASE,4120000.0,400.0,120.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Infinity Eclipse - ATX- Tempered Glass,Unknown,NguyenCongPC,Unknown,CASE,585000.0,290.0,162.0,4.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VITRA ATLANTIS WX1 Black (ATX/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,890000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case Sharkoon MS-Y1000 White,Unknown,NguyenCongPC,Unknown,CASE,990000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H6 Flow RGB White (CC-H61FW-R1),Unknown,NguyenCongPC,Unknown,CASE,2950000.0,365.0,360.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake AHT600 TG Snow,Unknown,NguyenCongPC,Unknown,CASE,5500000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+"Vỏ Case Centaur Nova Black (ATX, Mid Tower, Màu Đen)",Unknown,NguyenCongPC,Unknown,CASE,990000.0,420.0,360.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H6 Flow White (CC-H61FW-01),Unknown,NguyenCongPC,Unknown,CASE,2490000.0,365.0,360.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case CoolerMaster MASTERBOX LITE 5 RGB,Unknown,NguyenCongPC,Unknown,CASE,1500000.0,360.0,400.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Infinity TATE V2 -Tempered Glass,Unknown,NguyenCongPC,Unknown,CASE,650000.0,280.0,170.0,150.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek NYC ARCTIC Trắng,Unknown,NguyenCongPC,Unknown,CASE,790000.0,295.0,160.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek NYX Air Artic 3F EN40924,Unknown,NguyenCongPC,Unknown,CASE,650000.0,320.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon TK4 RGB,Unknown,NguyenCongPC,Unknown,CASE,990000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Jonsbo BO400 (Full Tower, Màu Xám)",Unknown,NguyenCongPC,Unknown,CASE,5800000.0,435.0,173.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VSP Home And Gaming V212,Unknown,NguyenCongPC,Unknown,CASE,500000.0,225.0,150.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair ICUE 4000D RGB Airflow True White (CC-9011241-WW),Unknown,NguyenCongPC,Unknown,CASE,2990000.0,360.0,170.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case CoolerMaster MASTERBOX MB320L,Unknown,NguyenCongPC,Unknown,CASE,990000.0,360.0,160.0,210.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Asus TUF Gaming GT501VC,Unknown,NguyenCongPC,Unknown,CASE,1290000.0,420.0,180.0,240.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake A500 Aluminum Tempered Glass Edition,Unknown,NguyenCongPC,Unknown,CASE,5150000.0,295.0,160.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS TUF Gaming GT502 WHITE EDITION,Unknown,NguyenCongPC,Unknown,CASE,3290000.0,400.0,120.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech Air 100 ARGB White,Unknown,NguyenCongPC,Unknown,CASE,1350000.0,360.0,161.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case CoolerMaster MASTERBOX MB311L,Unknown,NguyenCongPC,Unknown,CASE,990000.0,344.0,166.0,325.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MKC02 (MATX | Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,690000.0,350.0,165.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case CoolerMaster MASTERBOX MB520 BLACK TRIM,Unknown,NguyenCongPC,Unknown,CASE,990000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case Montech Air 1000 Lite (Mid Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,1250000.0,340.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MSI MAG FORGE 130A AIRFLOW,Unknown,NguyenCongPC,Unknown,CASE,950000.0,330.0,160.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Lian Li O11 Vision Compact – Black (ATX, Mid Tower, Màu Đen)",Unknown,NguyenCongPC,Unknown,CASE,3150000.0,408.0,167.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case Asus TUF Gaming GT301 ZAKU II EDITION ATX,Unknown,NguyenCongPC,Unknown,CASE,1800000.0,320.0,120.0,160.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H5 Elite White (CC-H51EW-01),Unknown,NguyenCongPC,Unknown,CASE,2990000.0,365.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VSP V3-601 Hồng,Unknown,NguyenCongPC,Unknown,CASE,550000.0,330.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek AERO ARCTIC 2F (EN46614 | M-ATX ),Unknown,NguyenCongPC,Unknown,CASE,790000.0,290.0,240.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake S300 Black Tempered Glass Mid-Tower Chassis,Unknown,NguyenCongPC,Unknown,CASE,1570000.0,280.0,170.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK LV12 – BLACK,Unknown,NguyenCongPC,Unknown,CASE,1690000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+VỎ CASE ANTEC C3 (ATX/MÀU ĐEN),Unknown,NguyenCongPC,Unknown,CASE,950000.0,415.0,160.0,195.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek AQUA M NANO 3GF Black (EN45509),Unknown,NguyenCongPC,Unknown,CASE,690000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Xigmatek Cubi M Arctic EN42782 (MATX, Màu Trắng)",Unknown,NguyenCongPC,Unknown,CASE,850000.0,358.0,165.0,165.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cougar Blazer,Unknown,NguyenCongPC,Unknown,CASE,2500000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VITRA CRYSTAL S1 LITE Black ( MATX | Màu Đen | Rad 240),Unknown,NguyenCongPC,Unknown,CASE,800000.0,320.0,155.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Aquarius Plus - Queen Màu Hồng (EN46454),Unknown,NguyenCongPC,Unknown,CASE,2190000.0,360.0,158.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS ROG Hyperion GR701 WHITE,Unknown,NguyenCongPC,Unknown,CASE,10990000.0,460.0,190.0,240.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case Montech X3 Mesh Black,Unknown,NguyenCongPC,Unknown,CASE,1190000.0,160.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK G8 NOVA X (Mid Tower),Unknown,NguyenCongPC,Unknown,CASE,1280000.0,330.0,155.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Orient 3003B ATX,Unknown,NguyenCongPC,Unknown,CASE,300000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair 4000D Tempered Glass White,Unknown,NguyenCongPC,Unknown,CASE,1980000.0,360.0,170.0,180.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS ROG Hyperion GR701 Flagship Gaming,Unknown,NguyenCongPC,Unknown,CASE,10990000.0,460.0,190.0,240.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case NZXT H210 MATTE WHITE CA-H210B-W1 (Mini Tower/Màu Trắng Đen),Unknown,NguyenCongPC,Unknown,CASE,1990000.0,325.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Vỏ Case Galax Revolution-01,Unknown,NguyenCongPC,Unknown,CASE,1090000.0,415.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case X-TECH Gaming F3,Unknown,NguyenCongPC,Unknown,CASE,590000.0,315.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Vsptech Gaming KA30 (BLACK),Unknown,NguyenCongPC,Unknown,CASE,680000.0,330.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon RGB HEX - NEW,Unknown,NguyenCongPC,Unknown,CASE,1990000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK LV12 MINI FLOW - BLACK,Unknown,NguyenCongPC,Unknown,CASE,590000.0,320.0,140.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Gemini Queen,Unknown,NguyenCongPC,Unknown,CASE,750000.0,320.0,160.0,320.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H7 WH/WH Flow White (CM-H71FW-01),Unknown,NguyenCongPC,Unknown,CASE,2890000.0,400.0,185.0,272.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case KENOO T12 Mini Tower,Unknown,NguyenCongPC,Unknown,CASE,245000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VITRA CRYSTAL S1 WHITE,Unknown,NguyenCongPC,Unknown,CASE,950000.0,370.0,155.0,210.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon TK5M RGB,Unknown,NguyenCongPC,Unknown,CASE,1700000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+VỎ CASE VSP X1 EXTREME GAMING WHITE (MID TOWER),Unknown,NguyenCongPC,Unknown,CASE,2280000.0,400.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair ICUE 7000X RGB - White,Unknown,NguyenCongPC,Unknown,CASE,7000000.0,450.0,190.0,225.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK Focalors M White,Unknown,NguyenCongPC,Unknown,CASE,990000.0,360.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Galax Revolution 03 White Mini Tower,Unknown,NguyenCongPC,Unknown,CASE,1150000.0,335.0,155.0,120.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VITRA SPARKLE GENX E-ATX TEMPER GLASS,Unknown,NguyenCongPC,Unknown,CASE,890000.0,380.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS TUF Gaming GT302 ARGB White,Unknown,NguyenCongPC,Unknown,CASE,2800000.0,407.0,280.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case NZXT H6 Flow Black (CC-H61FB-01),Unknown,NguyenCongPC,Unknown,CASE,2580000.0,365.0,360.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Montech HS02 Pro (ATX, Màu Đen)",Unknown,NguyenCongPC,Unknown,CASE,3290000.0,420.0,175.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+VỎ CASE CENTAUR TITAN BLACK (MATX/ MÀU ĐEN),Unknown,NguyenCongPC,Unknown,CASE,750000.0,360.0,280.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case XIGMATEK TRIO 3FC EN45686,Unknown,NguyenCongPC,Unknown,CASE,740000.0,320.0,170.0,165.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake AH T200 Pink Micro Chassis,Unknown,NguyenCongPC,Unknown,CASE,1990000.0,320.0,150.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK BARBATOS M BLACK (M-ATX),Unknown,NguyenCongPC,Unknown,CASE,1150000.0,360.0,240.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox K500 TG,Unknown,NguyenCongPC,Unknown,CASE,1720000.0,400.0,163.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake View 300 MX Snow - White,Unknown,NguyenCongPC,Unknown,CASE,2990000.0,400.0,175.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Sharkoon QB ONE,Unknown,NguyenCongPC,Unknown,CASE,950000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Infinity Shika – Mid Tower,Unknown,NguyenCongPC,Unknown,CASE,650000.0,250.0,150.0,150.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake View 51 Snow ARGB Edition Tempered Glass,Unknown,NguyenCongPC,Unknown,CASE,4490000.0,300.0,175.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Cooler Master HAF 500 Black (H500-KGNN-S00),Unknown,NguyenCongPC,Unknown,CASE,3650000.0,410.0,167.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+Vỏ Case Montech X3 Mesh White,Unknown,NguyenCongPC,Unknown,CASE,1290000.0,160.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake S100 Tempered Glass Snow Edition Micro Chassis,Unknown,NguyenCongPC,Unknown,CASE,1190000.0,330.0,165.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master CMP 510 ARGB,Unknown,NguyenCongPC,Unknown,CASE,1590000.0,360.0,161.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sky-2 - Forgame,Unknown,NguyenCongPC,Unknown,CASE,880000.0,360.0,162.0,120.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VSP Xtreme Gaming Aquanaut X1,Unknown,NguyenCongPC,Unknown,CASE,1300000.0,400.0,165.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case GIGABYTE C301 Glass White,Unknown,NguyenCongPC,Unknown,CASE,2290000.0,100.0,170.0,100.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case CoolerMaster MASTERBOX MB511 BLACK TRIM,Unknown,NguyenCongPC,Unknown,CASE,1290000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case INWIN 309 Gaming Edition,Unknown,NguyenCongPC,Unknown,CASE,6990000.0,350.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case NZXT H710i Black (CA-H710i-B1),Unknown,NguyenCongPC,Unknown,CASE,3600000.0,360.0,360.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ Case DarkFlash DY470 Black,Unknown,NguyenCongPC,Unknown,CASE,1990000.0,410.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake Level 20 MT ARGB,Unknown,NguyenCongPC,Unknown,CASE,2090000.0,260.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Aqua III,Unknown,NguyenCongPC,Unknown,CASE,1390000.0,410.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sama M1,Unknown,NguyenCongPC,Unknown,CASE,370000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech KING 95 PRO Black,Unknown,NguyenCongPC,Unknown,CASE,3790000.0,420.0,175.0,190.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case ASUS ROG Z11 (M-ATX , ITX /Màu Đen)",Unknown,NguyenCongPC,Unknown,CASE,2490000.0,320.0,120.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case VSPTECH ThinStation P730,Unknown,NguyenCongPC,Unknown,CASE,1190000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MSI MAG FORGE 320R AIRFLOW,Unknown,NguyenCongPC,Unknown,CASE,1190000.0,390.0,160.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+VỎ CASE MIK AETHER WHITE (MATX/MID TOWER/MÀU TRẰNG),Unknown,NguyenCongPC,Unknown,CASE,690000.0,310.0,310.0,210.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MSI MPG GUNGNIR 110M (Mid Tower/Màu Đen),Unknown,NguyenCongPC,Unknown,CASE,1690000.0,340.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case Máy Tính VSP 3201 Black (ATX, M-Tower)",Unknown,NguyenCongPC,Unknown,CASE,260000.0,320.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ Case GAMDIAS ATLAS P1 BLACK (E-ATX, Mid Tower)",Unknown,NguyenCongPC,Unknown,CASE,1890000.0,180.0,180.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK LV12 MINI ELITE- WHITE,Unknown,NguyenCongPC,Unknown,CASE,890000.0,320.0,140.0,160.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case KENOO ESPORT G362 - Màu Hồng - (Size M-ATX),Unknown,NguyenCongPC,Unknown,CASE,600000.0,320.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ASUS Prime AP201 TG MicroATX (Màu Trắng),Unknown,NguyenCongPC,Unknown,CASE,1590000.0,338.0,120.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake S300 Snow Edition Tempered Glass Mid-Tower Chassis,Unknown,NguyenCongPC,Unknown,CASE,1890000.0,280.0,170.0,200.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case ADATA XPG INVADER WHITE (INVADER-WHCWW),Unknown,NguyenCongPC,Unknown,CASE,1690000.0,360.0,360.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Segotep Memphis-S MEOW,Unknown,NguyenCongPC,Unknown,CASE,1350000.0,350.0,170.0,170.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Sharkoon RGB WAVE,Unknown,NguyenCongPC,Unknown,CASE,1190000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Corsair ICUE 7000X RGB - Black,Unknown,NguyenCongPC,Unknown,CASE,7000000.0,450.0,190.0,225.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Montech SKY TWO GX Black,Unknown,NguyenCongPC,Unknown,CASE,2190000.0,400.0,168.0,210.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Vỏ Case Segotep Snake 3 Black,Unknown,NguyenCongPC,Unknown,CASE,700000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+"Vỏ Case Tecware VXR Dual Chamber (ATX, Black)",Unknown,NguyenCongPC,Unknown,CASE,450000.0,385.0,140.0,230.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek BLAST M (M-ATX) - Black,Unknown,NguyenCongPC,Unknown,CASE,790000.0,425.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Aquarius S Arctic - EN46515,Unknown,NguyenCongPC,Unknown,CASE,1250000.0,320.0,240.0,200.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Xigmatek Zeus,Unknown,NguyenCongPC,Unknown,CASE,2690000.0,320.0,160.0,200.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Segotep LUMI II WHITE TYPE-C (M-ATX | Mid Tower | Màu Trắng),Unknown,NguyenCongPC,Unknown,CASE,850000.0,410.0,160.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Cooler Master MasterBox MB320L ARGB,Unknown,NguyenCongPC,Unknown,CASE,1540000.0,344.0,280.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case Thermaltake AH T200 Racing Green,Unknown,NguyenCongPC,Unknown,CASE,2990000.0,320.0,150.0,180.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+Vỏ Case MIK DT03 RED LUFFY,Unknown,NguyenCongPC,Unknown,CASE,790000.0,360.0,160.0,210.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính COOLER MASTER MASTERFRAME 360 STAGE LCD,MF360-KHNN-S02,MemoryZone,COOLER MASTER,Component,6900000.0,430.0,145.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 5000D RS ARGB Airflow Black CC-9011309-WW,CC-9011309-WW,MemoryZone,CORSAIR,Component,4150000.0,450.0,175.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 5000D RS ARGB Airflow White CC-9011310-WW,CC-9011310-WW - CC-90113010-WW,MemoryZone,CORSAIR,Component,4150000.0,450.0,175.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 5000D RS Airflow Black CC-9011307-WW,CC-9011307-WW,MemoryZone,CORSAIR,Component,3950000.0,450.0,175.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 5000D RS Airflow White CC-9011308-WW,CC-9011308-WW,MemoryZone,CORSAIR,Component,3950000.0,450.0,175.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 4500X RS-R ARGB Panoramic Glass Black CC-9011314-WW,CC-9011314-WW,MemoryZone,CORSAIR,Component,3990000.0,460.0,185.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 4500X RS-R ARGB Panoramic Glass White CC-9011315-WW,CC-9011315-WW,MemoryZone,CORSAIR,Component,3990000.0,460.0,185.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 4500X LX-R RGB iCUE LINK Panoramic Glass White CC-9011317-WW,CC-9011317-WW,MemoryZone,CORSAIR,Component,5300000.0,460.0,185.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 4500X LX-R RGB iCUE LINK Panoramic Glass Black CC-9011316-WW,CC-9011316-WW,MemoryZone,CORSAIR,Component,5300000.0,460.0,185.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Case bảo vệ Protective Housing Frame cho GoPro MAX hỗ trợ Quick Pull Movable Socket,PVN2293 - OEM,MemoryZone,UNKNOWN,Component,200000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Case máy tính Corsair FRAME 4000D Airflow Black CC-9011290-WW,CC-9011290-WW,MemoryZone,CORSAIR,Component,1850000.0,430.0,170.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 4000D Airflow White CC-9011291-WW,CC-9011291-WW,MemoryZone,CORSAIR,Component,2190000.0,430.0,170.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 4000D RS ARGB Airflow Black CC-9011296-WW,CC-9011296-WW,MemoryZone,CORSAIR,Component,2450000.0,430.0,170.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Case máy tính Corsair FRAME 4000D RS ARGB Airflow White CC-9011297-WW,CC-9011297-WW,MemoryZone,CORSAIR,Component,2600000.0,430.0,170.0,220.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H7 ELITE ALL BLACK,220609657.0,PhongVu,NZXT,Component,4449000.0,360.0,185.0,50.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case MIK LV12 M - White,230401866.0,PhongVu,MIK,Component,1179000.0,360.0,160.0,42.8,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H5 Flow All Black,231000866.0,PhongVu,NZXT,Component,1890000.0,360.0,165.0,464.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H7 FLOW BLACK & WHITE,220609661.0,PhongVu,NZXT,Component,2899000.0,360.0,185.0,50.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case ASUS PRIME AP201 MESH,220610016.0,PhongVu,ASUS,Component,1590000.0,360.0,170.0,20.5,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case MIK LV12 MINI FLOW - BLACK,230302778.0,PhongVu,MIK,Component,1190000.0,360.0,140.0,338.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Jonsbo D32 Pro Black (M-ATX),251110934.0,PhongVu,Jonsbo,Component,1329000.0,360.0,164.0,38.4,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MPG GUNGNIR 110R WHITE (306-7G10W21-W57),220610406.0,PhongVu,MSI,Component,2630000.0,360.0,170.0,43.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Cooler Master Elite 600 - 7 Fan,260302071.0,PhongVu,Cooler Master,Component,2090000.0,360.0,160.0,445.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Sama M1,1601553.0,PhongVu,Sama,Component,449000.0,360.0,160.0,41.8,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE NZXT H9 FLOW RGB (2025) ALL WHITE (CM-H92FW-R1),250646006.0,PhongVu,NZXT,Component,4290000.0,360.0,165.0,506.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case HYTE Y70 Touch Infinite Pitch - Đen,250637366.0,PhongVu,Hyte,Component,12690000.0,360.0,180.0,470.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H6 Flow All Black (CC-H61FB-01),231100492.0,PhongVu,NZXT,Component,2490000.0,360.0,163.0,43.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Thùng máy/ Case CM MasterBox MB600L (MCB-B600L-KANN-S02 (Gunmetal , wo/ODD))",220609466.0,PhongVu,Cooler Master,Component,840000.0,360.0,163.0,46.4,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case CM MasterBox MB600L V2 w/o ODD TG (MB600L2-KGNN-S00),220609467.0,PhongVu,Cooler Master,Component,1090000.0,360.0,161.0,40.55,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MIK DT03 Red Luffy,210502030.0,PhongVu,Khác,Component,569000.0,360.0,165.0,33.5,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case CM MasterCase HAF 500 WHITE (H500-WGNN-S00),220609469.0,PhongVu,Cooler Master,Component,3899000.0,360.0,160.0,51.6,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Xigmatek NYX Air II 3F Đen (EN41952),231103624.0,PhongVu,Xigmatek,Component,590000.0,360.0,160.0,38.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Sama L01,1703163.0,PhongVu,Sama,Component,449000.0,360.0,160.0,40.2,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Xigmatek MYX Air 3F (3 Fan) (EN45967),250204744.0,PhongVu,Xigmatek,Component,729000.0,360.0,158.0,330.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case SEGOTEP Gank 360 White,220502674.0,PhongVu,Segotep,Component,1890000.0,360.0,175.0,461.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case CM MasterCase HAF 500 (H500-KGNN-S00),220609468.0,PhongVu,Cooler Master,Component,3599000.0,360.0,167.0,51.6,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case ASUS ROG Strix Helios GX601 White Edition (90DC0023-B30000),200800208.0,PhongVu,ASUS,Component,7890000.0,360.0,120.0,59.1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek OMG Aqua EN45808 (No Fan),200900709.0,PhongVu,Xigmatek,Component,799000.0,360.0,170.0,39.5,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H7 FLOW RGB ALL BLACK (CM-H71FB-R1),230603852.0,PhongVu,NZXT,Component,3739000.0,360.0,185.0,505.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case ASUS ROG Z11 GR101 (90DC00B0-B30020),201100829.0,PhongVu,ASUS,Component,6990000.0,360.0,130.0,53.1,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Thùng máy tính/ Case Xigmatek XS-09 (EN46308),250416377.0,PhongVu,Xigmatek,Component,449000.0,360.0,150.0,267.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Corsair iCUE 5000X RGB TG White (CC-9011213-WW),230302748.0,PhongVu,Corsair,Component,4299000.0,360.0,170.0,520.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Aerocool Bolt mini (Acrylic),200400790.0,PhongVu,AeroCool,Component,449000.0,360.0,158.0,20.07,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool MACUBE 550 WHITE,200700332.0,PhongVu,DeepCool,Component,2490000.0,360.0,186.0,52.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Xigmatek MYX 3F (3 Fan) (EN45950),250204740.0,PhongVu,Xigmatek,Component,729000.0,360.0,158.0,330.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Sama M2,1601554.0,PhongVu,Sama,Component,449000.0,360.0,160.0,41.8,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MAG VAMPIRIC 100L (ATX) RGB STRIP,201104546.0,PhongVu,MSI,Component,1099000.0,360.0,140.0,45.7,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H210 BLACK ( CA-H210B-B1 ),220609653.0,PhongVu,NZXT,Component,2039000.0,360.0,165.0,34.9,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Thùng máy/ Case CM MasterBox MB511 TG Red Trim (MCB-B511D-KGNN-S00),210300245.0,PhongVu,Cooler Master,Component,1590000.0,360.0,165.0,46.8,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case SEGOTEP Gank 6 Black,220502671.0,PhongVu,Segotep,Component,1139000.0,360.0,162.0,426.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MIK BARBATOS - Màu Trắng,241201707.0,PhongVu,MIK,Component,1390000.0,360.0,157.0,41.8,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE HYTE X50 AIR (Đen),260102027.0,PhongVu,Hyte,Component,3890000.0,360.0,170.0,485.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek XA-22 (ATX) EN47567 - Demo,251002214.0,PhongVu,Xigmatek,Component,499000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Golden Field P31b (2 Fan 20cm ARGB),200900242.0,PhongVu,Golden Field,Component,849000.0,360.0,165.0,45.5,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H510 Flow BLACK ( CA-H52FB-01 ),220609655.0,PhongVu,NZXT,Component,1849000.0,360.0,165.0,46.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H7 FLOW ALL WHITE,220609660.0,PhongVu,NZXT,Component,2599000.0,360.0,185.0,50.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Corsair iCUE 5000T RGB Black (CC-9011230-WW),230302752.0,PhongVu,Corsair,Component,8499000.0,360.0,170.0,560.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Xigmatek DUO X 3F (3 Fan) (EN45127),250204739.0,PhongVu,Xigmatek,Component,829000.0,360.0,160.0,395.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case ASUS TUF Gaming GT501 White Edition (SP005268),220610015.0,PhongVu,ASUS,Component,3940000.0,360.0,180.0,55.2,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/Case Golden Field U2 (Q25B) - Demo,250804814.0,PhongVu,Golden Field,Component,449000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Antec DP501- Tempered Glass,200400782.0,PhongVu,Antec,Component,1290000.0,360.0,160.0,44.3,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H1 Version2 2022 Black ( CS-H11BB-EU ),220609651.0,PhongVu,NZXT,Component,8539000.0,360.0,160.0,40.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Thùng máy/ Case Corsair 4000D Airflow TG Black (CC-9011200-WW),201001265.0,PhongVu,Corsair,Component,1990000.0,360.0,170.0,46.9,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Golden Field Z23G,200900243.0,PhongVu,Golden Field,Component,990000.0,360.0,160.0,49.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case Xigmatek Anubis Pro 4FX (EN40771),230704104.0,PhongVu,Xigmatek,Component,1149000.0,360.0,165.0,468.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MPG GUNGNIR 300R AIRFLOW,250203125.0,PhongVu,MSI,Component,3590000.0,360.0,175.0,505.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H5 FLOW RGB ALL BLACK (CC-H51FB-R1),230603854.0,PhongVu,NZXT,Component,2690000.0,360.0,165.0,464.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/Case Gigabyte Aorus C700 Glass Full Tower (GB-AC700G),210301516.0,PhongVu,Gigabyte,Component,9199000.0,360.0,160.0,77.3,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Xigmatek DUO X 3F (3 Fan) - EN49002,251017416.0,PhongVu,Xigmatek,Component,949000.0,360.0,160.0,395.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MAG SHIELD 110R,220600595.0,PhongVu,MSI,Component,1790000.0,360.0,160.0,39.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Phong Vũ PV-880B (Black) - Đã sử dụng,250415484.0,PhongVu,Unknown,Component,599000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Corsair iCUE 7000X RGB TG Black (CC-9011226-WW),230300850.0,PhongVu,Corsair,Component,8290000.0,360.0,190.0,600.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool Macube 110 Black M-ATX,210101763.0,PhongVu,DeepCool,Component,989000.0,360.0,165.0,47.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Golden Field N27W (1 Fan 120mm LED),200900240.0,PhongVu,Golden Field,Component,690000.0,360.0,160.0,41.8,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Case Corsair 3000D AirFlow Tempered Glass Mid-Tower, Black (CC-9011251-WW)",231100616.0,PhongVu,Corsair,Component,1890000.0,360.0,170.0,466.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Golden Field N95 - Demo,250904069.0,PhongVu,Golden Field,Component,595000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case SEGOTEP Gank 360 Black,220502673.0,PhongVu,Segotep,Component,1790000.0,360.0,175.0,461.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H7 ELITE RGB BLACK (CM-H71EB-02),230603850.0,PhongVu,NZXT,Component,449000.0,360.0,185.0,505.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H510 Elite matte white,210300869.0,PhongVu,NZXT,Component,3689000.0,360.0,165.0,21.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case Xigmatek HERO II AIR 3F (Đen) (EN41655),231000864.0,PhongVu,Xigmatek,Component,690000.0,360.0,165.0,388.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case ASUS ROG HYPERION GR701 / Đen,231203191.0,PhongVu,ASUS,Component,11990000.0,360.0,190.0,26.8,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek XA-20 (ATX) EN46072 - Demo,250645717.0,PhongVu,Xigmatek,Component,550000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case CM MasterCase H500P TG Mesh White ARGB,200301725.0,PhongVu,Cooler Master,Component,4099000.0,360.0,190.0,54.2,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Golden Field Z22,220500362.0,PhongVu,Golden Field,Component,890000.0,360.0,160.0,40.5,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE MSI MAG PANO 130R PZ Đen (4 fan),251102040.0,PhongVu,MSI,Component,1790000.0,360.0,160.0,460.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master Masterbox 5 MSI - Demo,250204161.0,PhongVu,MSI,Component,490000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Xigmatek XM-23,220500880.0,PhongVu,Xigmatek,Component,350000.0,360.0,150.0,30.5,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Golden Field X10 - Demo,241101031.0,PhongVu,Golden Field,Component,499000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case CM MasterBox MB500 ARGB,200301726.0,PhongVu,Cooler Master,Component,1890000.0,360.0,163.0,47.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek Gemini II ORG 3FB (EN48632),220501974.0,PhongVu,Xigmatek,Component,1059000.0,360.0,160.0,367.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case CM MasterBox MB511 TG ARGB,200301728.0,PhongVu,Cooler Master,Component,1899000.0,360.0,165.0,46.9,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case THERMALTAKE Tower 300 - Black,240802738.0,PhongVu,Thermaltake,Component,449000.0,360.0,210.0,551.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool Macube 110 White M-ATX,210101764.0,PhongVu,DeepCool,Component,989000.0,360.0,165.0,47.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case Corsair 5000D AIRFLOW CORE Black (CC-9011261-WW),231100323.0,PhongVu,Corsair,Component,449000.0,360.0,170.0,52.1,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case CM MasterBox MB520 ARGB,200301729.0,PhongVu,Cooler Master,Component,1999000.0,360.0,165.0,46.8,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE ART ULTRA W1,251107207.0,PhongVu,Khác,Component,3590000.0,360.0,160.0,30.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Cooler Master CMP 520 (CP520-KGNN-S00),230400846.0,PhongVu,Cooler Master,Component,1390000.0,360.0,161.0,439.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ máy tính/ Case Xigmatek CUBI / Đen (BK, EATX, USB3.0x1+Type C, 3PCS Tempered Glass, No Fan) (EN41921)",231103628.0,PhongVu,Unknown,Component,2390000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Xigmatek Gemini II Queen 3FB (EN48380),220501973.0,PhongVu,Xigmatek,Component,1059000.0,360.0,160.0,39.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek NYM 2F (2 fan),220500863.0,PhongVu,Xigmatek,Component,790000.0,360.0,160.0,31.2,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MAG VAMPIRIC 100R,200900423.0,PhongVu,MSI,Component,1290000.0,360.0,160.0,45.7,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Corsair 3500X Tempered Glass Mid-Tower (Trắng) (CC-9011277-WW),250504129.0,PhongVu,Corsair,Component,1890000.0,360.0,170.0,50.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case CM MasterBox TD500 Mesh ARGB,200500965.0,PhongVu,Cooler Master,Component,2199000.0,360.0,165.0,46.9,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Xigmatek Sky 3F Đen (EN42157),231103625.0,PhongVu,Unknown,Component,650000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Cougar Duoface RGB Tempered Glass & Airflow Panel - Đen (Black) (385ZD10.0001),230400827.0,PhongVu,Cougar,Component,1799000.0,360.0,190.0,230.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Sama Combat - Demo,240901179.0,PhongVu,Unknown,Component,990000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Antec NX400- Tempered Glass,200400780.0,PhongVu,Antec,Component,990000.0,360.0,160.0,42.5,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Corsair 2000D AIRFLOW - ITX Tower - Black (CC-9011244-WW),230704105.0,PhongVu,Corsair,Component,3300000.0,360.0,165.0,458.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Vỏ máy tính/ Case Xigmatek XAS-30 Đen (EN41990),231103620.0,PhongVu,Xigmatek,Component,290000.0,360.0,160.0,29.7,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek XS-19 (EN44380) - Đã sử dụng,250204385.0,PhongVu,Xigmatek,Component,300000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Golden Field N95,220500361.0,PhongVu,Golden Field,Component,519000.0,360.0,160.0,36.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek XS-27 (EN41556),230901144.0,PhongVu,Xigmatek,Component,290000.0,360.0,150.0,308.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cougar Archon 2 Mesh RGB - Đen (Black) (385CC50.0001) - Đã sử dụng,250308196.0,PhongVu,Cougar,Component,390000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case MSI MAG FORGE 110R (306-7G16R21-809),220500875.0,PhongVu,MSI,Component,990000.0,360.0,160.0,40.9,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case Thermaltake H570 TG - Black/ Đen (CA-1T9-00M1WN-01),240302567.0,PhongVu,Thermaltake,Component,1890000.0,360.0,160.0,487.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Xigmatek Endorphin Air / Đen (EN41785),231103626.0,PhongVu,Unknown,Component,1090000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case NZXT H9 FLOW BLACK,230300491.0,PhongVu,NZXT,Component,3389000.0,360.0,165.0,495.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case SEGOTEP Artist 2F RGB Pink,220502681.0,PhongVu,Segotep,Component,749000.0,360.0,160.0,350.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cougar Archon 2 Mesh RGB - Đen (Black) (385CC50.0001),230400828.0,PhongVu,Cougar,Component,1149000.0,360.0,170.0,210.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master CMP 510 Without fan Edition (CP510-KGNN-S01),230400839.0,PhongVu,Cooler Master,Component,1200000.0,360.0,161.0,436.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case SEGOTEP Artist 2F RGB White,220502680.0,PhongVu,Segotep,Component,890000.0,360.0,160.0,350.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool CH510 MESH DIGITAL (R-CH510-BKNSE1-G-1),230304323.0,PhongVu,DeepCool,Component,1999000.0,360.0,175.0,455.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ case Xigmatek NYX 3F - Đen (EN40313),230304330.0,PhongVu,Xigmatek,Component,690000.0,360.0,160.0,338.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Thermaltake S200 (With 4 ARGB ) Black/ Đen (CA-1X2-00M1WN-01),240302565.0,PhongVu,Thermaltake,Component,1290000.0,360.0,166.0,460.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case MIK LV07 - BLACK,230302786.0,PhongVu,MIK,Component,1890000.0,360.0,165.0,440.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Xigmatek Endorphin Air Arctic / Trắng (EN41792),231103627.0,PhongVu,Unknown,Component,1190000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy tính/ Case ASUS PRIME AP201 TG WHITE,230302758.0,PhongVu,ASUS,Component,1290000.0,360.0,170.0,20.5,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case SEGOTEP Gank5 Pink,220502678.0,PhongVu,Segotep,Component,1159000.0,360.0,162.0,426.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H9 ELITE BLACK,230300489.0,PhongVu,NZXT,Component,4899000.0,360.0,165.0,495.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case ASUS GR701 ROG HYPERION EVA Edition,231002842.0,PhongVu,ASUS,Component,449000.0,360.0,190.0,26.8,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Xigmatek XS-29 Đen (EN42010),231103622.0,PhongVu,Xigmatek,Component,239000.0,360.0,160.0,30.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Cooler Master MasterCase H500,19070013.0,PhongVu,Cooler Master,Component,2790000.0,360.0,167.0,450.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính Corsair FRAME 4000D Mid-Tower Black (CC-9011290-WW),250302320.0,PhongVu,Corsair,Component,2190000.0,360.0,170.0,487.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek Aqua M (EN40061),230100365.0,PhongVu,Xigmatek,Component,899000.0,360.0,160.0,348.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Gigabyte C200G,190900197.0,PhongVu,Gigabyte,Component,1200000.0,360.0,165.0,480.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Golden Field X10 - Mid Tower (Đen),19070611.0,PhongVu,Golden Field,Component,379000.0,360.0,145.0,29.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ case Xigmatek HERO II 3F - Đen (EN40290),230304332.0,PhongVu,Xigmatek,Component,690000.0,360.0,165.0,358.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Corsair 465X White (CC-9011189-WW) - Demo,250520252.0,PhongVu,Corsair,Component,990000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Xigmatek XS-19 (EN44380),241002565.0,PhongVu,Xigmatek,Component,199000.0,360.0,160.0,306.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính DEEPCOOL D-Shield V2 Mid Tower (DP-ATX-DSHIELD-V2),1809304.0,PhongVu,DeepCool,Component,799000.0,360.0,160.0,438.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case ASUS TUF GAMING GT502 WHITE,230302760.0,PhongVu,ASUS,Component,4090000.0,360.0,163.0,285.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H5 ELITE WHITE,230300493.0,PhongVu,NZXT,Component,2899000.0,360.0,165.0,446.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Xigmatek XAS-33 Đen (EN42003),231103621.0,PhongVu,Xigmatek,Component,290000.0,360.0,160.0,29.7,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ CASE Cooler Master COSMOS Alpha Gold,260304422.0,PhongVu,Cooler Master,Component,21990000.0,360.0,186.0,669.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy / case Xigmatek Aquarius Plus Black (No fan) EN43330,191007142.0,PhongVu,Xigmatek,Component,1999000.0,360.0,158.0,415.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MPG VELOX 100R,230200079.0,PhongVu,MSI,Component,3290000.0,360.0,175.0,474.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool CG560 Black (3 Fan ARGB + 1 Fan Black),220101412.0,PhongVu,DeepCool,Component,1490000.0,360.0,175.0,45.2,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Golden Field H2B - Full Tower (Đen),19070608.0,PhongVu,Golden Field,Component,490000.0,360.0,158.0,372.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MPG VELOX 100P AIRFLOW,230200080.0,PhongVu,MSI,Component,3290000.0,360.0,175.0,474.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Xigmatek NYX II 3F Đen (EN42188),231103623.0,PhongVu,Unknown,Component,650000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Golden Field N17 Plus (3 Fans Golden Field LED Rainbow),190800352.0,PhongVu,Golden Field,Component,709000.0,360.0,158.0,348.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ máy tính/ Case Corsair iCUE 4000D RGB Airflow, True White (CC-9011241-WW)",230302745.0,PhongVu,Corsair,Component,3299000.0,360.0,170.0,466.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Golden Field PV886b,240101194.0,PhongVu,Golden Field,Component,249000.0,360.0,140.0,29.5,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Cooler Master NR600,19070012.0,PhongVu,Cooler Master,Component,1790000.0,360.0,166.0,47.8,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool CH370 White (R-CH370-WHNAM1-G-1),230304326.0,PhongVu,DeepCool,Component,1199000.0,360.0,165.0,413.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek NYX Air 3F (EN40900),230901142.0,PhongVu,Xigmatek,Component,690000.0,360.0,160.0,365.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case MSI MEG PROSPECT 700R,250116591.0,PhongVu,MSI,Component,449000.0,360.0,400.0,585.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H7 Flow Black V2,241105129.0,PhongVu,NZXT,Component,2990000.0,360.0,185.0,544.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Gigabyte AORUS C300 GLASS,19030035.0,PhongVu,Gigabyte,Component,2190000.0,360.0,170.0,469.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/Case Gigabyte C301 Glass White (C301G WHT),230400169.0,PhongVu,Gigabyte,Component,2100000.0,360.0,170.0,486.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE NZXT H9 FLOW RGB PLUS (2025) ALL BLACK (CM-H92FB-P1),250646014.0,PhongVu,NZXT,Component,5890000.0,360.0,165.0,506.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek Gaming Z 3F (EN41082),230704103.0,PhongVu,Xigmatek,Component,790000.0,360.0,170.0,372.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master CMP510 Without ODD ARGB Edition (CP510-KGNN-S00),230400840.0,PhongVu,Cooler Master,Component,1800000.0,360.0,161.0,436.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek LUX S 3FX (3 FAN X22ARGB) - EN47840,220101742.0,PhongVu,Xigmatek,Component,990000.0,360.0,160.0,38.8,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Corsair iCUE 2000D RGB AIRFLOW - ITX Tower - Black (CC-9011246-WW),230704107.0,PhongVu,Corsair,Component,4850000.0,360.0,165.0,458.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Case máy tính Golden Field H3B - Mid Tower (Đen),19070609.0,PhongVu,Golden Field,Component,445000.0,360.0,158.0,373.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Corsair iCUE LINK 3500X RGB Tempered Glass Mid-Tower (CC-9011280-WW),250640481.0,PhongVu,Corsair,Component,3490000.0,360.0,170.0,506.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool CK560 Black (3 Fan ARGB + 1 Fan Black),220101416.0,PhongVu,DeepCool,Component,1990000.0,360.0,175.0,45.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case ASUS A21 micro-ATX 3FA,241104171.0,PhongVu,ASUS,Component,1359000.0,360.0,160.0,22.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Cooler Master Masterbox MB520 Red Trim,19070009.0,PhongVu,Cooler Master,Component,1699000.0,360.0,165.0,496.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MIK MORAX 3FA BLACK,240705235.0,PhongVu,MIK,Component,690000.0,360.0,175.0,365.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case COOLER MASTER SHARK X,241004806.0,PhongVu,Cooler Master,Component,89990000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Deepcool CC560 (R-CC560-BKGAA4-G-1),230304321.0,PhongVu,DeepCool,Component,1099000.0,360.0,163.0,416.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H5 Flow Black V2,241105150.0,PhongVu,NZXT,Component,1890000.0,360.0,170.0,465.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool CH510 (R-CH510-BKNNE1-G-1),230304324.0,PhongVu,DeepCool,Component,1579000.0,360.0,175.0,435.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MIK BARBATOS - Màu Đen,241201699.0,PhongVu,MIK,Component,1290000.0,360.0,157.0,41.8,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case COOLER MASTER SNEAKER X,241004810.0,PhongVu,Cooler Master,Component,23990000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Deepcool CG540 Black (3 Fan ARGB + 1 Fan Black),220101411.0,PhongVu,DeepCool,Component,449000.0,360.0,175.0,45.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master MasterBox NR200P Flamingo Pink (Pink/White) (MCB-NR200P-QCNN-S00),230400836.0,PhongVu,Cooler Master,Component,2290000.0,360.0,155.0,360.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Thùng máy/ Case Xigmatek Aqua III (EN0815),230100363.0,PhongVu,Xigmatek,Component,1259000.0,360.0,160.0,440.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master MasterBox 520 ARGB - Trắng (White) (MB520-WGNN-S01),230400831.0,PhongVu,Cooler Master,Component,2499000.0,360.0,165.0,502.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI QUIETUDE 100S,230100370.0,PhongVu,MSI,Component,3990000.0,360.0,175.0,475.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Golden Field N55B Gaming 21+,1807625.0,PhongVu,Golden Field,Component,699000.0,360.0,160.0,384.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Thùng máy/ Case Corsair 6500X Tempered Glass Mid-Tower, CC-9011258-WW",240902206.0,PhongVu,Corsair,Component,4390000.0,360.0,190.0,496.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Golden Field Z2 (E-sport 21+),1800549.0,PhongVu,Golden Field,Component,1290000.0,360.0,160.0,478.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek GAMING X 3F Đen (EN49899),221002771.0,PhongVu,Xigmatek,Component,799000.0,360.0,160.0,37.2,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek FADIL ARTIC 1F (1 FAN X20F) - EN48083,220101736.0,PhongVu,Xigmatek,Component,850000.0,360.0,160.0,34.5,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek LUX A SHADOW - EN47826,220101738.0,PhongVu,Xigmatek,Component,1050000.0,360.0,160.0,38.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case ASUS ROG Strix Helios GX601 (90DC0020-B30000),190900045.0,PhongVu,ASUS,Component,6490000.0,360.0,190.0,56.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Corsair 3500X RGB Tempered Glass Mid-Tower (Đen) (CC-9011278-WW),250504134.0,PhongVu,Corsair,Component,2490000.0,360.0,170.0,50.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master Elite 500 Without ODD (E500-KNNN-S00),230400841.0,PhongVu,Cooler Master,Component,1190000.0,360.0,161.0,409.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H7 Flow White RGB V2,241105136.0,PhongVu,NZXT,Component,3290000.0,360.0,185.0,544.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case SEGOTEP Artist 2F RGB Black,220502679.0,PhongVu,Segotep,Component,449000.0,360.0,160.0,350.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H5 Flow Black RGB V2,241105091.0,PhongVu,NZXT,Component,2690000.0,360.0,170.0,465.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MIK Mini Phong Vu V35 (Nguồn 300W),250719821.0,PhongVu,Unknown,Component,1690000.0,360.0,160.0,210.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+Thùng máy/ Case Cooler Master HAF 700 (H700-IGNN-S00),230400844.0,PhongVu,Cooler Master,Component,8000000.0,360.0,166.0,556.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case XIGMATEK XA-24 (EN48359) - ATX,220103049.0,PhongVu,Xigmatek,Component,390000.0,360.0,155.0,37.3,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool Macube 110 Pink M-ATX,221201189.0,PhongVu,DeepCool,Component,990000.0,360.0,165.0,400.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MIK Phong Vu Office,240700221.0,PhongVu,MIK,Component,590000.0,360.0,160.0,29.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case XIGMATEK X7 WHITE (EN46225) - PREMIUM GAMING E-ATX,220103047.0,PhongVu,Xigmatek,Component,2990000.0,360.0,160.0,62.6,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Corsair iCUE LINK 9000D AIRFLOW TG Super-Tower (CC-9011274-WW) Trắng,250719790.0,PhongVu,Corsair,Component,13600000.0,360.0,180.0,698.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master MasterBox 520 Mesh ARGB Trắng (White) (MB520-KGNN-S00),230400833.0,PhongVu,Cooler Master,Component,1999000.0,360.0,165.0,502.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Thermaltake V250 TG ARGB (Đen) (CA-1Q5-00M1WN-00),221002914.0,PhongVu,Thermaltake,Component,1890000.0,360.0,160.0,47.7,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master MasterBox 520 Mesh ARGB Black (MB520-KGNN-S00),230400832.0,PhongVu,Cooler Master,Component,2051000.0,360.0,165.0,502.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE MIK FOCALORS M BLACK (Đen),250204742.0,PhongVu,MIK,Component,1049000.0,360.0,157.0,453.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek FADIL 1F (1 FAN X20F) - EN47970,220101735.0,PhongVu,Xigmatek,Component,790000.0,360.0,160.0,34.5,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Corsair 480T Airflow Black CC-9011271-WW,240503714.0,PhongVu,Corsair,Component,1490000.0,360.0,165.0,476.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master MASTERBOX MB600L V2 (MB600L2-KNNN-S00),230400843.0,PhongVu,Cooler Master,Component,1000000.0,360.0,161.0,405.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Jonsbo D32 STD Black (M-ATX),260302499.0,PhongVu,Jonsbo,Component,990000.0,360.0,164.0,395.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ máy tính Corsair FRAME 4000D RS ARGB Mid-Tower, Black",250302274.0,PhongVu,Corsair,Component,2700000.0,360.0,170.0,487.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master MasterBox NR200P Nightshade Purple (Purple/Black) (MCB-NR200P-PCNN-S00),230400837.0,PhongVu,Cooler Master,Component,2290000.0,360.0,155.0,360.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Case Xigmatek Alphard M 3GF(3 FAN RGB) - EN44090,240603475.0,PhongVu,Xigmatek,Component,690000.0,360.0,165.0,364.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master MasterBox NR200P Caribbean Blue (Cyan/White) (MCB-NR200P-ACNN-S00),230400834.0,PhongVu,Cooler Master,Component,2290000.0,360.0,155.0,360.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Thùng máy/ Case Xigmatek LUX S ARTIC 3FX (3 FAN X22ARGB) - EN47857,220101743.0,PhongVu,Xigmatek,Component,1450000.0,360.0,160.0,38.8,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master MasterBox NR200P Max (NR200P-MCNN85-SL0),230400838.0,PhongVu,Cooler Master,Component,7500000.0,360.0,67.0,360.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Thùng máy/ Case Deepcool CK500 Black (2 Fan),220101414.0,PhongVu,DeepCool,Component,1559000.0,360.0,175.0,45.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE ASUS A31 ATX BLACK 4FA,250803195.0,PhongVu,ASUS,Component,449000.0,360.0,165.0,238.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE ROG Strix Helios II Hatsune Miku Edition,251101071.0,PhongVu,Asus,Component,11690000.0,360.0,190.0,250.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool CK560 WH (3 Fan ARGB + 1 Fan Black),220101415.0,PhongVu,DeepCool,Component,1990000.0,360.0,175.0,45.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Jonsbo BO400 (ATX),260302481.0,PhongVu,Jonsbo,Component,5690000.0,360.0,173.0,474.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool CK500 WH (2 Fan),220101413.0,PhongVu,DeepCool,Component,1559000.0,360.0,175.0,45.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Xigmatek MYX 3F (3 Fan) (EN49118),251211475.0,PhongVu,Xigmatek,Component,749000.0,360.0,158.0,330.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Thermaltake S100 TG (Đen) (CA-1Q9-00S1WN-00),221002909.0,PhongVu,Thermaltake,Component,1190000.0,360.0,165.0,44.1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case MIK LV12 - BLACK,230302782.0,PhongVu,MIK,Component,449000.0,360.0,185.0,455.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master Cosmos C700M White (MCC-C700M-WG5N-S00),230400845.0,PhongVu,Cooler Master,Component,12800000.0,360.0,198.0,650.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case Xigmatek Fly 3F - Mặt kính (EN42553),240300612.0,PhongVu,Xigmatek,Component,590000.0,360.0,160.0,340.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case COOLERMASTER MasterBox NR600 without ODD (MCB-NR600-KGNN-S00),220800995.0,PhongVu,Cooler Master,Component,1650000.0,360.0,166.0,47.8,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case MSI MAG FORGE 320R AIRFLOW (306-7G23R21-809),231103053.0,PhongVu,MSI,Component,1190000.0,360.0,160.0,472.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+case Xigmatek Aqua III MV (Marvel Version) (EN40085),230401864.0,PhongVu,Xigmatek,Component,449000.0,360.0,160.0,44.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Jonsbo D300 Black (M-ATX),260302513.0,PhongVu,Jonsbo,Component,1690000.0,360.0,180.0,23.64,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case MIK AETHER GAMING (BLACK),231000901.0,PhongVu,MIK,Component,649000.0,360.0,175.0,31.8,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MAG FORCE M100A (4 Fan RGB),220909035.0,PhongVu,MSI,Component,829000.0,360.0,160.0,38.8,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI PANO M100R PZ,240401329.0,PhongVu,MSI,Component,2449000.0,360.0,175.0,440.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Jonsbo TK-1 Black,250906257.0,PhongVu,Jonsbo,Component,2390000.0,360.0,160.0,299.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case MIK LV12 MINI ELITE - WHITE,230302781.0,PhongVu,MIK,Component,1190000.0,360.0,140.0,338.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master Elite 500 Without ODD TG left panel (E500-KGNN-S00),230400842.0,PhongVu,Cooler Master,Component,1150000.0,360.0,161.0,409.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MIK LV07 - Pink,210502026.0,PhongVu,Khác,Component,2090000.0,360.0,165.0,44.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Jonsbo Z20 Black,250906290.0,PhongVu,Jonsbo,Component,1649000.0,360.0,180.0,370.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Adata XPG Invader White (INVADER-WHCWW),221101523.0,PhongVu,ADATA,Component,1419000.0,360.0,170.0,47.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case Xigmatek Fly 3GF (EN43871),240404254.0,PhongVu,Xigmatek,Component,549000.0,360.0,160.0,340.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ CASE Cooler Master COSMOS Alpha Silver,260304430.0,PhongVu,Cooler Master,Component,10990000.0,360.0,186.0,669.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case HYTE Y60,240902184.0,PhongVu,Hyte,Component,5490000.0,360.0,160.0,456.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Thermaltake Divider 300 TG (Trắng) (CA-1S2-00M6WN-00),221002912.0,PhongVu,Thermaltake,Component,2090000.0,360.0,145.0,47.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master MasterBox NR200P Sunset Orange (Orange/Black) (MCB-NR200P-OCNN-S00),230400835.0,PhongVu,Cooler Master,Component,2290000.0,360.0,155.0,360.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Thùng máy/Case Golden Field U2 (Q25B),220202566.0,PhongVu,Golden Field,Component,330000.0,360.0,157.0,35.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Deepcool CH160 PLUS Black,260204242.0,PhongVu,DeepCool,Component,1490000.0,360.0,164.0,375.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool CYCLOPS White (R-WHAAE1-C-1),230304328.0,PhongVu,DeepCool,Component,1599000.0,360.0,175.0,475.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H5 Flow All White,221100895.0,PhongVu,NZXT,Component,1749000.0,360.0,165.0,44.6,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Cooler Master MasterFrame 360 Panorama,260105671.0,PhongVu,Cooler Master,Component,5390000.0,360.0,430.0,549.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Jonsbo D400 Black (ATX),260302523.0,PhongVu,Jonsbo,Component,1590000.0,360.0,169.0,488.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE MSI PAG PANO M110A,250808770.0,PhongVu,MSI,Component,990000.0,360.0,160.0,369.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek Cloud M DGT - Đen (EN49859),260302631.0,PhongVu,Xigmatek,Component,790000.0,360.0,175.0,420.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Thermaltake Core P5 V2 TG (Đen) (CA-1E7-00M1WN-05),221002913.0,PhongVu,Thermaltake,Component,4039000.0,360.0,180.0,60.8,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Jonsbo C6 Max Black (M-ATX),260302486.0,PhongVu,Jonsbo,Component,990000.0,360.0,170.0,202.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE MSI MPG VELOX 300R AIRFLOW PZ,260105090.0,PhongVu,MSI,Component,3590000.0,360.0,400.0,485.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MAG PANO M100R,240902989.0,PhongVu,MSI,Component,2390000.0,360.0,175.0,440.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Corsair iCUE 4000D RGB AIRFLOW QL True White (CC-9011232-WW),230302743.0,PhongVu,Corsair,Component,4499000.0,360.0,170.0,466.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE MSI MEG MAESTRO 700L PZ,260303848.0,PhongVu,MSI,Component,11990000.0,360.0,170.0,470.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek Fly II 3GF (3 FAN RGB),240603060.0,PhongVu,Xigmatek,Component,690000.0,360.0,160.0,36.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Phong Vũ PV-880B (Black),210600038.0,PhongVu,Phong Vũ,Component,349000.0,360.0,160.0,392.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MPG GUNGNIR 300P AIRFLOW,250203123.0,PhongVu,MSI,Component,3590000.0,360.0,175.0,505.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Sama S5 (No Power),1404064.0,PhongVu,Sama,Component,449000.0,360.0,160.0,41.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H6 FLOW RGB ALL BLACK (CC-H61FB-R1),240200102.0,PhongVu,NZXT,Component,3390000.0,360.0,163.0,435.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE NZXT H3 FLOW ALL BLACK M-ATX (CC-H31FB-01),250646013.0,PhongVu,NZXT,Component,1390000.0,360.0,170.0,400.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Corsair 7000D Airflow TG Black (CC-9011218-WW),230302754.0,PhongVu,Corsair,Component,5690000.0,360.0,190.0,600.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Case máy tính Cooler Master MasterBox 5 White,1601939.0,PhongVu,Cooler Master,Component,449000.0,360.0,167.0,22.3,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE MAGIC CUBI-M ELITE BLACK,250906233.0,PhongVu,Magic,Component,690000.0,360.0,155.0,325.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/Case Gigabyte C102G,240804670.0,PhongVu,Gigabyte,Component,1190000.0,360.0,165.0,45.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Jonsbo TK-3 Black (ATX),260302465.0,PhongVu,Jonsbo,Component,1890000.0,360.0,165.0,288.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case NZXT H1 Version2 2022 White ( CS-H11BW-EU ),220609652.0,PhongVu,NZXT,Component,8539000.0,360.0,160.0,40.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+Vỏ máy tính/ Case Corsair iCUE 5000X RGB QL True White (CC-9011233-WW),230302749.0,PhongVu,Corsair,Component,6999000.0,360.0,170.0,520.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy / Case Xigmatek Duke 3F (EN49080),220610304.0,PhongVu,Xigmatek,Component,579000.0,360.0,160.0,36.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case MIK TN10 (3 FAN GALAXY ARGB),230302785.0,PhongVu,MIK,Component,990000.0,360.0,165.0,372.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek XA-22 (ATX) EN47567,220101744.0,PhongVu,Xigmatek,Component,399000.0,360.0,155.0,37.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case HYTE Y70 Standard - Đen,250637346.0,PhongVu,Hyte,Component,6290000.0,360.0,180.0,470.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Art Ultra HM1 White ATX,250906264.0,PhongVu,Khác,Component,2490000.0,360.0,175.0,430.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE HYTE X50 (Đen),260102043.0,PhongVu,Hyte,Component,4790000.0,360.0,170.0,485.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case MIK STORM 360 BLACK,230302774.0,PhongVu,MIK,Component,1290000.0,360.0,185.0,455.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek Cloud M DGT Arctic - Trắng (EN49866),260302638.0,PhongVu,Xigmatek,Component,890000.0,360.0,175.0,420.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE MIK FOCALORS M WHITE (Trắng),250204732.0,PhongVu,MIK,Component,1090000.0,360.0,157.0,453.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MIK LV07 - White,210502027.0,PhongVu,Khác,Component,2090000.0,360.0,165.0,44.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case SEGOTEP Gank5 White,220502677.0,PhongVu,Segotep,Component,1159000.0,360.0,162.0,426.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case MSI MPG GUNGNIR 300R AIRFLOW WHITE,250203124.0,PhongVu,MSI,Component,3590000.0,360.0,175.0,505.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Xigmatek MYX Air 3F (3 Fan) (EN49125),251211482.0,PhongVu,Xigmatek,Component,749000.0,360.0,158.0,330.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case máy tính Deepcool Matrexx 40 3FS,210801121.0,PhongVu,DeepCool,Component,809000.0,360.0,165.0,40.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case MIK STORM 360 BLACK 3FA,230302776.0,PhongVu,MIK,Component,1590000.0,360.0,185.0,455.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE MIK G3 PRISM GLASS M BLACK,250713731.0,PhongVu,MIK,Component,790000.0,360.0,155.0,339.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Cooler Master MasterCase HAF700 EVO (H700E-IGNN-S00),220609340.0,PhongVu,Cooler Master,Component,12800000.0,360.0,166.0,55.6,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Cooler Master MasterFrame 600 Silver/ Bạc,250405179.0,PhongVu,Cooler Master,Component,6090000.0,360.0,190.0,531.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Deepcool Matrexx 50 ADD-RGB 4F,191100201.0,PhongVu,DeepCool,Component,449000.0,360.0,168.0,442.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case SEGOTEP Gank 6 White,220502672.0,PhongVu,Segotep,Component,1239000.0,360.0,162.0,426.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE MAGIC ES GASMING Aircraft 007 BLACK Ultra-Cool Display ARGB 3 FAN,260200455.0,PhongVu,Magic,Component,4490000.0,360.0,168.0,439.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vỏ máy tính/ Case Corsair 5000D Airflow TG Black (CC-9011210-WW),211000719.0,PhongVu,Corsair,Component,3790000.0,360.0,170.0,52.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Vỏ máy tính/ Case Corsair iCUE 5000D RGB Airflow, True White (CC-9011243-WW)",230302751.0,PhongVu,Corsair,Component,4799000.0,360.0,170.0,520.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek NYA (EN49516),220610305.0,PhongVu,Xigmatek,Component,690000.0,360.0,160.0,36.5,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ CASE Corsair 3500X CALL OF DUTY BLACK OPS 6 EDITION LIMITED (CC-9011276-COD),250719797.0,PhongVu,Corsair,Component,2290000.0,360.0,170.0,506.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy tính/ Case MIK TM06 - BLACK,230302784.0,PhongVu,MIK,Component,749000.0,360.0,165.0,350.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thùng máy/ Case Xigmatek XA-20 (ATX) EN46072,201100369.0,PhongVu,Xigmatek,Component,449000.0,360.0,155.0,37.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
