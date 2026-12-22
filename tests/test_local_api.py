@@ -5,6 +5,7 @@ import uuid
 import httpx
 import pytest
 
+from recommendation.performance import cpu_game, gpu_points
 from recommendation.power import cpu_watts, gpu_watts
 
 pytestmark=pytest.mark.integration
@@ -30,6 +31,25 @@ def test_catalog_and_actual_compatibility_case(client):
     resp=client.post("/compatibility",json={"budget":16000000,"items":[{"component_id":cpu["id"]},{"component_id":board["id"]}]}).json()
     assert resp["status"]=="incompatible"
     assert any(r["key"]=="socket" and r["status"]=="incompatible" for r in resp["checks"])
+
+
+def test_search_understands_category_words_and_typos(client):
+    find=lambda q:client.get("/components",params={"q":q,"size":5}).json()["items"]
+    for q,category,text in (("card đồ họa rtx 4060","gpu","4060"),("psu 650w","psu","650"),("gigabite b760","mainboard","b760")):
+        items=find(q)
+        assert items and all(p["category"]==category and text in p["name"].lower() for p in items)
+
+
+def test_upgrades_are_faster_and_price_pages_have_data(client):
+    find=lambda q,category: client.get("/components",params={"q":q,"category":category,"stock":"in"}).json()["items"][0]
+    for q,category,score,budget in (("rtx 5070 12gb","gpu",gpu_points,30_000_000),("9800x3d","cpu",cpu_game,30_000_000)):
+        old=find(q,category)
+        found=client.post("/recommendations/upgrades",json={"items":[{"component_id":old["id"]}],"category":category,"upgrade_budget":budget}).json()["choices"]
+        assert all(score(x["component"])>=score(old) and x["cost"]<=budget for x in found)
+        assert category=="cpu" or found
+    assert len(client.get("/analytics/trend").json()["points"])>=2
+    moves=client.get("/analytics/movers").json()
+    assert moves["rising"] and moves["falling"] and all(x["change_pct"]<0 for x in moves["falling"])
 
 
 def test_prices_forecast_and_recommendation(client):

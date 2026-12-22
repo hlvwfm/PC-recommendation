@@ -145,3 +145,39 @@ def test_cooler_bound_and_atx_board_case():
     assert case_limit("back 8cm and slide a 12cm fans (option)",40,220,"cooler") is None
     assert case_limit("chiều cao tản nhiệt cpu tối đa 163 mm chiều dài gpu tối đa 400 mm",40,220,"tan nhiet cpu")==163
     assert cooler_bound("92 x 62 x 132 mm")==132 and cooler_bound("120×120×25mm") is None
+
+
+def test_hot_cpu_needs_a_strong_cooler():
+    from recommendation.compatibility import cooling_rule
+    from recommendation.power import cpu_watts
+    from pipeline.normalization import radiator_size
+    cool=lambda name,**specs: cooling_rule({"name":name,"specs":{}},{"specs":specs})["status"]
+    assert cool("CPU Intel Core i5-12400F",sockets=["LGA1700"])=="compatible"
+    assert cool("CPU Intel Core i9-14900K",height_max_mm=132)=="warning" and cool("CPU Intel Core i9-14900K")=="unknown"
+    assert cool("CPU Intel Core i9-14900K",radiator_mm=360)=="compatible"
+    assert cool("CPU AMD Ryzen 7 9800X3D",height_mm=132)=="warning" and cool("CPU AMD Ryzen 7 9800X3D",height_mm=155)=="compatible"
+    watts=lambda name: cpu_watts({"name":name,"specs":{}})
+    assert [watts("CPU Intel Core "+x) for x in ("i9 13900F","i7-14700F TRAY","i7-12700F","i9-13900KF","i7-11700F","Ultra 7-265F","i5-13400F")]==[219,219,180,253,224,182,125]
+    assert watts("CPU AMD Ryzen 9 5900X")==142 and watts("CPU AMD Ryzen 7 7800X3D")==162 and watts("CPU AMD Ryzen 5 7600X")==125
+    assert radiator_size("Tản nhiệt nước Deepcool LT360 WH","402 x 120 x 27 mm")==360
+    assert radiator_size("Tản nhiệt nước AIO","394 x 119 x 27 mm")==360 and radiator_size("Tản nhiệt nước AIO","277 x 119")==240
+    assert radiator_size("Tản nhiệt nước H100i","")is None
+
+
+def test_m2_slots_listed_one_by_one_are_added():
+    from pipeline.normalization import m2_column, m2_count
+    assert m2_count("1x M.2_1 2280 PCIe 5.0 x4 (CPU) 1x M.2_2 2280 PCIe 4.0 x4 (Chipset) 1x M.2_3 2280 PCIe 4.0 x4 4x SATA 6Gb/s")==3
+    assert m2_count("1x M.2 2280 PCIe 4.0 x4 (CPU) 1x M.2_2 2242/2260/2280 PCIe 4.0 x4 / SATA (Chipset) 4 x SATA 6Gbps")==2
+    assert m2_count("4 x SATA 3 6Gb/s, 5 x M.2 NVMe, 1 x M.2 SATA/NVMe")==6
+    assert m2_count("1 x Blazing M.2 Socket, 1 x Hyper M.2 Socket, 1 x M.2 Socket, 4 x SATA3 6.0 Gb/s")==3
+    assert m2_count("Supports 2 x M.2 slots and 4 x SATA 6Gb/s ports Total supports 2 x M.2 slots M.2_1 slot (Key M) M.2_2 slot (Key M)")==2
+    assert m2_count("4 x M.2 1 x M2 2280/2260 PCIe 5 x 4 2 x M.2 2280/2260 PCIe 4 x 4 1 x M.2 22110/2280 PCIe 4 x 4")==4
+    assert m2_count("6x M.2 M.2_1 Source (From CPU) M.2_2 Source (From CPU)")==6
+    assert m2_count("2x SATA3 1x M.2 2230 Key E WiFi+BT Card 1x M.2 2230/2280 slot for solid-state drive")==1
+    assert m2_count("4 x SATA 3 6Gb/s") is None and m2_count("PCIe 4.0 x4, SATA") is None
+    assert m2_column("2.0")==2 and m2_column("4 khe | CPU")==4 and m2_column("M.2 NVMe") is None and m2_column("11.0") is None
+    # Mô tả của cửa hàng được ưu tiên hơn cột số khe của dữ liệu cũ.
+    row={"m2_slots":"1.0","specifications":'{"Lưu trữ mở rộng":"1x M.2_1 2280 (CPU) 1x M.2_2 2280 (Chipset)"}'}
+    board=spec_fields("mainboard","Mainboard MSI B760M GAMING PLUS WIFI DDR4",row,"")["specs"]
+    assert board["m2_slots"]==2
+    assert statuses(pair_checks("mainboard",board,"ssd",{"interface":"nvme"},2))["storage_ssd"]=="compatible"

@@ -6,8 +6,10 @@ import { ForecastPage,PricingPage,ProductPage } from './market'
 import { Catalog } from './catalog'
 import { Home } from './home'
 import { CatalogShortcut } from './search'
+import { useGet } from './api'
 import { Button } from './components/ui/button'
 import { Empty,Loading,useWorkspace } from './ui'
+import type { Summary } from './types'
 
 const routes=[['/','Tổng quan'],['/linh-kien','Linh kiện'],['/theo-doi-gia','Theo dõi giá'],['/pc-builder','PC Builder']]
 const Account=lazy(()=>import('./account').then(module=>({default:module.Account})))
@@ -25,6 +27,7 @@ function Brand(){
 function AppLayout(){
   const location=useLocation()
   const {compared,session,selected}=useWorkspace()
+  const summary=useGet<Summary>('/analytics/summary')
   const [menu,setMenu]=useState(false)
   const reduced=useReducedMotion()
   useEffect(()=>{window.scrollTo(0,0);setMenu(false)},[location.pathname])
@@ -59,7 +62,7 @@ function AppLayout(){
     </main>
     {compared.length>0&&location.pathname!=='/so-sanh'&&<div className="compare-float"><Button asChild variant="primary"><Link to="/so-sanh"><GitCompareArrows size={17}/> So sánh ({compared.length})</Link></Button></div>}
     <footer className="footer"><div className="wrap footer-inner"><div><Brand/><p>Theo dõi giá linh kiện tại Việt Nam.</p></div><nav aria-label="Điều hướng cuối trang">
-      <div><strong>Thị trường</strong><Link to="/linh-kien">Danh mục</Link><Link to="/theo-doi-gia">Biến động giá</Link><Link to="/du-bao-gia">Dự báo giá</Link></div>
+      <div><strong>Thị trường</strong><Link to="/linh-kien">Danh mục</Link><Link to="/theo-doi-gia">Biến động giá</Link>{summary.data?.has_forecasts&&<Link to="/du-bao-gia">Dự báo giá</Link>}</div>
       <div><strong>Công cụ</strong><Link to="/pc-builder">Cấu hình{selected.length>0?' ('+selected.length+')':''}</Link><Link to="/so-sanh">So sánh</Link><Link to="/tro-ly" aria-label="Mở trang trợ lý">Trợ lý AI</Link>{session?.user.role==='admin'&&<Link to="/quan-tri">Quản trị</Link>}</div>
     </nav></div></footer>
   </div>

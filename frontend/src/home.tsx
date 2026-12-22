@@ -74,7 +74,7 @@ function MarketDesk({live}:{live:boolean}){
     <div className="market-layout">
       <section className="panel market-panel" aria-labelledby="home-trend">
         <div className="market-panel-heading">
-          <div><h3 id="home-trend">Xu hướng giá</h3><p>Trung bình mức giá thấp nhất</p></div>
+          <div><h3 id="home-trend">Xu hướng giá</h3><p>Giá trung bình của cùng một nhóm sản phẩm</p></div>
           {trend.data?.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}
         </div>
         <div className="market-controls">
@@ -84,7 +84,7 @@ function MarketDesk({live}:{live:boolean}){
           <div className="segmented" aria-label="Khoảng thời gian">{[7,14,30,90].map(period=><button type="button" key={period} aria-pressed={days===period} onClick={()=>setDays(period)}>{period} ngày</button>)}</div>
         </div>
         {last!==undefined&&<div className="market-reading"><strong>{money(last)}</strong>{change!==null&&<>
-          <Pill tone={Math.abs(change)<.05?'neutral':change<0?'green':'red'}>{changeLabel}</Pill><span>so với đầu kỳ</span>
+          <Pill tone={Math.abs(change)<.05?'neutral':change<0?'green':'red'}>{changeLabel}</Pill><span>so với {dateLabel(points[0].date)}</span>
         </>}{live&&points.length===1&&<span>Mới có một ngày quan sát trong kỳ</span>}</div>}
         <div className="market-chart">
           {trend.isError?<Failure error={trend.error}/>:trend.data?<Chart key={category+'/'+days} points={points} label="Giá danh mục trung bình"/>:<Loading/>}

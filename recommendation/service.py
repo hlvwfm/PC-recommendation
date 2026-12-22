@@ -14,7 +14,7 @@ from backend.app.catalog import details, serialize
 from backend.app.models import Component, ComponentSpec, Offer
 from backend.app.source_rights import reference_only_products
 from pipeline.normalization import excluded_product, fold, title_category
-from .compatibility import PAIRS, REQUIRED, evaluate, evidence, pair_checks
+from .compatibility import PAIRS, REQUIRED, cooling_rule, evaluate, evidence, pair_checks
 from .performance import GAMING, cpu_game, gpu_points, performance
 from .power import RESERVE_W, cpu_watts, gpu_chip, gpu_watts
 
@@ -237,6 +237,11 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
                 if any(rule["status"]=="incompatible" for rule in pair_checks(left,a["specs"],right,b["specs"],b.get("quantity",1),
                                                                               gpu_watts(a) if left=="gpu" else None)):
                     model.AddBoolOr([av.Not(),bv.Not()])
+    if "cooler" not in owned:
+        for cpu,cpu_var in pairs["cpu"]:
+            for cooler,cooler_var in pairs["cooler"]:
+                if cooling_rule(cpu,cooler)["status"]!="compatible":
+                    model.AddBoolOr([cpu_var.Not(),cooler_var.Not()])
     # GPU đã sở hữu có thể không rõ công suất. Khi đó dùng mức 300 W.
     watts = {item["id"]:cpu_watts(item) if kind=="cpu" else gpu_watts(item) or 300
              for kind in ("cpu","gpu") for item,_ in pairs[kind]}

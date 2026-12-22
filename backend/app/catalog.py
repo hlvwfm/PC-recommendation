@@ -1,14 +1,16 @@
 """Truy vấn danh mục, giá theo nhà bán lẻ và thống kê thị trường."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Literal
 
 from fastapi import HTTPException
-from sqlalchemy import case, func, select
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session
 
-from pipeline.normalization import CATEGORIES
+from pipeline.matching import NOT_NEW
+from pipeline.normalization import CATEGORIES, fold
 from .database import MODE
-from .models import Component, ComponentSpec, DailyPrice, Offer, PipelineRun, PriceHistory, Retailer
+from .models import Component, ComponentSpec, DailyPrice, Forecast, Offer, PipelineRun, PriceHistory, Retailer
+from .search_query import closest_first, correct, matches, read_query
 from .source_rights import reference_only_products
 
 
@@ -27,7 +29,8 @@ def summary(session: Session) -> dict:
     return {"components": sum(categories.values()), "retailers": enabled, "categories": [
         {"code": key, "label": label, "count": categories.get(key,0)} for key,label in CATEGORIES.items()
     ], "price_records": session.scalar(counted),
-        "last_observed": latest, "mode": MODE}
+        "last_observed": latest, "mode": MODE, "has_forecasts": session.scalar(select(Forecast.component_id).where(
+            Forecast.is_synthetic == (MODE == "demo")).limit(1)) is not None}
 
 
 def offer_data(offer: Offer, label: str) -> dict:
@@ -74,11 +77,11 @@ def search(session: Session, *, q: str = "", category: str | None = None, brand:
     conditions = [Component.active.is_(True)]
     if exclude_reference_only:
         conditions.append(~Component.id.in_(reference_only_products()))
-    if q.strip():
-        for token in q.split()[:12]:
-            conditions.append(Component.name.icontains(token, autoescape=True))
+    groups, words = read_query(q,category)
     if category:
         conditions.append(Component.category == category)
+    elif groups:
+        conditions.append(Component.category.in_(groups))
     if brand:
         conditions.append(Component.brand == brand)
     spec_conditions=[]
@@ -101,13 +104,17 @@ def search(session: Session, *, q: str = "", category: str | None = None, brand:
     total_query = select(func.count()).select_from(Component)
     if retailer or stock or min_price is not None or max_price is not None:
         total_query = join_price(total_query)
-    total = session.scalar(total_query.where(*conditions))
+    total = session.scalar(total_query.where(*conditions,*matches(words)))
+    if not total and words and (fixed := correct(session,words)) != words:
+        words = fixed
+        total = session.scalar(total_query.where(*conditions,*matches(words)))
+    conditions.extend(matches(words))
     order = {
         "price_asc": [price.c.minimum.is_(None), price.c.minimum.asc()],
         "price_desc": [price.c.minimum.desc()],
         "discount": [price.c.discount.desc()],
         "name": [Component.name],
-        "featured": [price.c.stores.desc(),price.c.minimum.is_(None),case((Component.image_url.is_not(None),0),else_=1)],
+        "featured": [*closest_first(q,words),price.c.stores.desc(),price.c.minimum.is_(None),case((Component.image_url.is_not(None),0),else_=1)],
     }[sort]
     query = join_price(select(Component, ComponentSpec,price.c.minimum,price.c.stores,price.c.discount)).outerjoin(
         ComponentSpec, ComponentSpec.component_id == Component.id).where(*conditions
@@ -132,29 +139,75 @@ def details(session: Session, component_id: int) -> dict:
     return base
 
 
-def history(session: Session, component_id: int, days: int, mode: Literal["live","demo"]) -> dict:
+def history(session: Session, component_id: int, days: int, mode: Literal["live","demo"], with_previous: bool = False) -> dict:
+    """Giá theo ngày trong kỳ. with_previous thêm ngày gần nhất trước kỳ, để biểu đồ có điểm so sánh khi ít ngày ghi nhận."""
     synthetic = mode == "demo"
     query = select(DailyPrice).where(DailyPrice.component_id == component_id, DailyPrice.is_synthetic == synthetic)
     if synthetic:
         query = query.where(~DailyPrice.component_id.in_(reference_only_products()))
     end = session.scalar(select(func.max(DailyPrice.day)).where(DailyPrice.is_synthetic == synthetic))
+    previous = []
     if end is not None:
-        query = query.where(DailyPrice.day >= end - timedelta(days=days-1))
-    rows = list(session.scalars(query.order_by(DailyPrice.day)))
+        start = end - timedelta(days=days-1)
+        if with_previous:
+            previous = list(session.scalars(query.where(DailyPrice.day < start).order_by(DailyPrice.day.desc()).limit(1)))
+        query = query.where(DailyPrice.day >= start)
+    rows = previous + list(session.scalars(query.order_by(DailyPrice.day)))
     return {"component_id":component_id,"is_synthetic":synthetic,"as_of":end,
             "points":[{"date":r.day,"price":r.price_min,"average":r.price_avg,"observations":r.observations} for r in rows]}
 
 
-def trend(session: Session, days: int, category: str | None = None) -> dict:
+def price_moves(session: Session, days: int, category: str | None = None) -> tuple[date | None, dict]:
+    """Giá trong kỳ của từng tin bán, kèm lần ghi nhận gần nhất trước kỳ làm mốc so sánh.
+    Chỉ giữ tin có từ hai ngày. Giá đổi quá 5 lần thường là giá nhập sai, hàng cũ và hàng trưng bày không đại diện thị trường."""
     synthetic = MODE=="demo"
-    end = session.scalar(select(func.max(DailyPrice.day)).where(DailyPrice.is_synthetic == synthetic))
-    query = select(DailyPrice.day,func.round(func.avg(DailyPrice.price_min)),func.count()).join(
-        Component,Component.id == DailyPrice.component_id).where(DailyPrice.is_synthetic == synthetic, Component.active.is_(True))
+    end = session.scalar(select(func.max(PriceHistory.observed_at)).where(PriceHistory.is_synthetic == synthetic))
+    if end is None:
+        return None, {}
+    start = datetime.combine(end.date() - timedelta(days=days-1), datetime.min.time())
+    earlier = select(PriceHistory.offer_id,func.max(PriceHistory.observed_at).label("at")).where(
+        PriceHistory.is_synthetic == synthetic, PriceHistory.observed_at < start).group_by(PriceHistory.offer_id).subquery()
+    query = select(PriceHistory.offer_id,Component.id,Component.name,PriceHistory.observed_at,PriceHistory.price).join(
+        Component,Component.id == PriceHistory.component_id).outerjoin(earlier,earlier.c.offer_id == PriceHistory.offer_id).where(
+        PriceHistory.is_synthetic == synthetic, Component.active.is_(True),
+        or_(PriceHistory.observed_at >= start, PriceHistory.observed_at == earlier.c.at))
     if synthetic:
-        query=query.where(~DailyPrice.component_id.in_(reference_only_products()))
-    if end is not None:
-        query = query.where(DailyPrice.day >= end-timedelta(days=days-1))
+        query = query.where(~PriceHistory.component_id.in_(reference_only_products()))
     if category:
-        query = query.where(Component.category==category)
-    rows = list(session.execute(query.group_by(DailyPrice.day).order_by(DailyPrice.day)))
-    return {"is_synthetic":synthetic,"as_of":end,"points":[{"date":d,"price":int(p),"observations":n} for d,p,n in rows]}
+        query = query.where(Component.category == category)
+    series = {}
+    for offer_id,component_id,name,observed,price in session.execute(query.order_by(PriceHistory.observed_at)):
+        series.setdefault((offer_id,component_id,name),[]).append((observed.date(),price))
+    return start.date(), {key:values for key,values in series.items() if values[0][0] != values[-1][0]
+                          and values[-1][0] >= start.date() and 0.2 <= values[-1][1]/values[0][1] <= 5 and not NOT_NEW.search(fold(key[2]))}
+
+
+def trend(session: Session, days: int, category: str | None = None) -> dict:
+    """Giá trung bình của cùng một nhóm tin bán qua các ngày. Ngày không ghi nhận dùng giá gần nhất trước đó."""
+    start, moves = price_moves(session,days,category)
+    dates = sorted({day for values in moves.values() for day,_ in values})
+    base = [day for day in dates if day < start][-1:]
+    dates = base + [day for day in dates if day >= start]
+    totals = dict.fromkeys(dates,0)
+    for values in moves.values():
+        known, current = dict(values), values[0][1]
+        for day in dates:
+            current = known.get(day,current)
+            totals[day] += current
+    return {"is_synthetic":MODE=="demo","as_of":dates[-1] if dates else None,
+            "points":[{"date":day,"price":round(total/len(moves)),"observations":len(moves)} for day,total in totals.items()]}
+
+
+def movers(session: Session, days: int) -> dict:
+    """Các linh kiện tăng và giảm giá nhiều nhất, so tại cùng một cửa hàng. Bỏ giá dưới 500 nghìn đồng, thường là phụ kiện hoặc giá tượng trưng."""
+    changes = {}
+    for (_,component_id,name),values in price_moves(session,days)[1].items():
+        (since,first),(_,last) = values[0],values[-1]
+        if min(first,last) < 500_000:
+            continue
+        row = {"id":component_id,"name":name,"change_pct":round((last/first-1)*100,2),"price":last,"since":since}
+        if component_id not in changes or abs(row["change_pct"]) > abs(changes[component_id]["change_pct"]):
+            changes[component_id] = row
+    rows = sorted(changes.values(),key=lambda row:row["change_pct"])
+    return {"rising":[row for row in rows[::-1] if row["change_pct"]>0][:8],"falling":[row for row in rows if row["change_pct"]<0][:8],
+            "is_synthetic":MODE=="demo"}

@@ -22,7 +22,6 @@ erDiagram
     COMPONENTS ||--o{ BUILD_ITEMS : selected
     USERS ||--o{ PRICE_ALERTS : watches
     USERS ||--o{ WATCHLISTS : tracks
-    USERS ||--o{ FAVORITE_COMPONENTS : likes
     USERS ||--o{ NOTIFICATIONS : receives
     USERS ||--o{ CHAT_SESSIONS : owns
     CHAT_SESSIONS ||--o{ CHAT_MESSAGES : contains

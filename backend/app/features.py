@@ -12,7 +12,7 @@ from pipeline.normalization import CATEGORIES
 from recommendation.service import USES
 from .auth import Current, Db
 from .database import ROOT
-from .models import Benchmark, Component, ComponentSpec, Favorite, ModelVersion, Preference
+from .models import Benchmark, Component, ComponentSpec, ModelVersion, Preference
 from .source_rights import reference_only
 
 router=APIRouter(tags=["Danh mục và tài khoản"])
@@ -38,29 +38,6 @@ def save_preferences(body:PreferenceInput,user:Current,db:Db) -> dict:
     db.merge(Preference(user_id=user.id,values=values))
     db.commit()
     return values
-
-
-@router.get("/favorites")
-def favorites(user:Current,db:Db) -> list:
-    return [{"id":c.id,"name":c.name,"category":c.category} for c in db.scalars(select(Component)
-        .join(Favorite,Favorite.component_id==Component.id).where(Favorite.user_id==user.id,Component.active.is_(True)))]
-
-
-@router.put("/favorites/{component_id}",status_code=204)
-def add_favorite(component_id:int,user:Current,db:Db) -> None:
-    component=db.get(Component,component_id)
-    if not component or not component.active:
-        raise HTTPException(404,"Không tìm thấy linh kiện.")
-    db.merge(Favorite(component_id=component_id,user_id=user.id))
-    db.commit()
-
-
-@router.delete("/favorites/{component_id}",status_code=204)
-def remove_favorite(component_id:int,user:Current,db:Db) -> None:
-    row=db.get(Favorite,(user.id,component_id))
-    if row:
-        db.delete(row)
-        db.commit()
 
 
 @router.get("/benchmarks/{component_id}")

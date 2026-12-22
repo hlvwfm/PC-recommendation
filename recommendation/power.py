@@ -37,13 +37,30 @@ def gpu_watts(item: dict) -> int | None:
     return max(item["specs"].get("tdp_w") or 0,GPU_WATTS.get(gpu_chip(item.get("name","")),0)) or None
 
 
-# Công suất tối đa (W) của các dòng CPU tiêu thụ cao, theo công bố của Intel/AMD.
-CPU_HIGH_W = ((r"threadripper",350),(r"\bi[79][\s-]*1[2-4]\d{3}k",253),(r"ultra\s*[79][\s-]*2\d\dk",250),
-              (r"\bi5[\s-]*1[2-4]\d{3}k",181),(r"ryzen\s*9\s*[79]\d{3}",170))
+# Công suất tối đa (W) của các dòng CPU tiêu thụ cao, theo công bố của Intel/AMD. Ryzen 7 X3D dùng PPT 162 W, Ryzen đời trước 142 W.
+# Lấy dòng khớp đầu tiên, nên bản K đứng trước bản thường.
+CPU_HIGH_W = ((r"threadripper",350),(r"\bi[79][\s-]*1[2-4]\d{3}k",253),(r"\bi[79][\s-]*1[01]\d{3}k",250),(r"ultra\s*[79][\s-]*2\d\dk",250),
+              (r"\bi[79][\s-]*1[01]\d{3}",224),(r"\bi[79][\s-]*1[34]\d{3}",219),(r"\bi9[\s-]*12\d{3}",202),(r"\bi7[\s-]*12\d{3}",180),
+              (r"ultra\s*[79][\s-]*2\d\d",182),(r"\bi5[\s-]*1[2-4]\d{3}k",181),(r"ryzen\s*9\s*[79]\d{3}",170),
+              (r"ryzen\s*7\s*[79]8[05]0x3d",162),(r"ultra\s*5[\s-]*2\d\dk",159),
+              (r"ryzen\s*(?:9\s*[35]\d{3}|7\s*(?:5800|7700)x)",142))
 
 
 def cpu_watts(item: dict) -> int:
-    if item["specs"].get("tdp_w"):
-        return item["specs"]["tdp_w"]
+    """Mức lớn hơn giữa TDP đã ghi nhận và bảng trên, vì cửa hàng có khi chỉ ghi công suất cơ bản."""
     title = item.get("name","").casefold()
-    return next((watts for pattern,watts in CPU_HIGH_W if re.search(pattern,title)),CPU_DEFAULT_W)
+    known = next((watts for pattern,watts in CPU_HIGH_W if re.search(pattern,title)),0)
+    return max(item["specs"].get("tdp_w") or 0,known) or CPU_DEFAULT_W
+
+
+# CPU không vượt mức này thì tản nhiệt đúng socket là đủ.
+COOL_CPU_W = 130
+
+
+def cooler_watts(specs: dict) -> int | None:
+    """Nhiệt của CPU (W) mà tản nhiệt đáp ứng, ước lượng theo cỡ vì cửa hàng ít khi ghi TDP của tản nhiệt."""
+    if radiator := specs.get("radiator_mm"):
+        return 350 if radiator >= 360 else 280 if radiator >= 240 else 180
+    if height := specs.get("height_mm") or specs.get("height_max_mm"):
+        return 230 if height >= 160 else 200 if height >= 150 else COOL_CPU_W
+    return None

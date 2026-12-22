@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import random
+import re
 import uuid
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
@@ -15,11 +16,11 @@ from sqlalchemy import delete, func, select, text, update
 from sqlalchemy.dialects.mysql import insert
 
 from backend.app.database import MODE, ROOT, SessionLocal, engine
-from backend.app.models import (Alert, Brand, Category, Component, ComponentSpec, DailyPrice, Notification,
-                                Offer, PipelineRun, PipelineStep, PriceHistory, QualityLog, RawRecord, Retailer, StagingComponent)
-from backend.app.source_rights import reference_only_products
+from backend.app.models import (Alert, Brand, BuildItem, Category, Component, ComponentSpec, DailyPrice, Notification,
+                                Offer, PipelineRun, PipelineStep, PriceHistory, QualityLog, RawRecord, Retailer, StagingComponent, Watch)
+from backend.app.source_rights import REFERENCE_ONLY_RETAILERS, reference_only_products
 from .extract import extract_archives, extract_live
-from .matching import populate_candidates
+from .matching import populate_candidates, product_keys, same_product
 from .normalization import CATEGORIES, SOURCES, excluded_product, normalize
 
 log = logging.getLogger(__name__)
@@ -58,20 +59,25 @@ def snapshot(batch_id: str, source: str, pairs: list[tuple[dict, dict]]) -> Path
     return path.relative_to(ROOT)
 
 
+def wording(value) -> str:
+    """Dạng so sánh của một giá trị, để '1x 8-pin' và '1 x 8-pin' được coi là giống nhau."""
+    return re.sub(r"\s", "", json.dumps(value, ensure_ascii=False)).casefold()
+
+
 def grouped_specs(rows: list[dict], existing: dict, provenance: dict) -> tuple[dict, dict]:
-    """Giữ giá trị có nguồn nhất quán và bỏ trống thuộc tính mâu thuẫn."""
+    """Giữ giá trị được nhiều nguồn ghi nhất và bỏ trống thuộc tính mâu thuẫn ngang nhau."""
     values = existing.copy()
     sources = provenance.copy()
-    grouped = defaultdict(dict)
+    grouped = defaultdict(lambda: defaultdict(list))
     for row in rows:
         for key, value in row["specs"].items():
-            grouped[key][json.dumps(value, ensure_ascii=False)] = row["url"]
+            grouped[key][wording(value)].append((value, row["url"]))
     for key, observations in grouped.items():
-        if key in values:
-            observations.setdefault(json.dumps(values[key], ensure_ascii=False), sources.get(key))
-        if len(observations) == 1 and sources.get(key) != "conflict":
-            value, url = next(iter(observations.items()))
-            values[key], sources[key] = json.loads(value), url
+        if key in values and wording(values[key]) not in observations:
+            observations[wording(values[key])].append((values[key], sources.get(key)))
+        most, *others = sorted(observations.values(), key=len, reverse=True)
+        if sources.get(key) != "conflict" and all(len(found) < len(most) for found in others):
+            values[key], sources[key] = most[0]
         else:
             values.pop(key, None)
             sources[key] = "conflict"
@@ -111,6 +117,42 @@ def evaluate_alerts(session) -> None:
             component = session.get(Component, alert.component_id)
             session.add(Notification(user_id=alert.user_id, text=f"{component.name[:180]} đã đạt giá mục tiêu ({price:,} ₫)."))
         alert.triggered = triggered
+
+
+def link_products(session) -> set[int]:
+    """Gộp cùng một sản phẩm ở nhiều cửa hàng về một linh kiện. Trả các linh kiện cần tính lại giá theo ngày.
+    Không gộp nguồn chỉ dùng để tham chiếu, vì trợ lý và mô hình giá phải bỏ qua cả sản phẩm có nguồn đó."""
+    products, shops, links, groups = {}, defaultdict(set), {}, defaultdict(set)
+    for component, spec, shop, url in session.execute(select(Component, ComponentSpec, Offer.retailer, Offer.url).join(
+            ComponentSpec, ComponentSpec.component_id == Component.id).join(Offer, Offer.component_id == Component.id).order_by(Component.id)):
+        if not excluded_product(component.name):
+            products[component.id] = (component, spec)
+            shops[component.id].add(shop)
+            links[component.id] = url
+    for id_, (component, spec) in products.items():
+        if shops[id_].isdisjoint(REFERENCE_ONLY_RETAILERS):
+            for key in product_keys(component.category, component.name, spec.values):
+                groups[key].add(id_)
+    target_of, changed = {}, set()
+    for key, ids in groups.items():
+        members = sorted({target_of.get(id_, id_) for id_ in ids}, key=lambda id_: (not products[id_][0].active, -len(shops[id_]), id_))
+        # CPU cùng model và kiểu đóng gói là một sản phẩm, kể cả khi một cửa hàng đăng hai trang.
+        sellers = [(() if key[0] == "cpu" else shops[id_], products[id_][1].values) for id_ in members]
+        if len(members) < 2 or not products[members[0]][0].active or not same_product(sellers):
+            continue
+        target, *copies = members
+        spec = products[target][1]
+        spec.values, spec.provenance = grouped_specs([{"specs": products[id_][1].values, "url": links[id_]} for id_ in copies],
+                                                     spec.values, spec.provenance)
+        for model in (Offer, PriceHistory, Alert, Watch, BuildItem):
+            session.execute(update(model).where(model.component_id.in_(copies)).values(component_id=target).prefix_with("IGNORE"),
+                            execution_options={"synchronize_session": False})
+        target_of.update({id_: target for id_ in [*copies, *(id_ for id_, old in target_of.items() if old in copies)]})
+        shops[target].update(*(shops[id_] for id_ in copies))
+        changed.update(members)
+    session.flush()
+    session.expire_all()
+    return changed
 
 
 def store_rows(session, run: PipelineRun, source_records: dict) -> None:
@@ -178,11 +220,11 @@ def store_rows(session, run: PipelineRun, source_records: dict) -> None:
     for key, rows in grouped.items():
         component = catalog[key]
         previous = specs_by_id.get(component.id)
-        refresh_specs = run.mode in {"archive","demo"} and run.source=="all" and previous and previous.provenance.get("_parser")!="4"
+        refresh_specs = run.mode in {"archive","demo"} and run.source=="all" and previous and previous.provenance.get("_parser")!="8"
         values, sources = grouped_specs(rows, previous.values if previous and not refresh_specs else {},
                                         previous.provenance if previous and not refresh_specs else {})
         if run.mode in {"archive","demo"} and run.source=="all":
-            sources["_parser"]="4"
+            sources["_parser"]="8"
         if component.category == "cooler" and "radiator_mm" in values and not any("radiator_mm" in row["specs"] for row in rows) and "Tản khí" in values.get("type",""):
             values.pop("radiator_mm",None)
             sources.pop("radiator_mm",None)
@@ -218,6 +260,7 @@ def store_rows(session, run: PipelineRun, source_records: dict) -> None:
         observations.append(dict(component_id=offer.component_id, offer_id=offer.id, batch_id=run.id,
                                  price=price, observed_at=observed, is_synthetic=False))
     run.snapshots += store_observations(session, observations)
+    reassigned |= link_products(session)
     if reassigned:
         session.execute(delete(DailyPrice).where(DailyPrice.component_id.in_(reassigned)))
         session.execute(update(Component).where(Component.id.in_(reassigned),

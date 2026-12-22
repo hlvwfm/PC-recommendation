@@ -10,7 +10,7 @@ from apscheduler.triggers.interval import IntervalTrigger
 from sqlalchemy import exists, select, text
 
 from backend.app.database import MODE, SessionLocal, engine
-from backend.app.models import PipelineRun, Setting, TrainingRun
+from backend.app.models import PipelineRun, Retailer, Setting, TrainingRun
 from ml.forecast import materialize
 from ml.train import run_training
 from pipeline.run_batch import queue, run_batch
@@ -23,6 +23,9 @@ mutex=Lock()
 def scheduled() -> None:
     with SessionLocal() as db:
         if db.scalar(select(exists().where(PipelineRun.mode==MODE,PipelineRun.status.in_(["pending","running"])))):
+            return
+        if MODE=="live" and not db.scalar(select(exists().where(Retailer.enabled.is_(True)))):
+            log.info("Chưa bật cửa hàng nào, bỏ qua lượt cập nhật giá theo lịch.")
             return
     queue("all",MODE)
 

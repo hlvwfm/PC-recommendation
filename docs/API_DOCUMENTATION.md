@@ -8,7 +8,7 @@ Swagger UI tại [localhost:8000/docs](http://127.0.0.1:8000/docs). API nghiệp
 | Danh mục | `/categories`, `/brands`, `/retailers`, `/components`, `/components/{id}` |
 | Giá và mô hình | `/prices/{id}`, `/prices/{id}/history`, `/forecasts/{id}`, `/components/{id}/estimate`, `/benchmarks/{id}` |
 | Cấu hình | `/compatibility`, `/recommendations`, `/recommendations/upgrades`, `/builds`, `/comparisons` |
-| Theo dõi, yêu thích và cảnh báo | `/watchlists`, `/favorites`, `/alerts`, `/notifications` |
+| Theo dõi và cảnh báo | `/watchlists`, `/alerts`, `/notifications` |
 | Thị trường | `/analytics/summary`, `/analytics/trend`, `/analytics/movers` |
 | Chat | `/chat/status`, `/chat/sessions`, `/chat/sessions/{id}/messages` |
 | Quản trị | `/admin/overview`, `/admin/pipelines`, `/admin/models`, `/admin/users`, `/admin/settings`, `/admin/matching` |

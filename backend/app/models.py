@@ -300,12 +300,6 @@ class RecommendationRecord(Base, Timestamp):
     options: Mapped[dict] = mapped_column(JSON)
 
 
-class Favorite(Base, Timestamp):
-    __tablename__ = "favorite_components"
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id",ondelete="CASCADE"),primary_key=True)
-    component_id: Mapped[int] = mapped_column(ForeignKey("components.id"),primary_key=True)
-
-
 class ModelMetric(Base):
     __tablename__ = "model_metrics"
     model_id: Mapped[int] = mapped_column(ForeignKey("model_versions.id",ondelete="CASCADE"),primary_key=True)

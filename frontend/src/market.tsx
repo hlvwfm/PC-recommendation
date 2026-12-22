@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link,useNavigate,useParams } from 'react-router-dom'
 import { useMutation,useQueryClient } from '@tanstack/react-query'
-import { Bell, ChevronRight, ExternalLink, GitCompareArrows, Heart, Plus, Store, TrendingDown, TrendingUp } from 'lucide-react'
+import { Bell, ChevronRight, ExternalLink, GitCompareArrows, Plus, Store, TrendingDown, TrendingUp } from 'lucide-react'
 import { api,params,send,useDebounced,useGet } from './api'
 import { Button } from './components/ui/button'
 import { CategoryIcon,Chart,dateLabel,Empty,Failure,labels,Loading,money,number,PageTitle,Pill,ProductCard,ProductIcon,SearchField,SectionTitle,Select,specLabels,stockLabels,useWorkspace,valueLabel } from './ui'
@@ -47,7 +47,6 @@ export function ProductPage(){
   const benchmarks=useGet<{name:string;score:number;source:string;source_url:string}[]>('/benchmarks/'+id)
   const similar=useGet<SearchResult>('/components?'+params({category:data.data?.category,size:5}),Boolean(data.data))
   const watch=useMutation({mutationFn:()=>api('/watchlists/'+id,{method:'PUT'},true),onSuccess:()=>{client.invalidateQueries({queryKey:['/watchlists']});toast('Đã theo dõi linh kiện')}})
-  const favorite=useMutation({mutationFn:()=>api('/favorites/'+id,{method:'PUT'},true),onSuccess:()=>{client.invalidateQueries({queryKey:['/favorites']});toast('Đã thêm vào yêu thích')}})
   const alert=useMutation({mutationFn:()=>api<Alert>('/alerts',send('POST',{component_id:Number(id),target:Number(target),retailer:store||null}),true),onSuccess:()=>{client.invalidateQueries({queryKey:['/alerts']});setTarget('');toast('Đã tạo cảnh báo giá')}})
   if(data.isError)return <Failure error={data.error}/>
   if(!data.data)return <Loading/>
@@ -74,9 +73,8 @@ export function ProductPage(){
           <Button variant="primary" onClick={()=>put(p)}><Plus size={17}/> Thêm vào cấu hình</Button>
           <Button aria-pressed={isCompared} onClick={()=>toggle(p)}><GitCompareArrows size={17}/>{isCompared?'Bỏ so sánh':'So sánh'}</Button>
           <Button onClick={()=>session?watch.mutate():navigate('/tai-khoan')}><Bell size={17}/> Theo dõi giá</Button>
-          <Button size="icon" aria-label="Thêm vào yêu thích" onClick={()=>session?favorite.mutate():navigate('/tai-khoan')}><Heart size={17}/></Button>
         </div>
-        {(watch.isError||favorite.isError)&&<Failure error={watch.error||favorite.error}/>}
+        {watch.isError&&<Failure error={watch.error}/>}
       </div>
       <aside className="product-market-summary" aria-label="Tóm tắt giá">
         <h2>Giá thấp nhất</h2><strong className="product-market-price">{money(p.min_price)}</strong>
@@ -110,21 +108,23 @@ export function ProductPage(){
   </>
 }
 
-type Change={id:number;name:string;price:number;change_pct:number}
+type Change={id:number;name:string;price:number;change_pct:number;since:string}
 export function PricingPage(){
   const [days,setDays]=useState(30)
   const [category,setCategory]=useState('')
   const query=useGet<PriceSeries>('/analytics/trend?'+params({days,category}))
+  const summary=useGet<Summary>('/analytics/summary')
   const changes=useGet<{rising:Change[];falling:Change[];is_synthetic:boolean}>('/analytics/movers?days='+days)
   return <>
-    <PageTitle title="Theo dõi giá" action={<Button asChild><Link to="/du-bao-gia">Dự báo giá linh kiện</Link></Button>}>Xem biến động theo thời gian và tìm linh kiện có thay đổi giá trong kỳ.</PageTitle>
+    <PageTitle title="Theo dõi giá" action={summary.data?.has_forecasts&&<Button asChild><Link to="/du-bao-gia">Dự báo giá linh kiện</Link></Button>}>Xem biến động theo thời gian và tìm linh kiện có thay đổi giá trong kỳ.</PageTitle>
     <section className="panel price-panel"><div className="panel-heading"><div><h2>Xu hướng giá thị trường</h2>{query.data?.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}</div><Period value={days} onChange={setDays}/></div>
       <div className="history-select"><Select aria-label="Danh mục thị trường" value={category} onChange={e=>setCategory(e.target.value)}><option value="">Tất cả danh mục</option>{Object.entries(labels).map(([k,v])=><option value={k} key={k}>{v}</option>)}</Select></div>
+      <p className="muted">Giá trung bình của cùng một nhóm sản phẩm. Khi trong kỳ có ít ngày ghi nhận, biểu đồ bắt đầu từ lần ghi nhận gần nhất trước đó.</p>
       {query.isError?<Failure error={query.error}/>:query.data?<Chart points={query.data.points}/>:<Loading/>}</section>
     <div className="split-layout content-section">{(['falling','rising'] as const).map(kind=><section className="panel price-panel" key={kind}>
       <h2 className="icon-heading">{kind==='rising'?<TrendingUp size={21}/>:<TrendingDown size={21}/>} {kind==='rising'?'Giá tăng trong kỳ':'Giá giảm trong kỳ'}</h2>
       {changes.data?.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}
-      {changes.isError?<Failure error={changes.error}/>:changes.data?changes.data[kind].length?<div className="market-list">{changes.data[kind].map(c=><Link key={c.id} to={'/linh-kien/'+c.id}><span>{c.name}</span><strong>{money(c.price)}</strong><Pill tone={kind==='rising'?'red':'green'}>{c.change_pct>0?'+':''}{c.change_pct}%</Pill></Link>)}</div>:<Empty title="Chưa ghi nhận biến động trong kỳ."/>:<Loading/>}</section>)}</div>
+      {changes.isError?<Failure error={changes.error}/>:changes.data?changes.data[kind].length?<div className="market-list">{changes.data[kind].map(c=><Link key={c.id} to={'/linh-kien/'+c.id}><span>{c.name} <small className="muted">so với {dateLabel(c.since)}</small></span><strong>{money(c.price)}</strong><Pill tone={kind==='rising'?'red':'green'}>{c.change_pct>0?'+':''}{c.change_pct}%</Pill></Link>)}</div>:<Empty title="Chưa ghi nhận biến động trong kỳ."/>:<Loading/>}</section>)}</div>
   </>
 }
 

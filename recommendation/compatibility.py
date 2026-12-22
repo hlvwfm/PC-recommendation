@@ -4,7 +4,7 @@ import math
 import re
 
 from .performance import cpu_family, plain
-from .power import cpu_watts, gpu_watts
+from .power import COOL_CPU_W, cooler_watts, cpu_watts, gpu_watts
 
 REQUIRED = ("cpu","mainboard","ram","gpu","ssd","psu","case","cooler")
 # Thế hệ CPU mà chipset hỗ trợ ngay khi ra mắt. Thế hệ mới hơn có thể cần cập nhật BIOS.
@@ -190,6 +190,17 @@ def bios_rule(cpu: dict, board: dict) -> dict:
             "message":f"Chipset {match[1]} ra mắt trước hoặc khác thế hệ CPU này: có thể cần cập nhật BIOS. Hỏi cửa hàng trước khi mua."}
 
 
+def cooling_rule(cpu: dict, cooler: dict) -> dict:
+    """CPU nóng cần tản nhiệt đủ lớn. Tản nhỏ vẫn lắp được nhưng CPU sẽ giảm xung, nên chỉ cảnh báo."""
+    rule = {"key":"cooling","label":"Khả năng làm mát CPU"}
+    need, have = cpu_watts(cpu), cooler_watts(cooler["specs"])
+    if need <= COOL_CPU_W or have and have >= need:
+        return {**rule,"status":"compatible","message":"Tản nhiệt phù hợp với công suất của CPU."}
+    if have is None:
+        return {**rule,"status":"unknown","message":f"CPU có thể tỏa {need} W. Cửa hàng chưa ghi cỡ tản nhiệt để đối chiếu."}
+    return {**rule,"status":"warning","message":f"CPU có thể tỏa {need} W, tản nhiệt cỡ này hợp với khoảng {have} W. Nên chọn tản nhiệt lớn hơn."}
+
+
 def desktop_specs(item: dict) -> dict:
     """RAM không ghi kiểu thanh: tên không nhắc laptop hoặc SO-DIMM thì coi là RAM máy bàn."""
     specs = item["specs"]
@@ -212,6 +223,8 @@ def evaluate(items: list[dict], budget: int | None) -> dict:
                                       gpu_watts(by_category[left]) if left=="gpu" else None))
             if (left,right)==("cpu","mainboard") and checks[-1]["status"]=="compatible":
                 checks.append(bios_rule(by_category["cpu"],by_category["mainboard"]))
+            if (left,right)==("cpu","cooler"):
+                checks.append(cooling_rule(by_category["cpu"],by_category["cooler"]))
     power = None
     if all(x in by_category for x in ("cpu","gpu","psu")):
         gpu = gpu_watts(by_category["gpu"])
