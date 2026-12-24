@@ -78,16 +78,15 @@ def estimate(component_id:int,db:Db) -> dict:
     specs=db.get(ComponentSpec,component.id)
     spec=specs.values if specs else {}
     fields=config["feature_schema"]
-    if not any(field in spec for field in fields if field!="brand"):
+    from ml.train import FEATURES, model_inputs
+    if not any(field in spec for field in fields if field in FEATURES[component.category]):
         return fallback
     import pandas as pd
-    import numpy as np
-    inputs={field:spec.get(field,np.nan) for field in fields}
-    inputs["brand"]=component.brand or "unknown"
+    inputs=model_inputs(component.category,component.name,component.brand,spec)
     try:
         estimator=load_artifact(artifact,config["checksum"])
         value=max(1,round(estimator.predict(pd.DataFrame([inputs],columns=fields))[0]))
     except (OSError,ValueError,TypeError,ImportError):
         return fallback
     return {"status":"available","estimated_price":value,"model":config["name"],"version":model.version,
-            "test_mae":config["metrics"][config["name"]]["test"]["mae"],"data_mode":"live"}
+            "test_mdape":config["metrics"][config["name"]]["test"].get("mdape"),"data_mode":"live"}

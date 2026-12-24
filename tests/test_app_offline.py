@@ -1,23 +1,29 @@
 """Kiểm tra trên SQLite trong bộ nhớ, không cần MySQL hay ứng dụng đang chạy."""
+import json
 import re
 from collections import defaultdict, deque
 from datetime import datetime
 from itertools import product
 
+import numpy as np
+import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import LinearRegression
 
-from backend.app import main
+from backend.app import features, main
 from backend.app.auth import get_user
 from backend.app.database import Base, get_db
-from backend.app.models import (Alert, Build, BuildItem, Component, ComponentSpec, MatchCandidate, Offer, PipelineRun, PriceHistory,
-                                Retailer, User, Watch)
+from backend.app.models import (Alert, Build, BuildItem, Component, ComponentSpec, MatchCandidate, ModelMetric, ModelVersion, Offer,
+                                PipelineRun, PriceHistory, Retailer, TrainingRun, User, Watch)
 from backend.app.market import UpgradeRequest, upgrades
+from ml import train
 from pipeline import run_batch
-from pipeline.run_batch import link_products
+from pipeline.run_batch import link_products, store_rows
 from recommendation import service
 from recommendation.compatibility import REQUIRED, cooling_rule, evaluate, evidence
 from recommendation.power import cpu_watts, gpu_watts
@@ -28,7 +34,7 @@ def sessions():
     engine=create_engine("sqlite://",connect_args={"check_same_thread":False},poolclass=StaticPool)
     @event.listens_for(engine,"before_cursor_execute",retval=True)
     def mysql_ignore(_conn,_cursor,sql,params,_context,_many):
-        return sql.replace("UPDATE IGNORE","UPDATE OR IGNORE"),params
+        return sql.replace("UPDATE IGNORE","UPDATE OR IGNORE").replace("INSERT IGNORE","INSERT OR IGNORE"),params
     Base.metadata.create_all(engine)
     return sessionmaker(engine,expire_on_commit=False)
 
@@ -354,3 +360,136 @@ def test_every_admin_route_needs_an_admin(api,sign_in):
     assert codes()=={(x,401) for x in routes}
     sign_in()
     assert codes()=={(x,403) for x in routes}
+
+
+def learned(sessions):
+    with sessions() as db:
+        return train.dataset(db)
+
+
+def test_training_learns_the_price_on_sale(sessions,monkeypatch):
+    M=1_000_000
+    # Mỗi sản phẩm: các tin (giá, tình trạng) và giá phải học. None: không được học.
+    cases=[([(5*M,"in"),(M,"out")],5*M),([(M,"out")],M),([(4*M,"unknown"),(M,"out")],4*M),([(None,"in"),(2*M,"out")],2*M),
+           ([(6*M,"in"),(5*M,"in"),(3*M,"out")],5*M),([(None,"in")],None),([(3*M,"out"),(2*M,"out")],2*M)]
+    names={8:"Máy bộ Dell 16GB",9:"RAM GearVN",10:"RAM GearVN và HACOM",11:"RAM thông số GearVN"}
+    add_parts(sessions,[(n,"ram",names.get(n,f"RAM {n}"),{"capacity_gb":16},None) for n in range(1,12)])
+    with sessions.begin() as db:
+        shops=[(n,"hacom",price,stock) for n,(offers,_) in enumerate(cases,1) for price,stock in offers]
+        shops+=[(8,"hacom",M,"in"),(9,"gearvn",M,"in"),(10,"gearvn",M,"in"),(10,"hacom",M,"in"),(11,"hacom",M,"in")]
+        db.add_all([Offer(component_id=n,retailer=shop,url_key=f"o{i}",url="x",price=price,stock=stock) for i,(n,shop,price,stock) in enumerate(shops)])
+        db.get(ComponentSpec,11).provenance={"capacity_gb":"https://gearvn.com/products/x"}
+    monkeypatch.setattr(run_batch,"aggregate",lambda *_:None)
+    with sessions.begin() as db:
+        run=PipelineRun(id="r",source="all",mode="live",status="running",records=0)
+        db.add(run)
+        store_rows(db,run,{})  # lần nhập dữ liệu ẩn máy bộ
+    table=learned(sessions)
+    assert dict(zip(table["id"],table["price"]))=={n:price for n,(_,price) in enumerate(cases,1) if price}
+    assert set(table.loc[~table["on_sale"],"id"])=={2,4,7}
+
+
+DDR4={"capacity_gb":16,"modules":2,"ddr":"DDR4"}
+
+
+@pytest.mark.parametrize("category,same,other",[
+    ("cpu",["CPU Core i5 10400F","CPU Intel Core i5-10400","CPU Intel® Core™ i5-10400F"],
+           ["CPU Intel Core i5-10400K","CPU Intel Core i5-10500","CPU Intel Core i5-11400F","CPU Intel Core i7-10400"]),
+    ("cpu",["CPU Intel Xeon E5-2686 v4","Intel Xeon E5 2686 V4","CPU Xeon® E5-2686V4"],["CPU Intel Xeon E5-2686 v3","CPU Intel Xeon E5-2680 v4","CPU Intel Xeon Gold 6230"]),
+    ("cpu",["CPU AMD Ryzen 5 7600","AMD Ryzen™ 5 7600"],["CPU AMD Ryzen 5 7600X","CPU Intel Core i5-7600"]),
+    ("gpu",["NVIDIA RTX PRO 6000 Blackwell 96GB","Leadtek RTX PRO™ 6000 Max-Q","VGA RTX PRO 6000 Server Edition"],["NVIDIA RTX 6000 Ada 48GB","NVIDIA RTX A6000","NVIDIA RTX PRO 5000"]),
+    ("gpu",["VGA ASUS Dual RTX 4060 8GB","VGA MSI GeForce RTX™ 4060 Ventus"],["VGA ASUS RTX 4060 Ti 8GB","VGA RTX 5060 8GB","VGA RX 7600"]),
+    ("ram",[("RAM Kingston Fury 3200MHz","Kingston"),("RAM Kingston Beast 3200","Kingston (USA)"),("Ram 3200MT/s","KINGSTON")],
+           [("RAM Kingston 3600MHz","Kingston"),("RAM 3200MHz","G.Skill"),("RAM Kingston 3200MHz","Kingston",{"ddr":"DDR5"}),
+            ("RAM Kingston 3200MHz","Kingston",{"modules":1}),("RAM Kingston 3200MHz","Kingston",{"capacity_gb":32})]),
+])
+def test_same_product_has_one_model_group(category,same,other):
+    def group(item):
+        name,brand,*change=item if isinstance(item,tuple) else (item,None)
+        return train.model_group(category,name,None,brand,{**DDR4,**(change[0] if change else {})})
+    assert len({group(x) for x in same})==1
+    assert len({group(x) for x in [same[0],*other]})==1+len(other)
+
+
+def test_mdape_and_lookup_median():
+    # Lệch 50%, 10%, 25%, 0% nên trung vị là 17,5%.
+    assert train.evaluate(np.array([100,200,400,100]),np.array([150,180,300,100]))["mdape"]==17.5
+    old=pd.DataFrame([(16,"DDR4",10),(16,"DDR4",20),(16,"DDR5",50),(32,"DDR4",90)],columns=["capacity_gb","ddr","price"])
+    new=pd.DataFrame([(16,"DDR4"),(16,"DDR5"),(32,"DDR5"),(64,"DDR4"),(np.nan,"DDR4")],columns=old.columns[:2],index=[9,4,7,1,3])
+    # Đúng cả hai; chỉ có dung lượng; dung lượng lạ và thiếu dung lượng dùng trung vị chung.
+    assert train.lookup_median(old,new,"ram").tolist()==[15,50,90,35,35]
+
+
+def test_estimate_and_training_use_the_same_inputs(sessions,api,monkeypatch,tmp_path):
+    add_parts(sessions,[(1,"cpu","CPU Intel Core i5-12400F",{"cores":6},3_000_000),(2,"gpu","VGA RTX 4060 8GB",{"vram_gb":8,"length_mm":240},8_000_000),
+                        (3,"ram","RAM 16GB",DDR4,1_000_000),(4,"ram","RAM 8GB",{"capacity_gb":8},500_000)])
+    monkeypatch.setattr(features,"ROOT",tmp_path)
+    file=tmp_path/"ml"/"artifacts"/"x.joblib"
+    file.parent.mkdir(parents=True)
+    file.write_bytes(b"x")
+    seen=[]
+    class Spy:
+        def predict(self,frame):
+            seen.append(frame)
+            return [1234.4]
+    monkeypatch.setattr(features,"load_artifact",lambda *_:Spy())
+    with sessions.begin() as db:
+        db.get(Component,3).brand="Kingston"
+        for category in ("cpu","gpu","ram"):
+            schema=[*train.FEATURES[category],*(["score"] if category in train.SCORE else []),*train.TEXTS.get(category,["brand"])]
+            db.add(ModelVersion(task="price_estimation:"+category,version="1",data_mode="live",active=True,metadata_json={
+                "source_exclusions":["gearvn"],"artifact":"ml/artifacts/x.joblib","checksum":"0"*64,"feature_schema":schema,"name":"A","metrics":{"A":{"test":{"mdape":12.5}}}}))
+    table=learned(sessions).set_index("id")
+    for id_ in table.index:
+        found=api.get(f"components/{id_}/estimate").json()
+        assert (found["status"],found["estimated_price"],found["test_mdape"])==("available",1234,12.5)
+        frame=seen.pop()
+        pd.testing.assert_series_equal(frame.iloc[0],table.loc[id_,list(frame)],check_names=False,check_dtype=False)
+    assert table.loc[1,"score"]>0 and table.loc[2,"score"]>0 and list(table.loc[[3,4],"ddr"])==["DDR4","unknown"]
+
+
+def test_retraining_keeps_the_active_model_and_can_be_repeated(sessions,api,monkeypatch,tmp_path):
+    add_parts(sessions,[(n,"ram",f"RAM {2133+n//12}MHz",{"capacity_gb":(8,16,32)[n%3],"modules":1+n%2,"ddr":("DDR4","DDR5")[n%2]},
+                         400_000+(8,16,32)[n%3]*(60_000+n%7*3_000)) for n in range(1,91)]+[(91,"ram","RAM",{},1)])
+    old={"source_exclusions":["gearvn"],"artifact":"ml/artifacts/old.joblib"}
+    with sessions.begin() as db:
+        db.add(ModelVersion(id=1,task="price_estimation:ram",version="old",data_mode="live",active=True,metadata_json=old))
+    for module,name,value in ((train,"ROOT",tmp_path),(train,"ROOT_ARTIFACTS",tmp_path/"ml"/"artifacts"),(train,"SessionLocal",sessions),(features,"ROOT",tmp_path),
+                              (train,"estimators",lambda:{"Linear Regression":LinearRegression(),"Random Forest":RandomForestRegressor(5,random_state=1)})):
+        monkeypatch.setattr(module,name,value)
+    splits=[]
+    lookup,evaluate_=train.lookup_median,train.evaluate
+    monkeypatch.setattr(train,"evaluate",lambda y,p:splits.append(set(y.index)) or evaluate_(y,p))
+    monkeypatch.setattr(train,"lookup_median",lambda known,rows,category:splits.append(set(known.index)) or lookup(known,rows,category))
+    train.run_training("run")
+    with sessions() as db:
+        assert db.get(TrainingRun,"run").status=="success"
+        active,new=db.query(ModelVersion).filter_by(task="price_estimation:ram").order_by(ModelVersion.id)
+        assert active.active and active.version=="old" and not new.active and new.metadata_json["quality_pass"]
+        config=new.metadata_json
+        assert db.get(ModelMetric,(new.id,config["name"],"test")).values==config["metrics"][config["name"]]["test"]
+    file=tmp_path/config["artifact"]
+    assert json.loads((file.parent/"price_estimation-ram.json").read_text("utf-8"))==config
+    # Thứ tự gọi: kiểm định của hai thuật toán, kiểm thử, mốc chung, train, mốc bảng.
+    table=pd.read_csv(file.parent/"dataset.csv")
+    groups=[set(table.loc[list(rows),"group"]) for rows in (splits[4],splits[0],splits[2])]
+    assert len(table)==90 and all(groups) and sum(map(len,groups))==len(set.union(*groups))==table["group"].nunique()
+    again=train.fit_regression(table,"ram","again",tmp_path,tmp_path)
+    figures=lambda x:(x["name"],x["rows"],x["baseline_test"],x["lookup_test"],x["metrics"][x["name"]]["test"])
+    assert figures(again)==figures(config)
+
+    def answer(id_=1,**change):
+        with sessions.begin() as db:
+            db.get(ModelVersion,1).metadata_json={**config,**change}
+        return api.get(f"components/{id_}/estimate").json()
+    test=config["metrics"][config["name"]]["test"]
+    assert answer()["test_mdape"]==test["mdape"]>0 and 500_000<answer()["estimated_price"]<3_000_000
+    assert answer(91)["status"]=="insufficient"  # không có thông số
+    assert answer(checksum="0"*64)["status"]==answer(artifact="ml/artifacts/none.joblib")["status"]=="insufficient"
+    # Mô hình cũ: không có cột ddr và không có mdape.
+    frame,columns=table[["capacity_gb","modules","brand"]],["capacity_gb","modules","brand"]
+    saved=train.price_model(LinearRegression(),columns[:2],columns[2:]).fit(frame,table["price"])
+    train.joblib.dump(saved,file.parent/"old.joblib")
+    found=answer(feature_schema=columns,metrics={config["name"]:{"test":{"mae":1}}},artifact=(file.parent/"old.joblib").relative_to(tmp_path).as_posix(),
+                 checksum=train.hashlib.sha256((file.parent/"old.joblib").read_bytes()).hexdigest())
+    assert found["status"]=="available" and found["test_mdape"] is None and found["estimated_price"]>0

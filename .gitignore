@@ -224,6 +224,7 @@ data/raw/
 data/manual/
 logs/
 ml/artifacts/**/*.joblib
+ml/artifacts/**/dataset.csv
 
 # Not part of the submission
 /nội dung bài làm/

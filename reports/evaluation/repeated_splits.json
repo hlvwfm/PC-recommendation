@@ -1,0 +1,1570 @@
+{
+  "splits": 20,
+  "test_size": 0.15,
+  "categories": {
+    "cpu": {
+      "rows": 279,
+      "on_sale": 254,
+      "groups": 188,
+      "methods": {
+        "Trung vị chung": {
+          "mae": {
+            "mean": 16668272.99,
+            "sd": 7604899.9
+          },
+          "rmse": {
+            "mean": 47997723.42,
+            "sd": 20234857.5
+          },
+          "smape": {
+            "mean": 70.37,
+            "sd": 8.96
+          },
+          "mdape": {
+            "mean": 54.17,
+            "sd": 17.36
+          },
+          "r2": {
+            "mean": -0.1,
+            "sd": 0.04
+          },
+          "on_sale_mae": {
+            "mean": 15230419.45,
+            "sd": 6622207.77
+          },
+          "on_sale_rmse": {
+            "mean": 40083943.42,
+            "sd": 15392772.48
+          },
+          "on_sale_smape": {
+            "mean": 69.75,
+            "sd": 9.42
+          },
+          "on_sale_mdape": {
+            "mean": 52.9,
+            "sd": 17.22
+          },
+          "on_sale_r2": {
+            "mean": -0.11,
+            "sd": 0.06
+          },
+          "wins_against_lookup": {
+            "mae": 0,
+            "smape": 0,
+            "on_sale_mae": 0,
+            "on_sale_smape": 0
+          }
+        },
+        "Trung vị theo thông số chính": {
+          "mae": {
+            "mean": 10152232.51,
+            "sd": 4017610.04
+          },
+          "rmse": {
+            "mean": 26681250.53,
+            "sd": 9733596.47
+          },
+          "smape": {
+            "mean": 46.44,
+            "sd": 4.08
+          },
+          "mdape": {
+            "mean": 32.04,
+            "sd": 3.79
+          },
+          "r2": {
+            "mean": 0.58,
+            "sd": 0.26
+          },
+          "on_sale_mae": {
+            "mean": 10057598.43,
+            "sd": 3946410.2
+          },
+          "on_sale_rmse": {
+            "mean": 25804245.91,
+            "sd": 9987543.32
+          },
+          "on_sale_smape": {
+            "mean": 45.97,
+            "sd": 4.44
+          },
+          "on_sale_mdape": {
+            "mean": 32.88,
+            "sd": 4.15
+          },
+          "on_sale_r2": {
+            "mean": 0.48,
+            "sd": 0.3
+          },
+          "wins_against_lookup": {
+            "mae": 0,
+            "smape": 0,
+            "on_sale_mae": 0,
+            "on_sale_smape": 0
+          }
+        },
+        "Linear Regression": {
+          "mae": {
+            "mean": 102619503.92,
+            "sd": 134154305.04
+          },
+          "rmse": {
+            "mean": 602885815.71,
+            "sd": 803849710.61
+          },
+          "smape": {
+            "mean": 48.45,
+            "sd": 5.03
+          },
+          "mdape": {
+            "mean": 33.83,
+            "sd": 5.4
+          },
+          "r2": {
+            "mean": -207.0,
+            "sd": 363.84
+          },
+          "on_sale_mae": {
+            "mean": 32317973.14,
+            "sd": 34737837.18
+          },
+          "on_sale_rmse": {
+            "mean": 158700621.07,
+            "sd": 204439341.25
+          },
+          "on_sale_smape": {
+            "mean": 47.37,
+            "sd": 5.97
+          },
+          "on_sale_mdape": {
+            "mean": 33.72,
+            "sd": 6.06
+          },
+          "on_sale_r2": {
+            "mean": -22.49,
+            "sd": 37.12
+          },
+          "wins_against_lookup": {
+            "mae": 3,
+            "smape": 2,
+            "on_sale_mae": 3,
+            "on_sale_smape": 9
+          }
+        },
+        "Random Forest": {
+          "mae": {
+            "mean": 7873511.62,
+            "sd": 3446868.47
+          },
+          "rmse": {
+            "mean": 21319647.15,
+            "sd": 9241037.11
+          },
+          "smape": {
+            "mean": 36.18,
+            "sd": 4.91
+          },
+          "mdape": {
+            "mean": 26.65,
+            "sd": 6.27
+          },
+          "r2": {
+            "mean": 0.76,
+            "sd": 0.12
+          },
+          "on_sale_mae": {
+            "mean": 7361119.22,
+            "sd": 3003445.43
+          },
+          "on_sale_rmse": {
+            "mean": 18594288.87,
+            "sd": 7723297.76
+          },
+          "on_sale_smape": {
+            "mean": 34.75,
+            "sd": 4.67
+          },
+          "on_sale_mdape": {
+            "mean": 25.87,
+            "sd": 6.26
+          },
+          "on_sale_r2": {
+            "mean": 0.72,
+            "sd": 0.16
+          },
+          "wins_against_lookup": {
+            "mae": 17,
+            "smape": 20,
+            "on_sale_mae": 17,
+            "on_sale_smape": 20
+          }
+        },
+        "XGBoost": {
+          "mae": {
+            "mean": 8007955.53,
+            "sd": 4193761.29
+          },
+          "rmse": {
+            "mean": 23033317.05,
+            "sd": 11752047.8
+          },
+          "smape": {
+            "mean": 36.31,
+            "sd": 5.21
+          },
+          "mdape": {
+            "mean": 25.83,
+            "sd": 5.49
+          },
+          "r2": {
+            "mean": 0.74,
+            "sd": 0.13
+          },
+          "on_sale_mae": {
+            "mean": 7279136.2,
+            "sd": 3554419.23
+          },
+          "on_sale_rmse": {
+            "mean": 19205307.8,
+            "sd": 9060755.17
+          },
+          "on_sale_smape": {
+            "mean": 34.88,
+            "sd": 4.5
+          },
+          "on_sale_mdape": {
+            "mean": 25.88,
+            "sd": 5.45
+          },
+          "on_sale_r2": {
+            "mean": 0.72,
+            "sd": 0.18
+          },
+          "wins_against_lookup": {
+            "mae": 17,
+            "smape": 19,
+            "on_sale_mae": 18,
+            "on_sale_smape": 19
+          }
+        },
+        "LightGBM": {
+          "mae": {
+            "mean": 10863040.85,
+            "sd": 5349581.87
+          },
+          "rmse": {
+            "mean": 34293329.16,
+            "sd": 17838231.26
+          },
+          "smape": {
+            "mean": 41.87,
+            "sd": 5.25
+          },
+          "mdape": {
+            "mean": 29.43,
+            "sd": 5.47
+          },
+          "r2": {
+            "mean": 0.48,
+            "sd": 0.16
+          },
+          "on_sale_mae": {
+            "mean": 9505561.13,
+            "sd": 4115893.56
+          },
+          "on_sale_rmse": {
+            "mean": 26595462.32,
+            "sd": 12264111.46
+          },
+          "on_sale_smape": {
+            "mean": 40.22,
+            "sd": 4.53
+          },
+          "on_sale_mdape": {
+            "mean": 28.56,
+            "sd": 5.51
+          },
+          "on_sale_r2": {
+            "mean": 0.53,
+            "sd": 0.16
+          },
+          "wins_against_lookup": {
+            "mae": 10,
+            "smape": 15,
+            "on_sale_mae": 14,
+            "on_sale_smape": 15
+          }
+        },
+        "CatBoost": {
+          "mae": {
+            "mean": 7780410.5,
+            "sd": 3540574.3
+          },
+          "rmse": {
+            "mean": 21550022.02,
+            "sd": 10041615.81
+          },
+          "smape": {
+            "mean": 35.24,
+            "sd": 4.65
+          },
+          "mdape": {
+            "mean": 26.84,
+            "sd": 6.43
+          },
+          "r2": {
+            "mean": 0.75,
+            "sd": 0.14
+          },
+          "on_sale_mae": {
+            "mean": 7241062.2,
+            "sd": 3203356.04
+          },
+          "on_sale_rmse": {
+            "mean": 18649317.81,
+            "sd": 8759284.04
+          },
+          "on_sale_smape": {
+            "mean": 33.59,
+            "sd": 4.44
+          },
+          "on_sale_mdape": {
+            "mean": 25.67,
+            "sd": 6.42
+          },
+          "on_sale_r2": {
+            "mean": 0.72,
+            "sd": 0.18
+          },
+          "wins_against_lookup": {
+            "mae": 18,
+            "smape": 20,
+            "on_sale_mae": 19,
+            "on_sale_smape": 20
+          }
+        },
+        "Random Forest, đầu vào cũ": {
+          "mae": {
+            "mean": 8874317.04,
+            "sd": 4397596.85
+          },
+          "rmse": {
+            "mean": 24743709.62,
+            "sd": 12902419.6
+          },
+          "smape": {
+            "mean": 49.36,
+            "sd": 8.03
+          },
+          "mdape": {
+            "mean": 35.96,
+            "sd": 6.54
+          },
+          "r2": {
+            "mean": 0.69,
+            "sd": 0.16
+          },
+          "on_sale_mae": {
+            "mean": 8120390.65,
+            "sd": 3814980.93
+          },
+          "on_sale_rmse": {
+            "mean": 21129987.26,
+            "sd": 10728589.73
+          },
+          "on_sale_smape": {
+            "mean": 47.19,
+            "sd": 7.98
+          },
+          "on_sale_mdape": {
+            "mean": 34.21,
+            "sd": 6.37
+          },
+          "on_sale_r2": {
+            "mean": 0.66,
+            "sd": 0.2
+          },
+          "wins_against_lookup": {
+            "mae": 16,
+            "smape": 10,
+            "on_sale_mae": 18,
+            "on_sale_smape": 12
+          }
+        }
+      }
+    },
+    "gpu": {
+      "rows": 1117,
+      "on_sale": 314,
+      "groups": 92,
+      "methods": {
+        "Trung vị chung": {
+          "mae": {
+            "mean": 20918968.2,
+            "sd": 9571148.9
+          },
+          "rmse": {
+            "mean": 44284928.28,
+            "sd": 33947068.91
+          },
+          "smape": {
+            "mean": 64.96,
+            "sd": 10.83
+          },
+          "mdape": {
+            "mean": 55.29,
+            "sd": 18.16
+          },
+          "r2": {
+            "mean": -0.18,
+            "sd": 0.18
+          },
+          "on_sale_mae": {
+            "mean": 29285743.3,
+            "sd": 15677032.96
+          },
+          "on_sale_rmse": {
+            "mean": 59497781.68,
+            "sd": 45766962.87
+          },
+          "on_sale_smape": {
+            "mean": 80.02,
+            "sd": 14.9
+          },
+          "on_sale_mdape": {
+            "mean": 77.87,
+            "sd": 42.94
+          },
+          "on_sale_r2": {
+            "mean": -0.15,
+            "sd": 0.17
+          },
+          "wins_against_lookup": {
+            "mae": 0,
+            "smape": 0,
+            "on_sale_mae": 0,
+            "on_sale_smape": 0
+          }
+        },
+        "Trung vị theo thông số chính": {
+          "mae": {
+            "mean": 13042927.12,
+            "sd": 7877373.81
+          },
+          "rmse": {
+            "mean": 32496798.22,
+            "sd": 35806638.05
+          },
+          "smape": {
+            "mean": 33.9,
+            "sd": 3.57
+          },
+          "mdape": {
+            "mean": 25.96,
+            "sd": 4.08
+          },
+          "r2": {
+            "mean": 0.44,
+            "sd": 0.32
+          },
+          "on_sale_mae": {
+            "mean": 17731171.84,
+            "sd": 13574313.4
+          },
+          "on_sale_rmse": {
+            "mean": 42281961.32,
+            "sd": 48363523.41
+          },
+          "on_sale_smape": {
+            "mean": 37.4,
+            "sd": 5.87
+          },
+          "on_sale_mdape": {
+            "mean": 29.69,
+            "sd": 7.37
+          },
+          "on_sale_r2": {
+            "mean": 0.46,
+            "sd": 0.41
+          },
+          "wins_against_lookup": {
+            "mae": 0,
+            "smape": 0,
+            "on_sale_mae": 0,
+            "on_sale_smape": 0
+          }
+        },
+        "Linear Regression": {
+          "mae": {
+            "mean": 64062346.97,
+            "sd": 116837834.65
+          },
+          "rmse": {
+            "mean": 294115635.9,
+            "sd": 576541970.47
+          },
+          "smape": {
+            "mean": 25.95,
+            "sd": 4.47
+          },
+          "mdape": {
+            "mean": 18.68,
+            "sd": 4.82
+          },
+          "r2": {
+            "mean": -41.12,
+            "sd": 97.1
+          },
+          "on_sale_mae": {
+            "mean": 105306619.86,
+            "sd": 197907411.14
+          },
+          "on_sale_rmse": {
+            "mean": 387112141.16,
+            "sd": 754975813.2
+          },
+          "on_sale_smape": {
+            "mean": 31.52,
+            "sd": 8.73
+          },
+          "on_sale_mdape": {
+            "mean": 22.64,
+            "sd": 8.96
+          },
+          "on_sale_r2": {
+            "mean": -41.35,
+            "sd": 97.08
+          },
+          "wins_against_lookup": {
+            "mae": 13,
+            "smape": 19,
+            "on_sale_mae": 10,
+            "on_sale_smape": 16
+          }
+        },
+        "Random Forest": {
+          "mae": {
+            "mean": 9314689.55,
+            "sd": 4930175.39
+          },
+          "rmse": {
+            "mean": 21729131.68,
+            "sd": 18755386.03
+          },
+          "smape": {
+            "mean": 25.7,
+            "sd": 3.66
+          },
+          "mdape": {
+            "mean": 20.44,
+            "sd": 3.91
+          },
+          "r2": {
+            "mean": 0.72,
+            "sd": 0.14
+          },
+          "on_sale_mae": {
+            "mean": 11669087.39,
+            "sd": 8709890.62
+          },
+          "on_sale_rmse": {
+            "mean": 27116789.4,
+            "sd": 26177290.18
+          },
+          "on_sale_smape": {
+            "mean": 24.94,
+            "sd": 6.29
+          },
+          "on_sale_mdape": {
+            "mean": 19.48,
+            "sd": 5.96
+          },
+          "on_sale_r2": {
+            "mean": 0.76,
+            "sd": 0.29
+          },
+          "wins_against_lookup": {
+            "mae": 17,
+            "smape": 18,
+            "on_sale_mae": 18,
+            "on_sale_smape": 18
+          }
+        },
+        "XGBoost": {
+          "mae": {
+            "mean": 9739808.84,
+            "sd": 5696163.98
+          },
+          "rmse": {
+            "mean": 23522028.95,
+            "sd": 22104966.26
+          },
+          "smape": {
+            "mean": 25.99,
+            "sd": 3.8
+          },
+          "mdape": {
+            "mean": 22.07,
+            "sd": 4.84
+          },
+          "r2": {
+            "mean": 0.69,
+            "sd": 0.16
+          },
+          "on_sale_mae": {
+            "mean": 12731254.95,
+            "sd": 9741252.5
+          },
+          "on_sale_rmse": {
+            "mean": 30128965.16,
+            "sd": 30567728.87
+          },
+          "on_sale_smape": {
+            "mean": 26.96,
+            "sd": 7.05
+          },
+          "on_sale_mdape": {
+            "mean": 22.44,
+            "sd": 8.05
+          },
+          "on_sale_r2": {
+            "mean": 0.7,
+            "sd": 0.26
+          },
+          "wins_against_lookup": {
+            "mae": 19,
+            "smape": 20,
+            "on_sale_mae": 19,
+            "on_sale_smape": 19
+          }
+        },
+        "LightGBM": {
+          "mae": {
+            "mean": 9940478.54,
+            "sd": 6955229.36
+          },
+          "rmse": {
+            "mean": 24341440.57,
+            "sd": 24362282.77
+          },
+          "smape": {
+            "mean": 25.88,
+            "sd": 4.63
+          },
+          "mdape": {
+            "mean": 20.97,
+            "sd": 4.55
+          },
+          "r2": {
+            "mean": 0.65,
+            "sd": 0.33
+          },
+          "on_sale_mae": {
+            "mean": 12832485.54,
+            "sd": 11938515.75
+          },
+          "on_sale_rmse": {
+            "mean": 31161858.66,
+            "sd": 34944933.59
+          },
+          "on_sale_smape": {
+            "mean": 25.92,
+            "sd": 8.67
+          },
+          "on_sale_mdape": {
+            "mean": 20.34,
+            "sd": 7.86
+          },
+          "on_sale_r2": {
+            "mean": 0.59,
+            "sd": 0.76
+          },
+          "wins_against_lookup": {
+            "mae": 19,
+            "smape": 18,
+            "on_sale_mae": 18,
+            "on_sale_smape": 19
+          }
+        },
+        "CatBoost": {
+          "mae": {
+            "mean": 9739994.98,
+            "sd": 6768249.58
+          },
+          "rmse": {
+            "mean": 21932684.9,
+            "sd": 21218481.81
+          },
+          "smape": {
+            "mean": 25.1,
+            "sd": 4.63
+          },
+          "mdape": {
+            "mean": 21.2,
+            "sd": 4.63
+          },
+          "r2": {
+            "mean": 0.7,
+            "sd": 0.24
+          },
+          "on_sale_mae": {
+            "mean": 12384917.1,
+            "sd": 10769490.28
+          },
+          "on_sale_rmse": {
+            "mean": 27718778.63,
+            "sd": 29515299.96
+          },
+          "on_sale_smape": {
+            "mean": 25.67,
+            "sd": 7.72
+          },
+          "on_sale_mdape": {
+            "mean": 21.18,
+            "sd": 6.4
+          },
+          "on_sale_r2": {
+            "mean": 0.69,
+            "sd": 0.47
+          },
+          "wins_against_lookup": {
+            "mae": 19,
+            "smape": 19,
+            "on_sale_mae": 19,
+            "on_sale_smape": 19
+          }
+        },
+        "Random Forest, đầu vào cũ": {
+          "mae": {
+            "mean": 10720404.04,
+            "sd": 5295521.64
+          },
+          "rmse": {
+            "mean": 22783051.99,
+            "sd": 18143942.18
+          },
+          "smape": {
+            "mean": 31.46,
+            "sd": 3.37
+          },
+          "mdape": {
+            "mean": 25.39,
+            "sd": 3.17
+          },
+          "r2": {
+            "mean": 0.65,
+            "sd": 0.17
+          },
+          "on_sale_mae": {
+            "mean": 13742522.23,
+            "sd": 8715764.06
+          },
+          "on_sale_rmse": {
+            "mean": 29131730.46,
+            "sd": 24858140.59
+          },
+          "on_sale_smape": {
+            "mean": 33.67,
+            "sd": 6.56
+          },
+          "on_sale_mdape": {
+            "mean": 28.16,
+            "sd": 8.2
+          },
+          "on_sale_r2": {
+            "mean": 0.67,
+            "sd": 0.32
+          },
+          "wins_against_lookup": {
+            "mae": 18,
+            "smape": 15,
+            "on_sale_mae": 18,
+            "on_sale_smape": 17
+          }
+        }
+      }
+    },
+    "ram": {
+      "rows": 820,
+      "on_sale": 421,
+      "groups": 381,
+      "methods": {
+        "Trung vị chung": {
+          "mae": {
+            "mean": 6848019.9,
+            "sd": 1794370.9
+          },
+          "rmse": {
+            "mean": 12646085.35,
+            "sd": 3040118.55
+          },
+          "smape": {
+            "mean": 80.83,
+            "sd": 8.96
+          },
+          "mdape": {
+            "mean": 69.92,
+            "sd": 7.96
+          },
+          "r2": {
+            "mean": -0.19,
+            "sd": 0.09
+          },
+          "on_sale_mae": {
+            "mean": 10047870.67,
+            "sd": 3070422.45
+          },
+          "on_sale_rmse": {
+            "mean": 16270324.49,
+            "sd": 3996352.04
+          },
+          "on_sale_smape": {
+            "mean": 85.96,
+            "sd": 12.55
+          },
+          "on_sale_mdape": {
+            "mean": 69.14,
+            "sd": 9.84
+          },
+          "on_sale_r2": {
+            "mean": -0.48,
+            "sd": 0.24
+          },
+          "wins_against_lookup": {
+            "mae": 0,
+            "smape": 0,
+            "on_sale_mae": 0,
+            "on_sale_smape": 0
+          }
+        },
+        "Trung vị theo thông số chính": {
+          "mae": {
+            "mean": 3035849.55,
+            "sd": 791475.46
+          },
+          "rmse": {
+            "mean": 6035454.99,
+            "sd": 1825873.1
+          },
+          "smape": {
+            "mean": 39.79,
+            "sd": 5.01
+          },
+          "mdape": {
+            "mean": 25.03,
+            "sd": 3.8
+          },
+          "r2": {
+            "mean": 0.71,
+            "sd": 0.13
+          },
+          "on_sale_mae": {
+            "mean": 2953422.39,
+            "sd": 945574.79
+          },
+          "on_sale_rmse": {
+            "mean": 6029546.73,
+            "sd": 2499392.78
+          },
+          "on_sale_smape": {
+            "mean": 26.77,
+            "sd": 5.08
+          },
+          "on_sale_mdape": {
+            "mean": 17.65,
+            "sd": 4.01
+          },
+          "on_sale_r2": {
+            "mean": 0.78,
+            "sd": 0.14
+          },
+          "wins_against_lookup": {
+            "mae": 0,
+            "smape": 0,
+            "on_sale_mae": 0,
+            "on_sale_smape": 0
+          }
+        },
+        "Linear Regression": {
+          "mae": {
+            "mean": 7606946.09,
+            "sd": 9895100.13
+          },
+          "rmse": {
+            "mean": 50050404.81,
+            "sd": 104400758.19
+          },
+          "smape": {
+            "mean": 43.5,
+            "sd": 3.87
+          },
+          "mdape": {
+            "mean": 32.56,
+            "sd": 4.13
+          },
+          "r2": {
+            "mean": -76.22,
+            "sd": 198.06
+          },
+          "on_sale_mae": {
+            "mean": 4414163.46,
+            "sd": 1028513.47
+          },
+          "on_sale_rmse": {
+            "mean": 7480689.15,
+            "sd": 2201574.44
+          },
+          "on_sale_smape": {
+            "mean": 36.68,
+            "sd": 4.18
+          },
+          "on_sale_mdape": {
+            "mean": 28.57,
+            "sd": 3.6
+          },
+          "on_sale_r2": {
+            "mean": 0.68,
+            "sd": 0.12
+          },
+          "wins_against_lookup": {
+            "mae": 1,
+            "smape": 2,
+            "on_sale_mae": 0,
+            "on_sale_smape": 0
+          }
+        },
+        "Random Forest": {
+          "mae": {
+            "mean": 3210242.3,
+            "sd": 798316.97
+          },
+          "rmse": {
+            "mean": 6140965.24,
+            "sd": 2112075.15
+          },
+          "smape": {
+            "mean": 40.61,
+            "sd": 4.75
+          },
+          "mdape": {
+            "mean": 27.7,
+            "sd": 5.46
+          },
+          "r2": {
+            "mean": 0.71,
+            "sd": 0.14
+          },
+          "on_sale_mae": {
+            "mean": 3841612.46,
+            "sd": 1358615.94
+          },
+          "on_sale_rmse": {
+            "mean": 7041830.82,
+            "sd": 3285930.88
+          },
+          "on_sale_smape": {
+            "mean": 32.86,
+            "sd": 5.0
+          },
+          "on_sale_mdape": {
+            "mean": 20.81,
+            "sd": 4.73
+          },
+          "on_sale_r2": {
+            "mean": 0.72,
+            "sd": 0.17
+          },
+          "wins_against_lookup": {
+            "mae": 7,
+            "smape": 8,
+            "on_sale_mae": 4,
+            "on_sale_smape": 1
+          }
+        },
+        "XGBoost": {
+          "mae": {
+            "mean": 3180388.65,
+            "sd": 784009.73
+          },
+          "rmse": {
+            "mean": 6081242.21,
+            "sd": 2071388.01
+          },
+          "smape": {
+            "mean": 39.55,
+            "sd": 3.48
+          },
+          "mdape": {
+            "mean": 26.39,
+            "sd": 4.19
+          },
+          "r2": {
+            "mean": 0.71,
+            "sd": 0.12
+          },
+          "on_sale_mae": {
+            "mean": 3898952.85,
+            "sd": 1360155.54
+          },
+          "on_sale_rmse": {
+            "mean": 7192880.47,
+            "sd": 3158154.39
+          },
+          "on_sale_smape": {
+            "mean": 31.73,
+            "sd": 3.6
+          },
+          "on_sale_mdape": {
+            "mean": 19.93,
+            "sd": 2.73
+          },
+          "on_sale_r2": {
+            "mean": 0.7,
+            "sd": 0.16
+          },
+          "wins_against_lookup": {
+            "mae": 9,
+            "smape": 10,
+            "on_sale_mae": 1,
+            "on_sale_smape": 3
+          }
+        },
+        "LightGBM": {
+          "mae": {
+            "mean": 3353251.9,
+            "sd": 801214.4
+          },
+          "rmse": {
+            "mean": 6303018.85,
+            "sd": 2039622.53
+          },
+          "smape": {
+            "mean": 41.64,
+            "sd": 3.86
+          },
+          "mdape": {
+            "mean": 28.27,
+            "sd": 4.49
+          },
+          "r2": {
+            "mean": 0.7,
+            "sd": 0.11
+          },
+          "on_sale_mae": {
+            "mean": 3936811.77,
+            "sd": 1262982.64
+          },
+          "on_sale_rmse": {
+            "mean": 7205636.8,
+            "sd": 2932832.51
+          },
+          "on_sale_smape": {
+            "mean": 32.9,
+            "sd": 3.54
+          },
+          "on_sale_mdape": {
+            "mean": 21.8,
+            "sd": 3.12
+          },
+          "on_sale_r2": {
+            "mean": 0.71,
+            "sd": 0.13
+          },
+          "wins_against_lookup": {
+            "mae": 4,
+            "smape": 5,
+            "on_sale_mae": 0,
+            "on_sale_smape": 1
+          }
+        },
+        "CatBoost": {
+          "mae": {
+            "mean": 3072334.73,
+            "sd": 755201.22
+          },
+          "rmse": {
+            "mean": 5879808.07,
+            "sd": 1973407.92
+          },
+          "smape": {
+            "mean": 38.11,
+            "sd": 3.5
+          },
+          "mdape": {
+            "mean": 25.84,
+            "sd": 4.07
+          },
+          "r2": {
+            "mean": 0.73,
+            "sd": 0.11
+          },
+          "on_sale_mae": {
+            "mean": 3726969.13,
+            "sd": 1311006.39
+          },
+          "on_sale_rmse": {
+            "mean": 6834987.82,
+            "sd": 3059444.57
+          },
+          "on_sale_smape": {
+            "mean": 30.07,
+            "sd": 3.55
+          },
+          "on_sale_mdape": {
+            "mean": 19.68,
+            "sd": 3.35
+          },
+          "on_sale_r2": {
+            "mean": 0.73,
+            "sd": 0.15
+          },
+          "wins_against_lookup": {
+            "mae": 10,
+            "smape": 12,
+            "on_sale_mae": 2,
+            "on_sale_smape": 4
+          }
+        },
+        "Random Forest, đầu vào cũ": {
+          "mae": {
+            "mean": 3884221.46,
+            "sd": 849863.1
+          },
+          "rmse": {
+            "mean": 6601812.95,
+            "sd": 2053654.23
+          },
+          "smape": {
+            "mean": 49.95,
+            "sd": 5.2
+          },
+          "mdape": {
+            "mean": 41.33,
+            "sd": 5.37
+          },
+          "r2": {
+            "mean": 0.67,
+            "sd": 0.13
+          },
+          "on_sale_mae": {
+            "mean": 5004304.28,
+            "sd": 1440907.77
+          },
+          "on_sale_rmse": {
+            "mean": 7953329.91,
+            "sd": 3092809.36
+          },
+          "on_sale_smape": {
+            "mean": 47.39,
+            "sd": 5.13
+          },
+          "on_sale_mdape": {
+            "mean": 39.33,
+            "sd": 4.71
+          },
+          "on_sale_r2": {
+            "mean": 0.64,
+            "sd": 0.16
+          },
+          "wins_against_lookup": {
+            "mae": 1,
+            "smape": 1,
+            "on_sale_mae": 0,
+            "on_sale_smape": 0
+          }
+        }
+      }
+    },
+    "ssd": {
+      "rows": 825,
+      "on_sale": 248,
+      "groups": 754,
+      "methods": {
+        "Trung vị chung": {
+          "mae": {
+            "mean": 4205736.19,
+            "sd": 673981.97
+          },
+          "rmse": {
+            "mean": 9045380.87,
+            "sd": 3045633.14
+          },
+          "smape": {
+            "mean": 73.26,
+            "sd": 3.37
+          },
+          "mdape": {
+            "mean": 63.62,
+            "sd": 3.4
+          },
+          "r2": {
+            "mean": -0.12,
+            "sd": 0.04
+          },
+          "on_sale_mae": {
+            "mean": 5093755.89,
+            "sd": 1544204.09
+          },
+          "on_sale_rmse": {
+            "mean": 10151413.63,
+            "sd": 2626544.82
+          },
+          "on_sale_smape": {
+            "mean": 66.83,
+            "sd": 7.93
+          },
+          "on_sale_mdape": {
+            "mean": 52.82,
+            "sd": 8.94
+          },
+          "on_sale_r2": {
+            "mean": -0.19,
+            "sd": 0.08
+          },
+          "wins_against_lookup": {
+            "mae": 0,
+            "smape": 0,
+            "on_sale_mae": 0,
+            "on_sale_smape": 0
+          }
+        },
+        "Trung vị theo thông số chính": {
+          "mae": {
+            "mean": 2539212.33,
+            "sd": 668927.27
+          },
+          "rmse": {
+            "mean": 6556378.7,
+            "sd": 3729617.09
+          },
+          "smape": {
+            "mean": 38.69,
+            "sd": 2.58
+          },
+          "mdape": {
+            "mean": 29.61,
+            "sd": 2.66
+          },
+          "r2": {
+            "mean": 0.46,
+            "sd": 0.21
+          },
+          "on_sale_mae": {
+            "mean": 3178143.44,
+            "sd": 1043419.16
+          },
+          "on_sale_rmse": {
+            "mean": 6821406.36,
+            "sd": 1901059.65
+          },
+          "on_sale_smape": {
+            "mean": 34.0,
+            "sd": 5.02
+          },
+          "on_sale_mdape": {
+            "mean": 24.34,
+            "sd": 6.0
+          },
+          "on_sale_r2": {
+            "mean": 0.47,
+            "sd": 0.08
+          },
+          "wins_against_lookup": {
+            "mae": 0,
+            "smape": 0,
+            "on_sale_mae": 0,
+            "on_sale_smape": 0
+          }
+        },
+        "Linear Regression": {
+          "mae": {
+            "mean": 4040809.05,
+            "sd": 1169035.45
+          },
+          "rmse": {
+            "mean": 13272220.42,
+            "sd": 5232955.95
+          },
+          "smape": {
+            "mean": 49.59,
+            "sd": 2.72
+          },
+          "mdape": {
+            "mean": 41.27,
+            "sd": 3.74
+          },
+          "r2": {
+            "mean": -2.47,
+            "sd": 3.06
+          },
+          "on_sale_mae": {
+            "mean": 3681883.6,
+            "sd": 1506434.34
+          },
+          "on_sale_rmse": {
+            "mean": 7902513.34,
+            "sd": 3944778.57
+          },
+          "on_sale_smape": {
+            "mean": 44.19,
+            "sd": 5.74
+          },
+          "on_sale_mdape": {
+            "mean": 34.95,
+            "sd": 6.86
+          },
+          "on_sale_r2": {
+            "mean": 0.27,
+            "sd": 0.48
+          },
+          "wins_against_lookup": {
+            "mae": 2,
+            "smape": 0,
+            "on_sale_mae": 2,
+            "on_sale_smape": 0
+          }
+        },
+        "Random Forest": {
+          "mae": {
+            "mean": 2492383.26,
+            "sd": 550146.91
+          },
+          "rmse": {
+            "mean": 5968121.75,
+            "sd": 2885504.94
+          },
+          "smape": {
+            "mean": 38.57,
+            "sd": 2.32
+          },
+          "mdape": {
+            "mean": 30.31,
+            "sd": 3.28
+          },
+          "r2": {
+            "mean": 0.54,
+            "sd": 0.12
+          },
+          "on_sale_mae": {
+            "mean": 2961687.79,
+            "sd": 1014962.56
+          },
+          "on_sale_rmse": {
+            "mean": 6287186.73,
+            "sd": 1938056.1
+          },
+          "on_sale_smape": {
+            "mean": 34.13,
+            "sd": 5.07
+          },
+          "on_sale_mdape": {
+            "mean": 24.77,
+            "sd": 5.63
+          },
+          "on_sale_r2": {
+            "mean": 0.55,
+            "sd": 0.11
+          },
+          "wins_against_lookup": {
+            "mae": 11,
+            "smape": 7,
+            "on_sale_mae": 17,
+            "on_sale_smape": 10
+          }
+        },
+        "XGBoost": {
+          "mae": {
+            "mean": 2468355.72,
+            "sd": 598534.24
+          },
+          "rmse": {
+            "mean": 6056875.09,
+            "sd": 3303946.85
+          },
+          "smape": {
+            "mean": 37.96,
+            "sd": 2.54
+          },
+          "mdape": {
+            "mean": 30.11,
+            "sd": 3.18
+          },
+          "r2": {
+            "mean": 0.54,
+            "sd": 0.16
+          },
+          "on_sale_mae": {
+            "mean": 2952415.71,
+            "sd": 1021882.46
+          },
+          "on_sale_rmse": {
+            "mean": 6255111.19,
+            "sd": 1912139.75
+          },
+          "on_sale_smape": {
+            "mean": 32.66,
+            "sd": 5.0
+          },
+          "on_sale_mdape": {
+            "mean": 22.51,
+            "sd": 5.08
+          },
+          "on_sale_r2": {
+            "mean": 0.55,
+            "sd": 0.1
+          },
+          "wins_against_lookup": {
+            "mae": 14,
+            "smape": 14,
+            "on_sale_mae": 19,
+            "on_sale_smape": 17
+          }
+        },
+        "LightGBM": {
+          "mae": {
+            "mean": 2559105.56,
+            "sd": 546059.53
+          },
+          "rmse": {
+            "mean": 6164970.98,
+            "sd": 3133158.43
+          },
+          "smape": {
+            "mean": 39.1,
+            "sd": 2.38
+          },
+          "mdape": {
+            "mean": 31.21,
+            "sd": 2.85
+          },
+          "r2": {
+            "mean": 0.51,
+            "sd": 0.13
+          },
+          "on_sale_mae": {
+            "mean": 2850066.13,
+            "sd": 1025498.42
+          },
+          "on_sale_rmse": {
+            "mean": 5880392.03,
+            "sd": 2042074.33
+          },
+          "on_sale_smape": {
+            "mean": 32.88,
+            "sd": 4.89
+          },
+          "on_sale_mdape": {
+            "mean": 24.49,
+            "sd": 4.75
+          },
+          "on_sale_r2": {
+            "mean": 0.61,
+            "sd": 0.11
+          },
+          "wins_against_lookup": {
+            "mae": 9,
+            "smape": 8,
+            "on_sale_mae": 19,
+            "on_sale_smape": 13
+          }
+        },
+        "CatBoost": {
+          "mae": {
+            "mean": 2421218.84,
+            "sd": 547327.72
+          },
+          "rmse": {
+            "mean": 5861214.02,
+            "sd": 3135353.51
+          },
+          "smape": {
+            "mean": 37.5,
+            "sd": 2.47
+          },
+          "mdape": {
+            "mean": 29.77,
+            "sd": 2.75
+          },
+          "r2": {
+            "mean": 0.56,
+            "sd": 0.15
+          },
+          "on_sale_mae": {
+            "mean": 2849956.44,
+            "sd": 961356.84
+          },
+          "on_sale_rmse": {
+            "mean": 5934926.33,
+            "sd": 1799846.74
+          },
+          "on_sale_smape": {
+            "mean": 32.5,
+            "sd": 4.78
+          },
+          "on_sale_mdape": {
+            "mean": 23.43,
+            "sd": 4.92
+          },
+          "on_sale_r2": {
+            "mean": 0.59,
+            "sd": 0.1
+          },
+          "wins_against_lookup": {
+            "mae": 15,
+            "smape": 15,
+            "on_sale_mae": 20,
+            "on_sale_smape": 15
+          }
+        },
+        "Random Forest, đầu vào cũ": {
+          "mae": {
+            "mean": 2492383.26,
+            "sd": 550146.91
+          },
+          "rmse": {
+            "mean": 5968121.75,
+            "sd": 2885504.94
+          },
+          "smape": {
+            "mean": 38.57,
+            "sd": 2.32
+          },
+          "mdape": {
+            "mean": 30.31,
+            "sd": 3.28
+          },
+          "r2": {
+            "mean": 0.54,
+            "sd": 0.12
+          },
+          "on_sale_mae": {
+            "mean": 2961687.79,
+            "sd": 1014962.56
+          },
+          "on_sale_rmse": {
+            "mean": 6287186.73,
+            "sd": 1938056.1
+          },
+          "on_sale_smape": {
+            "mean": 34.13,
+            "sd": 5.07
+          },
+          "on_sale_mdape": {
+            "mean": 24.77,
+            "sd": 5.63
+          },
+          "on_sale_r2": {
+            "mean": 0.55,
+            "sd": 0.11
+          },
+          "wins_against_lookup": {
+            "mae": 11,
+            "smape": 7,
+            "on_sale_mae": 17,
+            "on_sale_smape": 10
+          }
+        }
+      }
+    }
+  }
+}
