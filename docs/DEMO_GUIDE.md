@@ -5,7 +5,7 @@ Kịch bản này dùng cơ sở dữ liệu của đồ án ở chế độ liv
 ## Tính năng chính
 
 1. **Trang chủ.** Mở [trang chủ](http://127.0.0.1:5173/) và xem các giá vừa ghi nhận, ngày ghi nhận và liên kết đến cửa hàng. Biểu đồ có đoạn dữ liệu do bên thứ ba cung cấp và được ghi nhãn chưa kiểm chứng.
-2. **Danh mục.** Tìm "card đồ họa rtx 4060", mở một sản phẩm và xem giá theo từng cửa hàng. Trang CPU, GPU, RAM và SSD có giá ước lượng đặt cạnh giá bán, kèm sai số thường gặp.
+2. **Danh mục.** Tìm "card đồ họa rtx 4060", mở "Colorful IGame GeForce RTX 4060 Ultra White OC" và xem giá bán, giá ước lượng và sai số thường gặp. Sản phẩm có bán ở GearVN không có giá ước lượng, vì nguồn này không cho dùng dữ liệu để huấn luyện AI.
 3. **Gợi ý cấu hình.** Chọn Gaming AAA và ngân sách 20 triệu. Kết quả gồm ba phương án, mỗi phương án có trạng thái tương thích, ngày ghi nhận giá và các mục cần kiểm tra.
 4. **Cảnh báo socket.** Trong PC Builder, thêm CPU Intel Core Ultra 5 225 và bo mạch "Mainboard Gigabyte H610M H V2 DDR4". Website báo socket LGA1851 khác LGA1700.
 5. **Nâng cấp.** Thêm một cấu hình vào PC Builder, chọn nhóm cần nâng cấp và nhập ngân sách.
