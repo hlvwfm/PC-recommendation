@@ -13,15 +13,19 @@ export function saveSession(session:Tokens|null){
 }
 let renewal:Promise<Tokens|null>|null=null
 async function refresh(token:string){
-  if(!renewal)renewal=(async()=>{
+  // Refresh token chỉ dùng được một lần, nên các tab phải lần lượt gia hạn.
+  if(!renewal)renewal=navigator.locks.request('pcinsight-refresh',async()=>{
+    const latest=readSession()
+    if(!latest)return null
+    if(latest.refresh_token!==token)return latest
     try{
       const response=await fetch('/api/v1/auth/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:token})})
-      if(!response.ok){saveSession(null);return null}
+      if(!response.ok){if(response.status===401)saveSession(null);return null}
       const session=await response.json() as Tokens
       saveSession(session)
       return session
     }catch{return null}
-  })().finally(()=>{renewal=null})
+  }).finally(()=>{renewal=null})
   return renewal
 }
 export async function apiResponse(path:string,options:RequestInit={},authenticated=false):Promise<Response>{
