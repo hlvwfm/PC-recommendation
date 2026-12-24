@@ -1,0 +1,175 @@
+{
+  "task": "price_estimation:cpu",
+  "name": "CatBoost",
+  "version": "20261224T170356Z-90da14",
+  "data_mode": "live",
+  "metrics": {
+    "Linear Regression": {
+      "validation": {
+        "mae": 7815081.72,
+        "rmse": 21258888.7,
+        "smape": 49.9,
+        "mdape": 46.35,
+        "r2": 0.60276
+      },
+      "training_seconds": 0.01263,
+      "inference_ms_per_row": 0.14152,
+      "hyperparameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "positive": false
+      }
+    },
+    "Random Forest": {
+      "validation": {
+        "mae": 5291407.33,
+        "rmse": 12543156.97,
+        "smape": 30.71,
+        "mdape": 24.84,
+        "r2": 0.86171
+      },
+      "training_seconds": 0.16526,
+      "inference_ms_per_row": 1.11256,
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 10,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "XGBoost": {
+      "validation": {
+        "mae": 7810611.5,
+        "rmse": 25259300.0,
+        "smape": 32.6,
+        "mdape": 24.54,
+        "r2": 0.43919
+      },
+      "training_seconds": 0.14736,
+      "inference_ms_per_row": 0.16922,
+      "hyperparameters": {
+        "objective": "reg:squarederror",
+        "enable_categorical": false,
+        "learning_rate": 0.06,
+        "max_depth": 4,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "random_state": 42
+      }
+    },
+    "LightGBM": {
+      "validation": {
+        "mae": 8288232.85,
+        "rmse": 20496275.33,
+        "smape": 40.6,
+        "mdape": 38.59,
+        "r2": 0.63074
+      },
+      "training_seconds": 0.02213,
+      "inference_ms_per_row": 0.15772,
+      "hyperparameters": {
+        "boosting_type": "gbdt",
+        "colsample_bytree": 1.0,
+        "importance_type": "split",
+        "learning_rate": 0.1,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "num_leaves": 16,
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbosity": -1
+      }
+    },
+    "CatBoost": {
+      "validation": {
+        "mae": 4322457.36,
+        "rmse": 9241494.71,
+        "smape": 34.58,
+        "mdape": 31.16,
+        "r2": 0.92493
+      },
+      "training_seconds": 0.20204,
+      "inference_ms_per_row": 0.17291,
+      "hyperparameters": {
+        "iterations": 100,
+        "depth": 4,
+        "loss_function": "RMSE",
+        "thread_count": 2,
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false
+      },
+      "test": {
+        "mae": 9110637.14,
+        "rmse": 27819859.26,
+        "smape": 38.17,
+        "mdape": 33.01,
+        "r2": 0.37458
+      }
+    }
+  },
+  "training_date": "2026-12-24T17:03:58.585524+00:00",
+  "rows": {
+    "train": 207,
+    "validation": 39,
+    "test": 33
+  },
+  "grouping": "GroupShuffleSplit theo chip GPU, model CPU, bộ thông số RAM hoặc mã SSD",
+  "feature_schema": [
+    "cores",
+    "tdp_w",
+    "score",
+    "brand"
+  ],
+  "preprocessor": "Điền median thông số trong tập train và one-hot thương hiệu và chuẩn DDR, huấn luyện log(1+giá)",
+  "baseline_test": {
+    "mae": 16120242.42,
+    "rmse": 38073492.56,
+    "smape": 73.02,
+    "mdape": 46.47,
+    "r2": -0.1714
+  },
+  "lookup_test": {
+    "columns": [
+      "cores"
+    ],
+    "mae": 12876787.88,
+    "rmse": 32748037.85,
+    "smape": 55.72,
+    "mdape": 35.67,
+    "r2": 0.13337
+  },
+  "feature_importance": {
+    "cores": 5064902.15,
+    "tdp_w": 77842.91,
+    "score": 7739654.65,
+    "brand": 2043864.77
+  },
+  "artifact": "ml/artifacts/20261224T170356Z-90da14/cpu-price.joblib",
+  "checksum": "b8f3608b862102a1d4e0e42cba645aeb6486297a0b691a3c1b6403631e0fd80f",
+  "figure": "reports/figures/20261224T170356Z-90da14/cpu-regression.png",
+  "quality_pass": true,
+  "dataset_version": "3de0cc2c0789856108ef909d2765ec53548e94bff8351a94ebffebeaf11c5f25",
+  "source_exclusions": [
+    "gearvn"
+  ]
+}

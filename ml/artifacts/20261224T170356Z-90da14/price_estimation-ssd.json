@@ -1,0 +1,171 @@
+{
+  "task": "price_estimation:ssd",
+  "name": "XGBoost",
+  "version": "20261224T170356Z-90da14",
+  "data_mode": "live",
+  "metrics": {
+    "Linear Regression": {
+      "validation": {
+        "mae": 1927847.58,
+        "rmse": 4096611.64,
+        "smape": 48.78,
+        "mdape": 39.53,
+        "r2": 0.45689
+      },
+      "training_seconds": 0.00935,
+      "inference_ms_per_row": 0.03641,
+      "hyperparameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "positive": false
+      }
+    },
+    "Random Forest": {
+      "validation": {
+        "mae": 1635917.26,
+        "rmse": 3390346.59,
+        "smape": 35.37,
+        "mdape": 24.97,
+        "r2": 0.62802
+      },
+      "training_seconds": 0.18113,
+      "inference_ms_per_row": 0.25245,
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 10,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "XGBoost": {
+      "validation": {
+        "mae": 1635001.75,
+        "rmse": 3429980.5,
+        "smape": 36.32,
+        "mdape": 29.62,
+        "r2": 0.61927
+      },
+      "training_seconds": 0.03049,
+      "inference_ms_per_row": 0.05026,
+      "hyperparameters": {
+        "objective": "reg:squarederror",
+        "enable_categorical": false,
+        "learning_rate": 0.06,
+        "max_depth": 4,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "random_state": 42
+      },
+      "test": {
+        "mae": 2123113.25,
+        "rmse": 3809420.5,
+        "smape": 35.73,
+        "mdape": 29.45,
+        "r2": 0.65087
+      }
+    },
+    "LightGBM": {
+      "validation": {
+        "mae": 1702933.5,
+        "rmse": 3550642.31,
+        "smape": 37.43,
+        "mdape": 29.41,
+        "r2": 0.59201
+      },
+      "training_seconds": 0.02647,
+      "inference_ms_per_row": 0.06263,
+      "hyperparameters": {
+        "boosting_type": "gbdt",
+        "colsample_bytree": 1.0,
+        "importance_type": "split",
+        "learning_rate": 0.1,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 90,
+        "n_jobs": 2,
+        "num_leaves": 16,
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbosity": -1
+      }
+    },
+    "CatBoost": {
+      "validation": {
+        "mae": 1685512.7,
+        "rmse": 3666650.22,
+        "smape": 35.57,
+        "mdape": 26.2,
+        "r2": 0.56492
+      },
+      "training_seconds": 0.08071,
+      "inference_ms_per_row": 0.09264,
+      "hyperparameters": {
+        "iterations": 100,
+        "depth": 4,
+        "loss_function": "RMSE",
+        "thread_count": 2,
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false
+      }
+    }
+  },
+  "training_date": "2026-12-24T17:04:03.249905+00:00",
+  "rows": {
+    "train": 586,
+    "validation": 116,
+    "test": 123
+  },
+  "grouping": "GroupShuffleSplit theo chip GPU, model CPU, bộ thông số RAM hoặc mã SSD",
+  "feature_schema": [
+    "capacity_gb",
+    "brand"
+  ],
+  "preprocessor": "Điền median thông số trong tập train và one-hot thương hiệu và chuẩn DDR, huấn luyện log(1+giá)",
+  "baseline_test": {
+    "mae": 3675707.32,
+    "rmse": 6935021.53,
+    "smape": 64.84,
+    "mdape": 60.13,
+    "r2": -0.1571
+  },
+  "lookup_test": {
+    "columns": [
+      "capacity_gb"
+    ],
+    "mae": 2107638.21,
+    "rmse": 3776158.65,
+    "smape": 37.02,
+    "mdape": 29.84,
+    "r2": 0.65694
+  },
+  "feature_importance": {
+    "capacity_gb": 2656122.0,
+    "brand": -12871.97
+  },
+  "artifact": "ml/artifacts/20261224T170356Z-90da14/ssd-price.joblib",
+  "checksum": "d23e26d199f59cd7a29f0280cae53f33ebe64c29a188e940137a701423d4d19e",
+  "figure": "reports/figures/20261224T170356Z-90da14/ssd-regression.png",
+  "quality_pass": true,
+  "dataset_version": "3de0cc2c0789856108ef909d2765ec53548e94bff8351a94ebffebeaf11c5f25",
+  "source_exclusions": [
+    "gearvn"
+  ]
+}
