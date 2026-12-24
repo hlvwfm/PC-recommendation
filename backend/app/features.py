@@ -13,7 +13,7 @@ from pipeline.normalization import CATEGORIES
 from recommendation.service import USES
 from .auth import Current, Db
 from .database import ROOT
-from .models import Benchmark, Component, ComponentSpec, ModelVersion, Preference
+from .models import Component, ComponentSpec, ModelVersion, Preference
 from .source_rights import reference_only
 
 router=APIRouter(tags=["Danh mục và tài khoản"])
@@ -39,14 +39,6 @@ def save_preferences(body:PreferenceInput,user:Current,db:Db) -> dict:
     db.merge(Preference(user_id=user.id,values=values))
     db.commit()
     return values
-
-
-@router.get("/benchmarks/{component_id}")
-def benchmarks(component_id:int,db:Db) -> list:
-    if not db.get(Component,component_id):
-        raise HTTPException(404,"Không tìm thấy linh kiện.")
-    return [{"name":r.label,"score":r.score,"source":r.source,"source_url":r.source_url} for r in db.scalars(
-        select(Benchmark).where(Benchmark.component_id==component_id).order_by(Benchmark.label))]
 
 
 @lru_cache(maxsize=16)

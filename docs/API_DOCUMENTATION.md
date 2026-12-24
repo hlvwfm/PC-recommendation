@@ -6,7 +6,7 @@ Swagger UI tại [localhost:8000/docs](http://127.0.0.1:8000/docs). API nghiệp
 |---|---|
 | Tài khoản và sở thích | `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/password`, `/auth/me`, `/users/me/preferences` |
 | Danh mục | `/categories`, `/brands`, `/retailers`, `/components`, `/components/{id}` |
-| Giá và mô hình | `/prices/{id}`, `/prices/{id}/history`, `/forecasts/{id}`, `/components/{id}/estimate`, `/benchmarks/{id}` |
+| Giá và mô hình | `/prices/{id}`, `/prices/{id}/history`, `/forecasts/{id}`, `/components/{id}/estimate` |
 | Cấu hình | `/compatibility`, `/recommendations`, `/recommendations/upgrades`, `/builds`, `/builds/{id}`, `/builds/{id}/share`, `/builds/shared/{code}`, `/comparisons` |
 | Theo dõi và cảnh báo | `/watchlists`, `/watchlists/{component_id}`, `/alerts`, `/alerts/{id}`, `/notifications`, `/notifications/{id}` |
 | Thị trường | `/analytics/summary`, `/analytics/live-batch`, `/analytics/trend`, `/analytics/movers` |
