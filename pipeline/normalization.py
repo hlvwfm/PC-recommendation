@@ -530,8 +530,12 @@ def normalize(raw: dict, extra: dict) -> tuple[dict | None, str | None]:
     stock = "out" if stock_base=="out" or re.search(r"het hang|out.of.stock|ngung", stock_base) else "in" if stock_base=="in" or re.search(r"con hang|in.stock|san hang", stock_base) else "unknown"
     try:
         observed_at = datetime.fromisoformat(clean(raw.get("scraped_at") or raw.get("updated_at"))) if raw else None
-    except ValueError:
+        if observed_at and observed_at.tzinfo:
+            observed_at = observed_at.astimezone().replace(tzinfo=None)
+    except (ValueError, OSError, OverflowError):
         observed_at = None
+    if observed_at and observed_at > datetime.now():
+        return None, "future_date"
     return {"name": name[:500], "url": url, "url_key": digest(source + "|" + url), "source": source,
             "category": kind, "match_key": digest(kind + "|" + name.casefold()), "brand": brand,
             "model": parsed["model"][:160] or None, "sku": clean(raw.get("sku") or raw.get("product_code") or extra.get("sku"))[:120] or None,

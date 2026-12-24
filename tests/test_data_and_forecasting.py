@@ -1,8 +1,8 @@
 import json
-from datetime import date,timedelta
+from datetime import date,datetime,timedelta
 
 import pytest
-from pipeline.normalization import excluded_product, money, safe_url, spec_fields
+from pipeline.normalization import excluded_product, money, normalize, safe_url, spec_fields
 from pipeline.extract import json_ld_product, microdata_offer, product_price, unpriced
 from ml.forecast import forecast_points
 
@@ -14,6 +14,19 @@ def test_money_unknown_and_decimal_table():
     assert money("Liên hệ") is None
     assert safe_url("javascript:alert(1)")==""
     assert spec_fields("cpu","Xeon E5-2680 v4",{},"")["specs"].get("socket") is None
+
+
+def test_import_dates_are_local_and_not_in_the_future():
+    def imported(date_text):
+        return normalize({"product_name":"SSD Samsung 990 Pro 1TB","url":"https://hacom.vn/ssd","price":"2000000","updated_at":date_text},{})
+    zoned="2026-12-20T10:00:00+07:00"
+    assert imported(zoned)[0]["observed_at"]==datetime.fromisoformat(zoned).astimezone().replace(tzinfo=None)
+    assert imported("2026-12-20 10:00:00")[0]["observed_at"]==datetime(2026,12,20,10)
+    assert imported((datetime.now()+timedelta(days=1)).isoformat())==(None,"future_date")
+    # Trên Windows, đổi múi giờ của ngày quá cũ gây OSError.
+    old=imported("1900-01-01T00:00:00+07:00")[0]["observed_at"]
+    assert old is None or old.tzinfo is None
+    assert imported("abc")[0]["observed_at"] is None
 
 
 def test_json_ld_graph_product():
