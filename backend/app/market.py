@@ -118,7 +118,7 @@ def compare(body:CompareRequest,db:Db) -> dict:
 
 @router.post("/compatibility")
 def compatibility(body:BuildRequest,db:Db) -> dict:
-    return pricing(db,body)
+    return pricing(db,body,reopen=True)
 
 
 @router.post("/recommendations")

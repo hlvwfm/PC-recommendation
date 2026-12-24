@@ -71,22 +71,25 @@ class RecommendRequest(BaseModel):
         return value
 
 
-def pricing(session: Session, request: BuildRequest) -> dict:
+def pricing(session: Session, request: BuildRequest, reopen: bool = False) -> dict:
+    """reopen: mở lại cấu hình đã có, chấp nhận linh kiện đã ẩn và nơi bán không còn hàng."""
     items = []
     for choice in request.items:
-        component = details(session,choice.component_id)
+        component = details(session,choice.component_id,reopen)
         if choice.quantity > 1 and component["category"] not in {"ram","ssd","hdd"}:
             raise HTTPException(422,"Nhóm linh kiện này chỉ hỗ trợ số lượng 1.")
-        offers = component["offers"]
+        offers = component["offers"] if component["active"] else []
         if choice.owned:
             items.append({**component,"quantity":choice.quantity,"offer":None,"price":0,"owned":True})
             continue
-        offer = next((o for o in offers if o["id"] == choice.offer_id),None) if choice.offer_id else next(
-            (o for o in offers if o["stock"]!="out" and o["price"] is not None),None)
-        if choice.offer_id and offer is None:
-            raise HTTPException(422,"Nhà bán lẻ đã chọn không bán linh kiện này.")
-        if offer and offer["stock"]=="out":
-            raise HTTPException(422,"Linh kiện đã hết hàng tại nhà bán lẻ đã chọn.")
+        offer = next((o for o in offers if o["id"] == choice.offer_id),None)
+        if choice.offer_id and not reopen:
+            if offer is None:
+                raise HTTPException(422,"Nhà bán lẻ đã chọn không bán linh kiện này.")
+            if offer["stock"]=="out":
+                raise HTTPException(422,"Linh kiện đã hết hàng tại nhà bán lẻ đã chọn.")
+        if offer is None or offer["stock"]=="out":
+            offer = next((o for o in offers if o["stock"]!="out" and o["price"] is not None),None)
         items.append({**component,"quantity":choice.quantity,"offer":offer,"price":offer["price"] if offer else None,"owned":False})
     return evaluate(items,request.budget)
 

@@ -203,7 +203,7 @@ th>a{display:inline-block;max-width:225px}
 .slot-row,.slot-extras,.slot-actions{display:flex;align-items:center;gap:9px}
 .slot-name{flex:1;min-width:0}
 .slot-name>span{font-size:13px;color:#b6beaf}
-.slot-name>a{display:block;overflow-wrap:anywhere;font-size:14px;font-weight:650}
+.slot-name>a,.slot-name>strong{display:block;overflow-wrap:anywhere;font-size:14px;font-weight:650}
 .slot-row>strong{white-space:nowrap;font-size:14px}
 .slot-extras{margin:8px 0 0 48px}
 .quantity{display:flex!important;align-items:center}

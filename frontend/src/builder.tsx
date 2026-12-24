@@ -1,6 +1,6 @@
 import { useEffect,useState } from 'react'
 import { Link,useNavigate,useParams } from 'react-router-dom'
-import { useMutation,useQuery } from '@tanstack/react-query'
+import { useMutation,useQuery,useQueryClient } from '@tanstack/react-query'
 import { Check,ChevronLeft,ChevronRight,Clipboard,FileDown,Plus,Printer,Save,Settings2,Sparkles,Trash2,WandSparkles } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
@@ -42,19 +42,22 @@ export function Builder(){
   const [upgradeCategory,setUpgradeCategory]=useState('gpu')
   const [upgradeBudget,setUpgradeBudget]=useState('5000000')
   const navigate=useNavigate()
+  const client=useQueryClient()
   const items=shared.data?.items??selected.map(x=>x.choice)
   const activeBudget=shared.data?.budget??(budget?Number(budget):null)
   const input={items,budget:activeBudget}
   const evaluation=useQuery({queryKey:['compatibility',JSON.stringify(input)],queryFn:()=>api<Report>('/compatibility',send('POST',input)),enabled:shareCode?Boolean(shared.data):items.length>0})
   const report=evaluation.data
+  // Nơi bán đã lưu có thể hết hàng. Khi lưu hoặc nâng cấp thì gửi nơi bán đang dùng để tính giá.
+  const refreshed={...input,items:items.map(item=>item.offer_id?{...item,offer_id:report?.items.find(p=>p.id===item.component_id)?.offer?.id}:item)}
   const groupCount=8
   const groupsFilled=report?groupCount-report.missing.length:new Set(selected
     .filter(entry=>entry.product.category!=='monitor')
     .map(entry=>entry.product.category==='hdd'?'ssd':entry.product.category)).size
   useEffect(()=>{if(!shareCode)localStorage.setItem('pcinsight-budget',budget)},[budget,shareCode])
-  const save=useMutation({mutationFn:()=>api<SavedBuild>('/builds',send('POST',{...input,name:name.trim()}),true),onSuccess:()=>toast('Đã lưu cấu hình vào tài khoản')})
+  const save=useMutation({mutationFn:()=>api<SavedBuild>('/builds',send('POST',{...refreshed,name:name.trim()}),true),onSuccess:()=>{client.invalidateQueries({queryKey:['/builds']});toast('Đã lưu cấu hình vào tài khoản')}})
   const upgrade=useMutation({mutationFn:()=>api<{choices:{component:Product;cost:number;after:Report;improvement_metric:string|null}[];message:string|null}>
-    ('/recommendations/upgrades',send('POST',{...input,category:upgradeCategory,upgrade_budget:Number(upgradeBudget)}))})
+    ('/recommendations/upgrades',send('POST',{...refreshed,category:upgradeCategory,upgrade_budget:Number(upgradeBudget)}))})
   const update=(id:number,change:Partial<Choice>)=>setSelected(selected.map(s=>s.product.id===id?{...s,choice:{...s.choice,...change}}:s))
   const copyCurrent=()=>{if(report){setSelected(selectedFrom(report.items));if(activeBudget!==null)localStorage.setItem('pcinsight-budget',String(activeBudget));navigate('/pc-builder');toast('Đã sao chép vào PC Builder')}}
   if(shared.isError)return <Failure error={shared.error}/>
@@ -73,14 +76,17 @@ export function Builder(){
           const current=report?.items.find(p=>p.category===category)
           if(shareCode&&!current)return null
           const item=items.find(p=>p.component_id===product?.id)
+          const gone=current?.active===false
+          const moved=item?.offer_id&&current&&item.offer_id!==current.offer?.id
           return <div key={category} className="slot">
             <div className="slot-row"><span className={'category-icon category-'+category}><CategoryIcon category={category}/></span><div className="slot-name"><span>{labels[category]}</span>
-              {product?<Link to={'/linh-kien/'+product.id}>{product.name}</Link>:<small>{category==='monitor'||category==='hdd'?'Tùy chọn':'Chưa chọn linh kiện'}</small>}</div>
-              {product&&<strong>{item?.owned?'Đã sở hữu':money(current?.price??product.min_price)}</strong>}
+              {gone?<strong>{product?.name}</strong>:product?<Link to={'/linh-kien/'+product.id}>{product.name}</Link>:<small>{category==='monitor'||category==='hdd'?'Tùy chọn':'Chưa chọn linh kiện'}</small>}
+              {gone?<small>Không còn trong danh mục.{!shareCode&&' Hãy thay linh kiện này trước khi lưu.'}</small>:moved?<small>Cửa hàng đã chọn không còn hàng, {current.offer?'đang dùng giá tại '+current.offer.retailer_label:'chưa có nơi bán khác'}.</small>:current?.offer&&<small>{current.offer.retailer_label}</small>}</div>
+              {product&&<strong>{item?.owned?'Đã sở hữu':money(gone?null:current?.price??product.min_price)}</strong>}
               {!shareCode&&<div className="slot-actions"><Button size="small" onClick={()=>setSelecting(selecting===category?'':category)}>{product?'Thay thế':<><Plus size={16}/> Thêm linh kiện</>}</Button>
                 {product&&<Button size="icon" variant="quiet" aria-label={'Xóa '+labels[category]} onClick={()=>setSelected(selected.filter(x=>x.product.category!==category))}><Trash2 size={17}/></Button>}</div>}
             </div>
-            {product&&current&&item&&!shareCode&&<div className="slot-extras">{!item.owned&&<Select aria-label={'Nhà bán lẻ cho '+labels[category]} value={item.offer_id??''} onChange={e=>update(product.id,{offer_id:e.target.value?Number(e.target.value):null})}>
+            {product&&current&&item&&!shareCode&&<div className="slot-extras">{!item.owned&&!gone&&<Select aria-label={'Nhà bán lẻ cho '+labels[category]} value={item.offer_id??''} onChange={e=>update(product.id,{offer_id:e.target.value?Number(e.target.value):null})}>
               <option value="">Giá khả dụng thấp nhất</option>{current.offers.filter(o=>o.price!==null&&o.stock!=='out').map(o=><option value={o.id} key={o.id}>{o.retailer_label} · {money(o.price)}</option>)}</Select>}
               <label className="check-label"><input type="checkbox" checked={item.owned??false} onChange={e=>update(product.id,{owned:e.target.checked,offer_id:null})}/> Đã sở hữu</label>
               {['ram','ssd','hdd'].includes(category)&&<label className="quantity">Số lượng<input type="number" min={1} max={8} aria-label={'Số lượng '+labels[category]} value={item.quantity} onChange={e=>{const v=Number(e.target.value);if(v>=1&&v<=8)update(product.id,{quantity:v})}}/></label>}</div>}

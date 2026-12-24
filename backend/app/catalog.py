@@ -122,15 +122,16 @@ def search(session: Session, *, q: str = "", category: str | None = None, brand:
     return {"total":total,"page":page,"size":size,"items":[serialize(c,s,p,n or 0,d) for c,s,p,n,d in session.execute(query)]}
 
 
-def details(session: Session, component_id: int) -> dict:
+def details(session: Session, component_id: int, keep_inactive: bool = False) -> dict:
     component = session.get(Component,component_id)
-    if not component or not component.active:
+    if not component or not (component.active or keep_inactive):
         raise HTTPException(404,"Không tìm thấy linh kiện.")
     pairs = list(session.execute(select(Offer,Retailer.label).join(Retailer,Retailer.code == Offer.retailer).where(
         Offer.component_id == component_id).order_by(Offer.stock == "out",Offer.price.is_(None),Offer.price,Offer.id)))
     prices = [offer.price for offer,_ in pairs if offer.price and offer.stock != "out"]
     base = serialize(component,session.get(ComponentSpec,component_id),min(prices,default=None),
                      len({offer.retailer for offer,_ in pairs}))
+    base["active"] = component.active
     base["offers"] = [offer_data(offer,label) for offer,label in pairs]
     base["average_price"] = round(sum(prices)/len(prices)) if prices else None
     base["maximum_price"] = max(prices, default=None)

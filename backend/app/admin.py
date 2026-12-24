@@ -12,8 +12,8 @@ from sqlalchemy import delete,func,select,update
 from pipeline.normalization import CATEGORIES,SOURCES
 from .auth import Admin, Db, public
 from .database import MODE, ROOT
-from .models import (Alert, AuditLog, Build, ChatMessage, Component, ComponentSpec, DailyPrice, MatchCandidate, ModelVersion,
-                     Offer, PipelineRun, PipelineStep, PriceHistory, QualityLog, RawRecord, Retailer, Setting, TrainingRun, User)
+from .models import (Alert, AuditLog, Build, BuildItem, ChatMessage, Component, ComponentSpec, DailyPrice, MatchCandidate, ModelVersion,
+                     Offer, PipelineRun, PipelineStep, PriceHistory, QualityLog, RawRecord, Retailer, Setting, TrainingRun, User, Watch)
 from .catalog import summary
 
 router=APIRouter(prefix="/admin",tags=["Quản trị"])
@@ -320,6 +320,9 @@ def matching_decision(match_id:int,body:MatchDecision,admin:Admin,db:Db) -> dict
             aggregate(db,synthetic)
         if not db.scalar(select(func.count()).select_from(Offer).where(Offer.component_id==before.id)):
             before.active=False
+            for model in (Alert,Watch,BuildItem):
+                db.execute(update(model).where(model.component_id==before.id).values(component_id=after.id).prefix_with("IGNORE"),
+                           execution_options={"synchronize_session":False})
     row.status="approved" if body.approved else "rejected"
     log(db,admin,"review_match",candidate_id=match_id,approved=body.approved)
     db.commit()
