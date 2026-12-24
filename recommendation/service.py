@@ -301,9 +301,9 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
         elif builds and points<=max(build["score"] for build in builds):
             explanation = "Phương án linh kiện khác; điểm hiệu năng không cao hơn phương án trước."
         else:
-            explanation = {"Tối ưu chi phí":"Hiệu năng tốt nhất trong khoảng 60% ngân sách, phần còn lại để dành nâng cấp.",
-                           "Cân bằng":"Hiệu năng tốt nhất trong khoảng 80% ngân sách.",
-                           "Ưu tiên hiệu năng":"Hiệu năng tốt nhất trong toàn bộ ngân sách."}[title]
+            explanation = {"Tối ưu chi phí":"Ưu tiên hiệu năng và linh kiện có thông số rõ ràng trong khoảng 60% ngân sách, phần còn lại để dành nâng cấp.",
+                           "Cân bằng":"Ưu tiên hiệu năng và linh kiện có thông số rõ ràng trong khoảng 80% ngân sách.",
+                           "Ưu tiên hiệu năng":"Ưu tiên hiệu năng và linh kiện có thông số rõ ràng trong toàn bộ ngân sách."}[title]
         builds.append({"title":title,"score":points,
                        "score_label":"Điểm ước lượng theo bảng hiệu năng tham chiếu của CPU, GPU, dung lượng RAM và ổ lưu trữ",
                        "explanation":explanation,**result})

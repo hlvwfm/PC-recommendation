@@ -125,8 +125,8 @@ SHOP=[
 HDD=(17,"hdd","HDD 1TB",{"capacity_gb":1000,"interface":"sata"},1_000_000)
 DOUBTFUL_IDS={3,6}
 TITLES={"Tối ưu chi phí":0.6,"Cân bằng":0.8,"Ưu tiên hiệu năng":1.0}
-NORMAL={"Tối ưu chi phí":"Hiệu năng tốt nhất trong khoảng 60% ngân sách, phần còn lại để dành nâng cấp.",
-        "Cân bằng":"Hiệu năng tốt nhất trong khoảng 80% ngân sách.","Ưu tiên hiệu năng":"Hiệu năng tốt nhất trong toàn bộ ngân sách."}
+NORMAL={"Tối ưu chi phí":"Ưu tiên hiệu năng và linh kiện có thông số rõ ràng trong khoảng 60% ngân sách, phần còn lại để dành nâng cấp.",
+        "Cân bằng":"Ưu tiên hiệu năng và linh kiện có thông số rõ ràng trong khoảng 80% ngân sách.","Ưu tiên hiệu năng":"Ưu tiên hiệu năng và linh kiện có thông số rõ ràng trong toàn bộ ngân sách."}
 OTHER="Phương án linh kiện khác; điểm hiệu năng không cao hơn phương án trước."
 
 
@@ -202,7 +202,7 @@ def test_build_sentences(sessions):
     assert texts(60_000_000)==[NORMAL["Tối ưu chi phí"],OTHER,OTHER]
     first,*rest=recommend(sessions,11_500_000)
     assert first["total"]>0.6*11_500_000 and first["explanation"]=="Cấu hình rẻ nhất đáp ứng yêu cầu; ngân sách chưa đủ để giữ ở mức 60%."
-    assert rest and not any("đáp ứng yêu cầu" in x["explanation"] or "tốt nhất" in x["explanation"] and x["score"]<=first["score"] for x in rest)
+    assert rest and not any("đáp ứng yêu cầu" in x["explanation"] or x["explanation"] in NORMAL.values() and x["score"]<=first["score"] for x in rest)
 
 
 def test_equal_score_is_not_called_the_best(sessions):
