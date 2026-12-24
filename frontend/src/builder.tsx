@@ -123,7 +123,7 @@ export function Builder(){
   </>
 }
 
-const choicesSchema=z.object({budget:z.coerce.number().int().min(1000000,'Ngân sách tối thiểu 1.000.000 ₫').max(2000000000),use_case:z.string().min(1),brand:z.string().max(80),minimum_ram_gb:z.coerce.number().int().min(0).max(256),minimum_vram_gb:z.coerce.number().int().min(0).max(48),require_wifi:z.boolean(),require_bluetooth:z.boolean(),resolution:z.enum(['','1080p','1440p','4K']),case_size:z.enum(['','sff','mini','mid','full']),prefer_low_power:z.boolean()})
+const choicesSchema=z.object({budget:z.coerce.number().int().min(1000000,'Ngân sách tối thiểu 1.000.000 ₫').max(2000000000),use_case:z.string().min(1),brand:z.string().max(80),minimum_ram_gb:z.coerce.number().int().min(0).max(256),minimum_vram_gb:z.coerce.number().int().min(0).max(48),require_wifi:z.boolean(),require_bluetooth:z.boolean(),resolution:z.enum(['','1080p','1440p','4K']),case_size:z.enum(['','mini','mid','full']),prefer_low_power:z.boolean()})
 type SuggestionValues=z.output<typeof choicesSchema>
 const stepLabels=['Nhu cầu','Ngân sách','Thông số']
 export function Recommend(){
@@ -154,7 +154,7 @@ export function Recommend(){
           <label>VRAM tối thiểu (GB)<input type="number" min={0} max={48} {...form.register('minimum_vram_gb',{valueAsNumber:true})}/></label>
           <label>Thương hiệu ưu tiên<input placeholder="Ví dụ ASUS" {...form.register('brand')}/></label>
           <label>Độ phân giải mục tiêu<Select {...form.register('resolution')}><option value="">Chưa chọn</option><option>1080p</option><option>1440p</option><option>4K</option></Select></label>
-          <label>Kích cỡ vỏ máy<Select {...form.register('case_size')}><option value="">Tất cả kích cỡ</option><option value="sff">SFF</option><option value="mini">Mini Tower</option><option value="mid">Mid Tower</option><option value="full">Full Tower</option></Select></label>
+          <label>Kích cỡ vỏ máy<Select {...form.register('case_size')}><option value="">Tất cả kích cỡ</option><option value="mini">Mini Tower</option><option value="mid">Mid Tower</option><option value="full">Full Tower</option></Select></label>
           <label className="check-label"><input type="checkbox" {...form.register('require_wifi')}/> Cần bo mạch có Wi-Fi</label>
           <label className="check-label"><input type="checkbox" {...form.register('require_bluetooth')}/> Cần bo mạch có Bluetooth</label>
           <label className="check-label"><input type="checkbox" {...form.register('prefer_low_power')}/> Ưu tiên công suất thấp</label>

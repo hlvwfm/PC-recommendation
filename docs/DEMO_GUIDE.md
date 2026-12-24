@@ -1,15 +1,24 @@
 # Kịch bản trình diễn
 
-## Trình diễn thu thập giá live
+Kịch bản này dùng cơ sở dữ liệu của đồ án ở chế độ live, với giá ghi nhận ngày 21/12/2026. Bản cài mới từ GitHub có giá khác, nên các số có thể khác.
 
-1. Mở trang chủ và cuộn đến **Giá vừa ghi nhận**. Mỗi dòng có giá đã đọc và liên kết đến trang sản phẩm GearVN. [Trang chủ](http://127.0.0.1:5173/)
-2. Đăng nhập bằng tài khoản quản trị local rồi mở batch `c013cbc5`. Batch hoàn tất lúc 17:40 ngày 02/12/2026 với 6 URL đã gửi và 6 lượt ghi giá. [Chi tiết batch](http://127.0.0.1:5173/quan-tri?batch=c013cbc5551c41a396419c71a49e04f7)
-3. Để trình diễn một lượt mới, chọn **GearVN** và bấm **Chạy batch**. Trang quản trị tự cập nhật trạng thái. Sau khi batch hoàn tất, trang chủ tự cập nhật bảng giá trong vòng 15 giây.
+## Tính năng chính
 
-## Trình diễn tính năng PC Insight AI
+1. **Trang chủ.** Mở [trang chủ](http://127.0.0.1:5173/) và xem các giá vừa ghi nhận, ngày ghi nhận và liên kết đến cửa hàng. Biểu đồ có đoạn dữ liệu do bên thứ ba cung cấp và được ghi nhãn chưa kiểm chứng.
+2. **Danh mục.** Tìm "card đồ họa rtx 4060", mở một sản phẩm và xem giá theo từng cửa hàng. Trang CPU, GPU, RAM và SSD có giá ước lượng đặt cạnh giá bán, kèm sai số thường gặp.
+3. **Gợi ý cấu hình.** Chọn Gaming AAA và ngân sách 20 triệu. Kết quả gồm ba phương án, mỗi phương án có trạng thái tương thích, ngày ghi nhận giá và các mục cần kiểm tra.
+4. **Cảnh báo socket.** Trong PC Builder, thêm CPU Intel Core Ultra 5 225 và bo mạch "Mainboard Gigabyte H610M H V2 DDR4". Website báo socket LGA1851 khác LGA1700.
+5. **Nâng cấp.** Thêm một cấu hình vào PC Builder, chọn nhóm cần nâng cấp và nhập ngân sách.
+6. **Tài khoản.** Đăng nhập, lưu cấu hình, mở lại từ trang tài khoản và tạo liên kết chia sẻ.
 
-1. Tìm GPU trong danh mục và xem giá theo nhà bán lẻ. Chế độ demo có thêm dữ liệu lịch sử mô phỏng để trình diễn dự báo.
-2. Mở **Dự báo giá linh kiện** để kiểm tra số ngày quan sát. Khi chuỗi đủ dài, so sánh các kỳ 7, 14 và 30 ngày. Mở tab quản trị mô hình để xem MAE và dữ liệu đánh giá.
-3. Nhập 20 triệu và Gaming AAA để nhận phương án. Thêm Core Ultra 5 225 và GIGABYTE H610M-H V2 vào Builder để minh họa cảnh báo socket. Lưu hoặc xuất cấu hình.
-4. Khi đã cấu hình OpenAI, hỏi cách lắp cấu hình 25 triệu để học AI, lập trình và chơi game. Kiểm tra giá và cảnh báo tương thích từ card kết quả.
-5. Đưa một cấu hình hiện có vào Builder, chọn một nhóm cần nâng cấp và nhập ngân sách. Mở phương án phù hợp để so sánh.
+## Trang quản trị
+
+1. Đăng nhập bằng `ADMIN_EMAIL` và `ADMIN_PASSWORD` trong `.env`, rồi mở **Quản trị**.
+2. Tab **Dữ liệu & batch** có các lần thu thập ngày 21/12/2026. Bấm một ID để xem số trang đã đọc và lỗi.
+3. Tab **Mô hình** có các phiên bản, sai số và biểu đồ.
+4. Nút **Chạy batch** đang mờ vì cả năm cửa hàng đều tắt. Không cần chạy khi trình diễn. Muốn chạy, xem [Đăng ký nguồn dữ liệu](DATA_SOURCE_REGISTER.md) rồi bật một cửa hàng trong **Thiết lập**.
+
+## Những phần chưa trình diễn được
+
+- **Dự báo giá:** cần 65 ngày liên tục cho mỗi sản phẩm. Dữ liệu hiện có tối đa 62 ngày và phần lớn là của bên thứ ba, nên website ẩn liên kết đến trang dự báo.
+- **Trợ lý AI:** đang tắt. Trang trợ lý ghi "Trợ lý AI chưa được cấu hình".

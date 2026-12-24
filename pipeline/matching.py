@@ -1,4 +1,4 @@
-"""Đề xuất đối chiếu sản phẩm trùng cho quản trị viên, không tự gộp khi không chắc chắn."""
+"""Tạo khóa để tự động gộp sản phẩm trùng. Trường hợp không chắc chắn thì đề xuất cho quản trị viên."""
 import re
 from collections import defaultdict
 from difflib import SequenceMatcher

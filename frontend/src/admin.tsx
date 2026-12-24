@@ -77,6 +77,7 @@ function Dashboard(){
       <Select aria-label="Nguồn chạy batch" value={selectedSource} onChange={e=>setSource(e.target.value)}><option value="all">{live?'Tất cả nguồn đang bật':'Tất cả nguồn'}</option>{runSources.map(r=><option key={r.code} value={r.code}>{r.label}</option>)}</Select>
       <Button variant="primary" disabled={modify.isPending||!settings.data||!runSources.length||pipeline.data?.some(r=>inProgress(r.status))}
         onClick={()=>modify.mutate({path:'/admin/pipelines',data:{source:selectedSource}})}><Play size={16}/> Chạy batch</Button></div></div>
+      {live&&!runSources.length&&<p className="muted">Chưa bật nguồn nào. Vào Thiết lập để bật.</p>}
       {selected.data&&<div className="admin-details live-run-detail">
         <div className="panel-heading"><h3>Chi tiết batch {selected.data.id.slice(0,8)}</h3><Pill tone={selected.data.status==='success'?'green':selected.data.status==='failed'?'red':'amber'}>{stateLabels[selected.data.status]}</Pill></div>
         <p>{modeLabels[selected.data.mode]||selected.data.mode} · {number(selected.data.snapshots)} lượt ghi giá · {dateTimeLabel(selected.data.ended_at||selected.data.started_at)}</p>

@@ -16,7 +16,7 @@ Cần Python 3.11, Node.js và MySQL 8 đang chạy. Từ thư mục dự án, c
 - [Hướng dẫn cài đặt](docs/INSTALLATION_GUIDE.md) và [kịch bản demo](docs/DEMO_GUIDE.md)
 - [Báo cáo kiểm thử](docs/TEST_REPORT.md)
 
-Dữ liệu nhập từ repository gốc. Các biểu đồ mô phỏng trong chế độ demo có nhãn riêng. Tài khoản quản trị local được tạo trong tệp .env ở lần đầu chạy setup. OpenAI chạy khi đã cấu hình khóa và tên mô hình ở backend.
+Bản cài mới từ repository này nhập giá lưu trong các tệp CSV, ghi nhận từ 17 đến 23/04/2026, không phải giá mới nhất dùng trong đồ án. Biểu đồ lịch sử ở chế độ demo là dữ liệu mô phỏng và có nhãn riêng. Phần ước lượng giá và liên kết đến trang dự báo chỉ xuất hiện sau khi chạy .\train_models.bat. Tài khoản quản trị local được tạo trong tệp .env ở lần đầu chạy setup. OpenAI chạy khi đã cấu hình khóa và tên mô hình ở backend.
 
 Dùng .\stop.bat để dừng dự án. Lệnh .\run_pipeline.bat --mode demo chạy batch thủ công, .\train_models.bat huấn luyện các mô hình và .\run_tests.bat thực hiện kiểm thử.
 
@@ -59,6 +59,8 @@ D:\DACSM\
 │   └── figures/             # Evaluation charts, heatmaps, residual plots, and dashboards
 │
 └── nội dung bài làm/        # Final project report (.pdf), presentation slides, and documentation
+```
+
 🚀 Các Tính năng & Pipeline Chính
 Thu thập & Kỹ thuật Dữ liệu (Data Engineering):
 
