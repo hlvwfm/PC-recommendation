@@ -23,6 +23,7 @@ USES = ("Văn phòng","Học tập","Lập trình","Gaming eSports","Gaming AAA"
 # Mỗi thông số cần cho quy tắc tương thích đáng 3 triệu đồng. Trên 60 cấu hình thử, điểm hiệu năng giảm trung bình 0,9%,
 # nhiều nhất 4,5%, nhỏ hơn sai số của bảng tham chiếu, còn số cấu hình được xác nhận đủ tăng từ 7 lên 39.
 EVIDENCE_W = 3000
+SOLVE_SECONDS = 1.5
 
 
 class Choice(BaseModel):
@@ -275,7 +276,7 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
         cap = model.NewBoolVar(title)
         model.Add(price <= int(share*request.budget)).OnlyEnforceIf(cap)
         solver = cp_model.CpSolver()
-        solver.parameters.max_time_in_seconds = 1.5
+        solver.parameters.max_time_in_seconds = SOLVE_SECONDS
         solver.parameters.num_search_workers = 1
         model.ClearAssumptions()
         model.AddAssumptions([cap])

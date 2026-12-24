@@ -12,6 +12,6 @@
 | Ánh xạ gần giống | Gợi ý theo model, SKU, tên và thuộc tính rồi chờ quản trị viên. Ngày 25/12/2026 có 53 gợi ý đang chờ. |
 | Trang sản phẩm không còn | Xóa giá hiện tại và ghi hết hàng, giữ lịch sử giá. Lỗi mạng thì giữ nguyên giá. |
 
-Lần nhập CSV gần nhất (25/12/2026) đọc 13.819 dòng, 12.812 dòng hợp lệ và 1.007 dòng bị loại, chủ yếu là phụ kiện, máy bộ hoặc dòng thiếu định danh.
+Lần nhập CSV gần nhất (25/12/2026) đọc 13.819 dòng, 12.812 dòng hợp lệ và 1.007 dòng bị loại, gồm phụ kiện, máy bộ, nhóm chưa hỗ trợ và vài dòng thiếu định danh.
 
 Trang quản trị hiển thị số đã đọc, hợp lệ, lỗi, bản ghi mới, bản ghi cập nhật và ảnh chụp giá theo batch. Dữ liệu được lọc cho lựa chọn cấu hình có nguồn và thuộc tính đủ để xác minh các ràng buộc cốt lõi.

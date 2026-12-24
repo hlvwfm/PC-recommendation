@@ -1,0 +1,43 @@
+{
+ "processes": 1,
+ "main_60_builds": {
+  "requests": 20,
+  "requests_without_build": 0,
+  "builds": 60,
+  "dropped_by_final_check": 0,
+  "status": {
+   "unknown": 23,
+   "compatible": 37
+  },
+  "over_budget": 0,
+  "under_powered": 0,
+  "below_margin": 0,
+  "doubtful_pair": 0,
+  "false_share": 0,
+  "oldest_price": "2026-12-21 00:26:09",
+  "checks_per_build": {
+   "compatible": 15.85,
+   "warning": 0.63,
+   "unknown": 0.52
+  },
+  "unknown_rules": {
+   "gpu_power": 9,
+   "psu_length": 8,
+   "cooler_height": 6,
+   "board_case": 2,
+   "gpu_length": 2,
+   "bios": 2,
+   "storage_ssd": 1,
+   "psu_case": 1
+  },
+  "budget_used_pct": {
+   "Tối ưu chi phí": 57.1,
+   "Cân bằng": 74.1,
+   "Ưu tiên hiệu năng": 89.1
+  },
+  "different_cpu": 11,
+  "different_gpu": 17,
+  "seconds_median": 2.46,
+  "seconds_max": 3.53
+ }
+}

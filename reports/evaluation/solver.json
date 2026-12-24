@@ -1,0 +1,259 @@
+{
+ "optimal": "20/20",
+ "cpsat_seconds": [
+  0.15,
+  0.38
+ ],
+ "greedy": {
+  "found": "16/20",
+  "equal": 1,
+  "mean_gap_pct": -8.55,
+  "worst_gap_pct": -28.78
+ },
+ "random": {
+  "mean_gap_pct": -24.64,
+  "worst_gap_pct": -100.0
+ },
+ "requests": [
+  {
+   "budget": 15,
+   "use": "Văn phòng",
+   "status": "OPTIMAL",
+   "cpsat": 134.0,
+   "cpsat_seconds": 0.18,
+   "greedy": 98,
+   "greedy_gap_pct": -26.87,
+   "random_mean": 107.6,
+   "random_gap_pct": -19.7,
+   "random_worst_gap_pct": -26.87
+  },
+  {
+   "budget": 15,
+   "use": "Gaming eSports",
+   "status": "OPTIMAL",
+   "cpsat": 230.0,
+   "cpsat_seconds": 0.29,
+   "greedy": 194,
+   "greedy_gap_pct": -15.65,
+   "random_mean": 167.9,
+   "random_gap_pct": -27.0,
+   "random_worst_gap_pct": -36.09
+  },
+  {
+   "budget": 15,
+   "use": "Gaming AAA",
+   "status": "OPTIMAL",
+   "cpsat": 223.0,
+   "cpsat_seconds": 0.21,
+   "greedy": 215,
+   "greedy_gap_pct": -3.59,
+   "random_mean": 112.6,
+   "random_gap_pct": -49.51,
+   "random_worst_gap_pct": -100.0
+  },
+  {
+   "budget": 15,
+   "use": "AI và Machine Learning",
+   "status": "OPTIMAL",
+   "cpsat": 201.0,
+   "cpsat_seconds": 0.3,
+   "greedy": 195,
+   "greedy_gap_pct": -2.99,
+   "random_mean": 79.2,
+   "random_gap_pct": -60.6,
+   "random_worst_gap_pct": -100.0
+  },
+  {
+   "budget": 20,
+   "use": "Văn phòng",
+   "status": "OPTIMAL",
+   "cpsat": 139.0,
+   "cpsat_seconds": 0.2,
+   "greedy": 99,
+   "greedy_gap_pct": -28.78,
+   "random_mean": 120.1,
+   "random_gap_pct": -13.6,
+   "random_worst_gap_pct": -17.27
+  },
+  {
+   "budget": 20,
+   "use": "Gaming eSports",
+   "status": "OPTIMAL",
+   "cpsat": 267.0,
+   "cpsat_seconds": 0.35,
+   "greedy": 247,
+   "greedy_gap_pct": -7.49,
+   "random_mean": 193.0,
+   "random_gap_pct": -27.72,
+   "random_worst_gap_pct": -37.08
+  },
+  {
+   "budget": 20,
+   "use": "Gaming AAA",
+   "status": "OPTIMAL",
+   "cpsat": 274.0,
+   "cpsat_seconds": 0.28,
+   "greedy": 265,
+   "greedy_gap_pct": -3.28,
+   "random_mean": 175.0,
+   "random_gap_pct": -36.13,
+   "random_worst_gap_pct": -39.05
+  },
+  {
+   "budget": 20,
+   "use": "AI và Machine Learning",
+   "status": "OPTIMAL",
+   "cpsat": 261.0,
+   "cpsat_seconds": 0.21,
+   "greedy": null,
+   "greedy_gap_pct": null,
+   "random_mean": 143.2,
+   "random_gap_pct": -45.13,
+   "random_worst_gap_pct": -55.17
+  },
+  {
+   "budget": 30,
+   "use": "Văn phòng",
+   "status": "OPTIMAL",
+   "cpsat": 141.0,
+   "cpsat_seconds": 0.16,
+   "greedy": 125,
+   "greedy_gap_pct": -11.35,
+   "random_mean": 134.0,
+   "random_gap_pct": -4.96,
+   "random_worst_gap_pct": -9.93
+  },
+  {
+   "budget": 30,
+   "use": "Gaming eSports",
+   "status": "OPTIMAL",
+   "cpsat": 321.0,
+   "cpsat_seconds": 0.19,
+   "greedy": 313,
+   "greedy_gap_pct": -2.49,
+   "random_mean": 251.7,
+   "random_gap_pct": -21.59,
+   "random_worst_gap_pct": -28.66
+  },
+  {
+   "budget": 30,
+   "use": "Gaming AAA",
+   "status": "OPTIMAL",
+   "cpsat": 343.0,
+   "cpsat_seconds": 0.26,
+   "greedy": null,
+   "greedy_gap_pct": null,
+   "random_mean": 249.9,
+   "random_gap_pct": -27.14,
+   "random_worst_gap_pct": -39.65
+  },
+  {
+   "budget": 30,
+   "use": "AI và Machine Learning",
+   "status": "OPTIMAL",
+   "cpsat": 319.0,
+   "cpsat_seconds": 0.29,
+   "greedy": 310,
+   "greedy_gap_pct": -2.82,
+   "random_mean": 237.4,
+   "random_gap_pct": -25.58,
+   "random_worst_gap_pct": -44.83
+  },
+  {
+   "budget": 40,
+   "use": "Văn phòng",
+   "status": "OPTIMAL",
+   "cpsat": 144.0,
+   "cpsat_seconds": 0.15,
+   "greedy": 127,
+   "greedy_gap_pct": -11.81,
+   "random_mean": 136.9,
+   "random_gap_pct": -4.93,
+   "random_worst_gap_pct": -5.56
+  },
+  {
+   "budget": 40,
+   "use": "Gaming eSports",
+   "status": "OPTIMAL",
+   "cpsat": 366.0,
+   "cpsat_seconds": 0.23,
+   "greedy": 366,
+   "greedy_gap_pct": 0.0,
+   "random_mean": 283.0,
+   "random_gap_pct": -22.68,
+   "random_worst_gap_pct": -29.78
+  },
+  {
+   "budget": 40,
+   "use": "Gaming AAA",
+   "status": "OPTIMAL",
+   "cpsat": 400.0,
+   "cpsat_seconds": 0.27,
+   "greedy": 366,
+   "greedy_gap_pct": -8.5,
+   "random_mean": 309.0,
+   "random_gap_pct": -22.75,
+   "random_worst_gap_pct": -34.25
+  },
+  {
+   "budget": 40,
+   "use": "AI và Machine Learning",
+   "status": "OPTIMAL",
+   "cpsat": 370.0,
+   "cpsat_seconds": 0.28,
+   "greedy": 351,
+   "greedy_gap_pct": -5.14,
+   "random_mean": 284.3,
+   "random_gap_pct": -23.16,
+   "random_worst_gap_pct": -36.49
+  },
+  {
+   "budget": 60,
+   "use": "Văn phòng",
+   "status": "OPTIMAL",
+   "cpsat": 148.0,
+   "cpsat_seconds": 0.16,
+   "greedy": 141,
+   "greedy_gap_pct": -4.73,
+   "random_mean": 139.2,
+   "random_gap_pct": -5.95,
+   "random_worst_gap_pct": -8.11
+  },
+  {
+   "budget": 60,
+   "use": "Gaming eSports",
+   "status": "OPTIMAL",
+   "cpsat": 394.0,
+   "cpsat_seconds": 0.22,
+   "greedy": 389,
+   "greedy_gap_pct": -1.27,
+   "random_mean": 330.5,
+   "random_gap_pct": -16.12,
+   "random_worst_gap_pct": -25.63
+  },
+  {
+   "budget": 60,
+   "use": "Gaming AAA",
+   "status": "OPTIMAL",
+   "cpsat": 442.0,
+   "cpsat_seconds": 0.38,
+   "greedy": null,
+   "greedy_gap_pct": null,
+   "random_mean": 367.9,
+   "random_gap_pct": -16.76,
+   "random_worst_gap_pct": -21.04
+  },
+  {
+   "budget": 60,
+   "use": "AI và Machine Learning",
+   "status": "OPTIMAL",
+   "cpsat": 467.0,
+   "cpsat_seconds": 0.35,
+   "greedy": null,
+   "greedy_gap_pct": null,
+   "random_mean": 364.9,
+   "random_gap_pct": -21.86,
+   "random_worst_gap_pct": -28.91
+  }
+ ]
+}
