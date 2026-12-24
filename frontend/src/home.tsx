@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { params,useGet } from './api'
 import { Button } from './components/ui/button'
 import { ProductSearch } from './search'
-import { CategoryIcon,Chart,dateLabel,dateTimeLabel,Empty,Failure,labels,Loading,money,number,Pill,ProductIcon,SectionTitle,Select,useWorkspace } from './ui'
+import { CategoryIcon,Chart,dateLabel,dateTimeLabel,Empty,Failure,FewPoints,labels,Loading,money,number,Pill,ProductIcon,SectionTitle,Select,useWorkspace } from './ui'
 import type { Category,PriceSeries,SearchResult,Summary } from './types'
 
 const marketGroups=['gpu','cpu','ram','ssd']
@@ -31,7 +31,7 @@ function MarketStrip({data}:{data:Summary}){
   </section>
 }
 
-type LiveBatch={batch:{id:string;status:string;ended_at:string;snapshots:number}|null;items:{
+type LiveBatch={items:{
   component_id:number;name:string;retailer:string;url:string;price:number;observed_at:string
 }[]}
 
@@ -39,12 +39,10 @@ function LiveObservations(){
   const result=useGet<LiveBatch>('/analytics/live-batch',true,false,()=>15000)
   if(result.isError)return <Failure error={result.error}/>
   if(!result.data)return <Loading/>
-  const {batch,items}=result.data
+  const {items}=result.data
   return <Reveal className="editor-section live-section">
-    <SectionTitle title="Giá vừa ghi nhận" action={batch&&<Pill tone={batch.status==='partial'?'amber':'green'}>
-      {batch.status==='partial'?'Batch hoàn tất một phần':'Batch live thành công'}
-    </Pill>}>{batch?number(batch.snapshots)+' lượt ghi giá · '+dateTimeLabel(batch.ended_at):'Kết quả sẽ xuất hiện sau batch live đầu tiên.'}</SectionTitle>
-    {batch&&<div className="panel live-price-list">
+    <SectionTitle title="Giá vừa ghi nhận">{items.length?'Ghi nhận gần nhất: '+dateTimeLabel(items[0].observed_at):'Kết quả sẽ xuất hiện sau batch live đầu tiên.'}</SectionTitle>
+    {items.length>0&&<div className="panel live-price-list">
       {items.map(item=><div key={item.url+item.observed_at} className="live-price-row">
         <span className="category-icon"><Tag size={18} aria-hidden="true"/></span>
         <Link className="live-price-title" to={'/linh-kien/'+item.component_id}>{item.name}</Link>
@@ -85,10 +83,11 @@ function MarketDesk({live}:{live:boolean}){
         </div>
         {last!==undefined&&<div className="market-reading"><strong>{money(last)}</strong>{change!==null&&<>
           <Pill tone={Math.abs(change)<.05?'neutral':change<0?'green':'red'}>{changeLabel}</Pill><span>so với {dateLabel(points[0].date)}</span>
-        </>}{live&&points.length===1&&<span>Mới có một ngày quan sát trong kỳ</span>}</div>}
+        </>}</div>}
         <div className="market-chart">
           {trend.isError?<Failure error={trend.error}/>:trend.data?<Chart key={category+'/'+days} points={points} label="Giá danh mục trung bình"/>:<Loading/>}
         </div>
+        <FewPoints points={points}/>
       </section>
       <section className="panel deal-panel" aria-labelledby="home-deals">
         <div className="market-panel-heading"><div><h3 id="home-deals">Card đồ họa giảm giá</h3><p>So với giá niêm yết đã ghi nhận</p></div><TrendingDown size={22} aria-hidden="true"/></div>

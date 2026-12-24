@@ -279,6 +279,7 @@
   .hero-search .button { padding-inline: 7px; }
   .suggestions a { padding: 9px 7px; gap: 5px; }
   .suggestions strong { font-size: .7rem; }
+  .suggestions strong,.picker-results strong { max-width: 105px; white-space: normal; text-align: right; }
   .market-strip { margin-top: 12px; }
   .strip-stat { padding: 8px 7px; min-height: 70px; gap: 0; align-items: start; }
   .strip-stat svg { display: none; }

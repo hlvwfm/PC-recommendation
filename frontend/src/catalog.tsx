@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, GitCompareArrows, LayoutGrid, List, Plus, Se
 import { params, useDebounced, useGet } from './api'
 import { Button } from './components/ui/button'
 import type { Product, Retailer, SearchResult, Summary } from './types'
-import { CategoryIcon, Empty, Failure, labels, money, number, ProductIcon, Select, stockLabels, useWorkspace } from './ui'
+import { CategoryIcon, Empty, Failure, labels, money, number, priceLabel, ProductIcon, Select, stockLabels, useWorkspace } from './ui'
 
 const categories = [
   ['cpu', 'CPU'], ['gpu', 'Card đồ họa'], ['mainboard', 'Bo mạch chủ'], ['ram', 'RAM'],
@@ -172,7 +172,7 @@ function CatalogCard({ item, compared, onCompare, onAdd }: {
     <div className="catalog-card-footer">
       <div className="catalog-card-price">
         {item.min_price !== null && <span className="catalog-price-caption">Giá thấp nhất</span>}
-        <div className="catalog-price-line"><strong>{money(item.min_price)}</strong>
+        <div className="catalog-price-line"><strong>{priceLabel(item)}</strong>
           {discount && <span className="catalog-discount" title="So với giá niêm yết đã ghi nhận">−{discount}%</span>}
         </div>
         {item.retailer_count > 0 && <span className="catalog-card-stores"><Store size={14} aria-hidden="true" /> {number(item.retailer_count)} cửa hàng có giá</span>}

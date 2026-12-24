@@ -3,7 +3,7 @@ import { Activity,Archive,Box,Check,ChevronDown,CircuitBoard,Cpu,Fan,Gpu,HardDri
 import { Link } from 'react-router-dom'
 import { AnimatePresence,motion,useReducedMotion } from 'motion/react'
 import { Area,CartesianGrid,ComposedChart,Line,ResponsiveContainer,Tooltip,XAxis,YAxis } from 'recharts'
-import type { BuildItem,Choice,Point,Prediction,Product,Rule,Tokens } from './types'
+import type { BuildItem,Choice,Offer,Point,Prediction,Product,Rule,Tokens } from './types'
 import { api,readSession,saveSession,send } from './api'
 import { Button } from './components/ui/button'
 
@@ -15,6 +15,7 @@ export const stockLabels={in:'Còn hàng',out:'Hết hàng',unknown:'Chưa rõ t
 export const specLabels:Record<string,string>={performance:'Hiệu năng cao hơn',socket:'Socket',ddr:'Chuẩn RAM',cores:'Số nhân CPU',tdp_w:'Công suất ghi nhận (W)',igpu:'Đồ họa tích hợp',vram_gb:'VRAM (GB)',length_mm:'Chiều dài (mm)',power_connectors:'Đầu cấp nguồn',chipset:'Chipset',form_factor:'Kích thước',ram_slots:'Khe RAM',max_ram_gb:'RAM tối đa (GB)',m2_slots:'Khe M.2',sata_ports:'Cổng SATA',wifi:'Wi-Fi',capacity_gb:'Dung lượng (GB)',modules:'Số thanh RAM',wattage:'Công suất (W)',efficiency:'Hiệu suất',supported_form_factors:'Bo mạch hỗ trợ',gpu_max_mm:'Giới hạn GPU (mm)',cooler_max_mm:'Giới hạn tản nhiệt (mm)',radiator_support:'Radiator hỗ trợ',sockets:'Socket hỗ trợ',height_mm:'Chiều cao (mm)',radiator_mm:'Radiator (mm)',type:'Loại',interface:'Giao tiếp',refresh_hz:'Tần số quét (Hz)',resolution:'Độ phân giải',panel:'Tấm nền',gpu_connectors:'Đầu cấp nguồn GPU',psu_max_mm:'Giới hạn bộ nguồn (mm)',psu_forms:'Kiểu nguồn hỗ trợ'}
 export const number=(n:number)=>new Intl.NumberFormat('vi-VN').format(n)
 export const money=(n:number|null|undefined)=>n===undefined||n===null?'Chưa có giá':number(n)+' ₫'
+export const priceLabel=(p:Product&{offers?:Offer[]})=>p.min_price!==null?money(p.min_price):!p.offers?'Hết hàng hoặc chưa có giá':p.offers.some(o=>o.price!==null)?'Tạm hết hàng':'Chưa có giá'
 export const dateLabel=(v:string|null|undefined)=>v?new Date(v.slice(0,10)+'T00:00:00').toLocaleDateString('vi-VN'):'Chưa có dữ liệu'
 export const dateTimeLabel=(v:string|null|undefined)=>v&&v.length>=19?dateLabel(v)+' · '+v.slice(11,19):dateLabel(v)
 export const valueLabel=(v:string|number|boolean|string[]|undefined)=>v===undefined?'—':Array.isArray(v)?v.join(', '):typeof v==='boolean'?(v?'Có':'Không'):String(v)
@@ -66,11 +67,12 @@ export function ProductCard({item}:{item:Product}){
     <div className="product-top"><ProductIcon product={item}/>{item.discount_pct!==null&&item.discount_pct>0&&<Pill tone="green">−{item.discount_pct}%</Pill>}</div>
     <div className="product-brand">{item.brand||labels[item.category]}</div>
     <Link className="product-title" to={'/linh-kien/'+item.id}>{item.name}</Link>
-    <div className="product-bottom"><div><strong>{money(item.min_price)}</strong><small>{item.retailer_count?item.retailer_count+' cửa hàng có giá': 'Đang cập nhật giá'}</small></div>
+    <div className="product-bottom"><div><strong>{priceLabel(item)}</strong>{item.retailer_count>0&&<small>{item.retailer_count} cửa hàng có giá</small>}</div>
       <Button size="icon" title="Thêm vào cấu hình" aria-label={'Thêm '+item.name+' vào cấu hình'} onClick={()=>put(item)}><Plus size={17}/></Button></div>
     <button className="text-button" aria-pressed={compared.some(p=>p.id===item.id)} onClick={()=>toggle(item)}>{compared.some(p=>p.id===item.id)?'Bỏ so sánh':'So sánh linh kiện'}</button>
   </article>
 }
+export function FewPoints({points}:{points:Point[]}){return points.length>0&&points.length<=2?<p className="muted">Mới có {points.length} mốc ghi nhận: {points.map(p=>dateLabel(p.date)).join(', ')}.</p>:null}
 export function Chart({points,forecast=[],label='Giá quan sát'}:{points:Point[];forecast?:Prediction[];label?:string}){
   const reduce=useReducedMotion()
   const fillId=useId()

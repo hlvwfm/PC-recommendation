@@ -4,7 +4,7 @@ import { useMutation,useQueryClient } from '@tanstack/react-query'
 import { Bell, ChevronRight, ExternalLink, GitCompareArrows, Plus, Store, TrendingDown, TrendingUp } from 'lucide-react'
 import { api,params,send,useDebounced,useGet } from './api'
 import { Button } from './components/ui/button'
-import { CategoryIcon,Chart,dateLabel,Empty,Failure,labels,Loading,money,number,PageTitle,Pill,ProductCard,ProductIcon,SearchField,SectionTitle,Select,specLabels,stockLabels,useWorkspace,valueLabel } from './ui'
+import { CategoryIcon,Chart,dateLabel,Empty,Failure,FewPoints,labels,Loading,money,number,PageTitle,Pill,priceLabel,ProductCard,ProductIcon,SearchField,SectionTitle,Select,specLabels,stockLabels,useWorkspace,valueLabel } from './ui'
 import type { Alert,Detail,Forecast,PriceSeries,Product,SearchResult,Summary } from './types'
 
 function Period({value,onChange}:{value:number;onChange:(days:number)=>void}){
@@ -17,7 +17,7 @@ export function ProductPicker({category,onPick,placeholder}:{category:string;onP
   const result=useGet<SearchResult>('/components?'+params({category,q:search,size:8,sort:search.trim()?'featured':'price_asc'}))
   return <div className="picker"><SearchField value={q} onChange={setQ} placeholder={placeholder||'Tìm tên linh kiện…'}/>
     {result.isError?<Failure error={result.error}/>:result.data?<div className="picker-results">
-      {result.data.items.length?result.data.items.map(p=><button key={p.id} onClick={()=>onPick(p)}><CategoryIcon category={p.category} size={19}/><span>{p.name}</span><strong>{money(p.min_price)}</strong><Plus size={17}/></button>):<Empty title="Chưa có kết quả."/>}
+      {result.data.items.length?result.data.items.map(p=><button key={p.id} onClick={()=>onPick(p)}><CategoryIcon category={p.category} size={19}/><span>{p.name}</span><strong>{priceLabel(p)}</strong><Plus size={17}/></button>):<Empty title="Chưa có kết quả."/>}
     </div>:<Loading/>}
   </div>
 }
@@ -77,7 +77,7 @@ export function ProductPage(){
         {watch.isError&&<Failure error={watch.error}/>}
       </div>
       <aside className="product-market-summary" aria-label="Tóm tắt giá">
-        <h2>Giá thấp nhất</h2><strong className="product-market-price">{money(p.min_price)}</strong>
+        <h2>Giá thấp nhất</h2><strong className="product-market-price">{priceLabel(p)}</strong>
         {p.retailer_count>0&&<a href="#gia-cua-hang" className="product-store-count"><Store size={16} aria-hidden="true"/> Xem {number(p.retailer_count)} cửa hàng có giá</a>}
         {priceObserved&&<p className="product-price-observed">Ghi nhận ngày <time dateTime={priceObserved}>{dateLabel(priceObserved)}</time></p>}
         {priceStats.some(([,value])=>value!=null)&&<dl>{priceStats.map(([label,value])=>value!=null&&<div key={label}><dt>{label}</dt><dd>{money(value)}</dd></div>)}</dl>}
@@ -120,7 +120,7 @@ export function PricingPage(){
     <section className="panel price-panel"><div className="panel-heading"><div><h2>Xu hướng giá thị trường</h2>{query.data?.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}</div><Period value={days} onChange={setDays}/></div>
       <div className="history-select"><Select aria-label="Danh mục thị trường" value={category} onChange={e=>setCategory(e.target.value)}><option value="">Tất cả danh mục</option>{Object.entries(labels).map(([k,v])=><option value={k} key={k}>{v}</option>)}</Select></div>
       <p className="muted">Giá trung bình của cùng một nhóm sản phẩm. Khi trong kỳ có ít ngày ghi nhận, biểu đồ bắt đầu từ lần ghi nhận gần nhất trước đó.</p>
-      {query.isError?<Failure error={query.error}/>:query.data?<Chart points={query.data.points}/>:<Loading/>}</section>
+      {query.isError?<Failure error={query.error}/>:query.data?<><Chart points={query.data.points}/><FewPoints points={query.data.points}/></>:<Loading/>}</section>
     <div className="split-layout content-section">{(['falling','rising'] as const).map(kind=><section className="panel price-panel" key={kind}>
       <h2 className="icon-heading">{kind==='rising'?<TrendingUp size={21}/>:<TrendingDown size={21}/>} {kind==='rising'?'Giá tăng trong kỳ':'Giá giảm trong kỳ'}</h2>
       {changes.data?.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}

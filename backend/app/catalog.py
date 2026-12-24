@@ -40,18 +40,14 @@ def offer_data(offer: Offer, label: str) -> dict:
 
 
 def latest_live_batch(session: Session) -> dict:
-    """Trả giá thực đã ghi theo batch, tách khỏi snapshot lưu trữ và dữ liệu demo."""
-    run=session.scalar(select(PipelineRun).where(PipelineRun.mode=="live",PipelineRun.snapshots>0,
-        PipelineRun.status.in_(("success","partial"))).order_by(PipelineRun.ended_at.desc(),PipelineRun.id.desc()).limit(1))
-    if not run:
-        return {"batch":None,"items":[]}
+    """Các giá thực ghi gần nhất từ mọi batch live đã xong, tách khỏi snapshot lưu trữ và dữ liệu demo."""
     query=select(PriceHistory.price,PriceHistory.observed_at,Component.id,Component.name,Component.category,
                  Retailer.label,Offer.url).join(Offer,Offer.id==PriceHistory.offer_id).join(
                      Component,Component.id==PriceHistory.component_id).join(Retailer,Retailer.code==Offer.retailer
-                 ).where(PriceHistory.batch_id==run.id,PriceHistory.is_synthetic.is_(False),Component.active.is_(True)
+                 ).join(PipelineRun,PipelineRun.id==PriceHistory.batch_id).where(
+                     PipelineRun.mode=="live",PipelineRun.status.in_(("success","partial")),PriceHistory.is_synthetic.is_(False),Component.active.is_(True)
                  ).order_by(PriceHistory.observed_at.desc(),PriceHistory.id.desc()).limit(12)
-    return {"batch":{"id":run.id,"status":run.status,"ended_at":run.ended_at,"snapshots":run.snapshots},
-        "items":[{"price":price,"observed_at":at,"component_id":cid,"name":name,"category":category,
+    return {"items":[{"price":price,"observed_at":at,"component_id":cid,"name":name,"category":category,
                   "retailer":label,"url":url} for price,at,cid,name,category,label,url in session.execute(query)]}
 
 
@@ -130,7 +126,7 @@ def details(session: Session, component_id: int, keep_inactive: bool = False) ->
         Offer.component_id == component_id).order_by(Offer.stock == "out",Offer.price.is_(None),Offer.price,Offer.id)))
     prices = [offer.price for offer,_ in pairs if offer.price and offer.stock != "out"]
     base = serialize(component,session.get(ComponentSpec,component_id),min(prices,default=None),
-                     len({offer.retailer for offer,_ in pairs}))
+                     len({offer.retailer for offer,_ in pairs if offer.price and offer.stock != "out"}))
     base["active"] = component.active
     base["offers"] = [offer_data(offer,label) for offer,label in pairs]
     base["average_price"] = round(sum(prices)/len(prices)) if prices else None

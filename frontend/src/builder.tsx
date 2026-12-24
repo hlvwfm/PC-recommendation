@@ -7,8 +7,8 @@ import { z } from 'zod'
 import { api,send,useGet } from './api'
 import { Button } from './components/ui/button'
 import { ProductPicker } from './market'
-import { CategoryIcon,downloadCsv,Empty,Failure,labels,Loading,money,PageTitle,Pill,ProductIcon,Select,selectedFrom,specLabels,Status,useWorkspace,valueLabel } from './ui'
-import type { Choice,Product,Proposed,Report,SavedBuild } from './types'
+import { CategoryIcon,dateLabel,downloadCsv,Empty,Failure,labels,Loading,money,PageTitle,Pill,priceLabel,ProductIcon,Select,selectedFrom,specLabels,Status,useWorkspace,valueLabel } from './ui'
+import type { BuildItem,Choice,Product,Proposed,Report,SavedBuild } from './types'
 
 const fields=['cpu','mainboard','gpu','ram','ssd','hdd','psu','case','cooler','monitor']
 const useCases=['Văn phòng','Học tập','Lập trình','Gaming eSports','Gaming AAA','Thiết kế đồ họa','Dựng phim','Render 3D','AI và Machine Learning','Streaming','Workstation']
@@ -19,12 +19,17 @@ export function Compatibility({data}:{data:Report}){
   </div>
 }
 
+function PriceDate({items}:{items:BuildItem[]}){
+  const oldest=items.flatMap(p=>p.offer?.observed_at?[p.offer.observed_at]:[]).sort()[0]
+  return oldest?<small className="muted">Giá ghi nhận từ {dateLabel(oldest)}</small>:null
+}
+
 export function ProposedCards({builds,budget}:{builds:Proposed[];budget?:number}){
   const navigate=useNavigate()
   const {setSelected,toast}=useWorkspace()
   return <div className="proposal-grid">{builds.map(build=><article key={build.title} className="panel proposal">
-    <div className="tag-row"><Pill tone="violet">{build.title}</Pill><Status status={build.status}/></div>
-    <h2>{money(build.total)}</h2><p>{build.explanation}</p>
+    <div className="tag-row"><Pill tone="violet">{build.title}</Pill><Status status={build.status}/>{build.checks.some(r=>r.status==='warning')&&<Pill tone="amber">Có lưu ý</Pill>}</div>
+    <h2>{money(build.total)}</h2><PriceDate items={build.items}/><p>{build.explanation}</p>
     <dl className="specs-list">{build.items.map(p=><div key={p.id}><dt>{labels[p.category]}</dt><dd><Link to={'/linh-kien/'+p.id}>{p.name}</Link><small>{p.owned?'Đã sở hữu':money(p.price)+' · '+(p.offer?.retailer_label||'Chưa có cửa hàng')}</small></dd></div>)}</dl>
     <div className="build-kpis"><div><small>Còn lại</small><strong>{money(build.remaining)}</strong></div><div><small>Điểm ước lượng</small><strong title={build.score_label}>{build.score}</strong></div></div>
     <details><summary>Xem điều kiện tương thích</summary><Compatibility data={build}/></details>
@@ -82,7 +87,7 @@ export function Builder(){
             <div className="slot-row"><span className={'category-icon category-'+category}><CategoryIcon category={category}/></span><div className="slot-name"><span>{labels[category]}</span>
               {gone?<strong>{product?.name}</strong>:product?<Link to={'/linh-kien/'+product.id}>{product.name}</Link>:<small>{category==='monitor'||category==='hdd'?'Tùy chọn':'Chưa chọn linh kiện'}</small>}
               {gone?<small>Không còn trong danh mục.{!shareCode&&' Hãy thay linh kiện này trước khi lưu.'}</small>:moved?<small>Cửa hàng đã chọn không còn hàng, {current.offer?'đang dùng giá tại '+current.offer.retailer_label:'chưa có nơi bán khác'}.</small>:current?.offer&&<small>{current.offer.retailer_label}</small>}</div>
-              {product&&<strong>{item?.owned?'Đã sở hữu':money(gone?null:current?.price??product.min_price)}</strong>}
+              {product&&<strong>{item?.owned?'Đã sở hữu':current?.price!=null?money(current.price):gone?money(null):priceLabel(product)}</strong>}
               {!shareCode&&<div className="slot-actions"><Button size="small" onClick={()=>setSelecting(selecting===category?'':category)}>{product?'Thay thế':<><Plus size={16}/> Thêm linh kiện</>}</Button>
                 {product&&<Button size="icon" variant="quiet" aria-label={'Xóa '+labels[category]} onClick={()=>setSelected(selected.filter(x=>x.product.category!==category))}><Trash2 size={17}/></Button>}</div>}
             </div>
@@ -97,7 +102,7 @@ export function Builder(){
       <aside className="panel build-summary"><h2>Tóm tắt cấu hình</h2>
         {shareCode?<p>Ngân sách {money(activeBudget)}</p>:<label>Ngân sách (₫)<input type="number" min={0} max={2000000000} value={budget} onChange={e=>setBudget(e.target.value)}/></label>}
         {evaluation.isError?<Failure error={evaluation.error}/>:evaluation.isFetching&&!report?<Loading/>:report?<>
-          <div className="total-block"><span>{report.known_total?'Tổng giá':'Tổng phần giá đã biết'}</span><strong>{money(report.total)}</strong><small>{report.remaining===null?'Chưa tính được phần còn lại':report.remaining<0?'Vượt '+money(-report.remaining):'Còn lại '+money(report.remaining)}</small></div>
+          <div className="total-block"><span>{report.known_total?'Tổng giá':'Tổng phần giá đã biết'}</span><strong>{money(report.total)}</strong><small>{report.remaining===null?'Chưa tính được phần còn lại':report.remaining<0?'Vượt '+money(-report.remaining):'Còn lại '+money(report.remaining)}</small><PriceDate items={report.items}/></div>
           {report.estimated_psu_w!==null&&<p className="muted">Mức nguồn dự kiến tối thiểu {report.estimated_psu_w} W.</p>}
           <Compatibility data={report}/>
           <div className="action-row export"><Button size="small" onClick={()=>downloadCsv('cau-hinh-pc.csv',[['Linh kiện','Số lượng','Nhà bán lẻ','Đơn giá'],...report.items.map(p=>[p.name,p.quantity,p.offer?.retailer_label||'',p.price])])}><FileDown size={17}/> CSV</Button><Button size="small" onClick={()=>window.print()}><Printer size={17}/> In / lưu PDF</Button></div>
@@ -143,7 +148,7 @@ export function Recommend(){
       <ol className="steps">{stepLabels.map((label,i)=><li key={label} className={step===i?'current':''} aria-current={step===i?'step':undefined}><span>{step>i?<Check size={15}/>:i+1}</span>{label}</li>)}</ol>
       <form className="stack" onSubmit={submit}>
         <div hidden={step!==0}><label>Mục đích sử dụng<Select {...form.register('use_case')}>{useCases.map(x=><option key={x}>{x}</option>)}</Select></label></div>
-        <div hidden={step!==1}><label>Ngân sách (₫)<input type="number" min={1000000} step={100000} {...form.register('budget',{valueAsNumber:true})}/></label></div>
+        <div hidden={step!==1}><label>Ngân sách (₫)<input type="number" min={1000000} step={100000} {...form.register('budget',{valueAsNumber:true})}/></label><p className="muted">Mọi cấu hình đều gồm card đồ họa rời, kể cả nhu cầu văn phòng, nên cần từ khoảng 6 triệu đồng. Nhu cầu nặng cần nhiều hơn.</p></div>
         <div hidden={step!==2} className="wizard-fields"><label>RAM tối thiểu (GB)<input type="number" min={0} max={256} {...form.register('minimum_ram_gb',{valueAsNumber:true})}/></label>
           <label>VRAM tối thiểu (GB)<input type="number" min={0} max={48} {...form.register('minimum_vram_gb',{valueAsNumber:true})}/></label>
           <label>Thương hiệu ưu tiên<input placeholder="Ví dụ ASUS" {...form.register('brand')}/></label>
@@ -171,7 +176,7 @@ export function Compare(){
   return <>
     <PageTitle title="So sánh linh kiện" action={<Button asChild><Link to="/linh-kien">Thêm từ danh mục</Link></Button>}>Đối chiếu 2 đến 4 linh kiện cùng nhóm theo giá và thông số.</PageTitle>
     {!compared.length?<Empty title="Chưa chọn linh kiện để so sánh."/>:<div className="table-wrap panel"><table><thead><tr><th>Tiêu chí</th>{products.map(p=><th key={p.id}><ProductIcon product={p}/><Link to={'/linh-kien/'+p.id}>{p.name}</Link> <Button size="icon" variant="quiet" aria-label={'Bỏ '+p.name} onClick={()=>toggle(p)}><Trash2 size={16}/></Button></th>)}</tr></thead>
-      <tbody><tr><th>Giá thấp nhất</th>{products.map(p=><td key={p.id}><strong>{money(p.min_price)}</strong></td>)}</tr>{[...new Set(products.flatMap(p=>Object.keys(p.specs)))].map(k=><tr key={k}><th>{specLabels[k]||k}</th>{products.map(p=><td key={p.id}>{valueLabel(p.specs[k])}</td>)}</tr>)}</tbody></table></div>}
+      <tbody><tr><th>Giá thấp nhất</th>{products.map(p=><td key={p.id}><strong>{priceLabel(p)}</strong></td>)}</tr>{[...new Set(products.flatMap(p=>Object.keys(p.specs)))].map(k=><tr key={k}><th>{specLabels[k]||k}</th>{products.map(p=><td key={p.id}>{valueLabel(p.specs[k])}</td>)}</tr>)}</tbody></table></div>}
     {comparison.isError&&<Failure error={comparison.error}/>}
   </>
 }

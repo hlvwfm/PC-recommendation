@@ -4,7 +4,7 @@ import { Search,X } from 'lucide-react'
 import { params,useDebounced,useGet } from './api'
 import { Button } from './components/ui/button'
 import type { SearchResult } from './types'
-import { CategoryIcon,money } from './ui'
+import { CategoryIcon,priceLabel } from './ui'
 
 export function ProductSearch({inDialog=false,onNavigate}:{inDialog?:boolean;onNavigate?:()=>void}){
   const [value,setValue]=useState('')
@@ -41,7 +41,7 @@ export function ProductSearch({inDialog=false,onNavigate}:{inDialog?:boolean;onN
     <Button type="submit" variant="secondary" size="small">Tìm kiếm</Button>
     {items.length>0&&<div id={listId} className="suggestions" aria-label="Linh kiện gợi ý">
       {items.map((product,index)=><Link key={product.id} className={index===cursor?'highlighted':''} to={'/linh-kien/'+product.id} onClick={()=>{close();onNavigate?.()}}>
-        <CategoryIcon category={product.category} size={17}/><span>{product.name}</span><strong>{money(product.min_price)}</strong>
+        <CategoryIcon category={product.category} size={17}/><span>{product.name}</span><strong>{priceLabel(product)}</strong>
       </Link>)}
     </div>}
     {inDialog&&value.trim().length>=2&&q===value.trim()&&result.isSuccess&&!items.length&&<p className="search-empty" role="status">Không tìm thấy linh kiện phù hợp.</p>}
