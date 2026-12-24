@@ -428,7 +428,7 @@ def spec_fields(category: str, name: str, row: dict, url: str) -> dict:
     # Tên ghi tổng số nhân. Ô thông số có khi chỉ ghi số nhân hiệu năng cao.
     cores = int(core_title[1]) if core_title else number(core_field)
     interface_text = field("interface", "Chuẩn giao tiếp", "Giao tiếp", "form_factor") + " " + name
-    interface = "nvme" if re.search(r"\bNVMe\b|\bPCIe\b",interface_text,re.I) else "sata" if re.search(r"\bSATA\b",interface_text,re.I) else None
+    interface = "nvme" if re.search(r"\bNVMe\b|\bPCIe\b",interface_text,re.I) else "sata" if re.search(r"\bSATA(?:3|III)?\b",interface_text,re.I) else None
     # Tên ghi '2x16GB' hoặc '16GBx2'.
     kits = (re.findall(r"\b([1248])\s*[x×*]\s*(\d+)\s*GB", name, re.I)
             or [(count, size) for size, count in re.findall(r"\b(\d+)\s*GB\s*[x×*]\s*([1248])\b", name, re.I)])

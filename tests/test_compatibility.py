@@ -47,6 +47,7 @@ def test_optimizer_does_not_treat_accessories_as_components():
         ("Cáp chuyển VGA to VGA 1.5m", "gpu", {}),
         ("PC GIẢ LẬP XEON E5-2686 V4/X99/512GB SSD/GTX 1070Ti", "gpu", {"vram_gb":512}),
         ("Box di động SSD M.2 PCIe NVMe 10Gbps Orico", "ssd", {"capacity_gb":8192}),
+        ("Ổ cứng SSD GLOWAT 128GB mSATA", "ssd", {"capacity_gb":128}),
         ("Nguồn Golden Field Dragon 400W - Demo", "psu", {"wattage":400}),
         ("Phụ Kiện Dây Cable Sleeving 8 Pin VGA Rainbow", "gpu", {}),
         ("Bộ dựng VGA Jonsbo Vertical GPU Holder A50 WHITE (PCI 5.0 175mm)", "gpu", {}),
@@ -236,3 +237,8 @@ def test_other_cpu_and_chipset_pairs_keep_their_result():
                             ("CPU Intel Core i5-11400F","H510","compatible"),("CPU Intel Core i5-10400F","H410","compatible"),
                             ("CPU AMD Ryzen 5 2600","B450","compatible"),("CPU Intel Core i5-8400","B360","compatible")):
         assert bios(cpu,chip)["status"]==status,(cpu,chip)
+
+
+def test_sata3_is_read_as_sata_but_msata_is_not():
+    read=lambda name:spec_fields("ssd",name,{},"")["specs"].get("interface")
+    assert [read(f"Ổ cứng SSD AGI 256GB {x}") for x in ("2.5 inch SATA3","SATA III","SATAIII","SATA 3","M.2 NVMe SATA3","mSATA")]==["sata","sata","sata","sata","nvme",None]

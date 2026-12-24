@@ -110,7 +110,8 @@ def suitable(item: dict) -> bool:
     if category == "gpu":
         return bool(2<=specs.get("vram_gb",0)<=192 and re.search(r"\b(?:rtx|gtx|radeon|arc|rx|quadro|geforce|firepro)(?=\b|\d)",title))
     if category == "ssd":
-        return bool(specs.get("capacity_gb",0)>=120 and re.search(r"\b(ssd|nvme)\b",title))
+        # Ổ mSATA cần khe riêng, bo mạch máy bàn trong danh mục không có.
+        return bool(specs.get("capacity_gb",0)>=120 and re.search(r"\b(ssd|nvme)\b",title) and "msata" not in title)
     if category == "case":
         return named=="case" or bool(specs.get("supported_form_factors"))
     if category == "cooler":
