@@ -190,7 +190,7 @@ def chipset(board: dict) -> str | None:
 def doubtful_pair(cpu: dict, board: dict) -> bool:
     """Cặp CPU và chipset phải xem danh sách CPU của đúng mẫu bo mạch, nên không tự đề xuất."""
     name, chip = cpu.get("name",""), chipset(board)
-    # Ryzen 3 3200G và 5 3400G dùng Zen+: ASUS có ghi hỗ trợ trên A520 và B550, hãng khác thì không.
+    # Ryzen 3 3200G và 5 3400G dùng Zen+: ASUS có ghi hỗ trợ trên A520 và B550, hãng khác có thể không.
     return cpu_family(name) in DOUBTFUL.get(chip,()) or chip in {"A520","B550"} and bool(re.search(r"\b3[24]00ge?\b",plain(name)))
 
 

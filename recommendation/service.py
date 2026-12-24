@@ -280,7 +280,7 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
         model.ClearAssumptions()
         cheapest = status not in (cp_model.FEASIBLE,cp_model.OPTIMAL)
         if cheapest:
-            model.Maximize(-price-power_preference)
+            model.Maximize(-price)  # câu giải thích nói "rẻ nhất", nên không trộn thêm công suất
             status = solver.Solve(model)
         if status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):
             continue
