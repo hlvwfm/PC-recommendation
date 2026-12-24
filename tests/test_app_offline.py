@@ -27,6 +27,7 @@ from pipeline.run_batch import link_products, store_rows
 from recommendation import service
 from recommendation.compatibility import REQUIRED, cooling_rule, evaluate, evidence
 from recommendation.power import cpu_watts, gpu_watts
+from scripts import bootstrap
 
 
 @pytest.fixture
@@ -387,6 +388,20 @@ def test_admin_page_follows_the_assistant_switch(api,sign_in,monkeypatch):
     for value in ("true","false"):
         monkeypatch.setenv("OPENAI_ENABLED",value)
         assert api.get("admin/settings").json()["ai_configured"] is api.get("chat/status").json()["configured"] is (value=="true")
+
+
+def test_short_admin_password_stops_setup(sessions,monkeypatch):
+    monkeypatch.setattr(bootstrap,"SessionLocal",sessions)
+    def seed(email,password):
+        monkeypatch.setenv("ADMIN_EMAIL",email)
+        monkeypatch.setenv("ADMIN_PASSWORD",password)
+        bootstrap.seed_admin()
+        with sessions() as db:
+            return [user.email for user in db.query(User)]
+    assert seed("","")==[]
+    with pytest.raises(RuntimeError,match="ADMIN_PASSWORD.*12"):
+        seed("admin@x.vn","a"*11)
+    assert seed("admin@x.vn","a"*12)==seed("admin@x.vn","ngắn")==["admin@x.vn"]
 
 
 def test_every_admin_route_needs_an_admin(api,sign_in):

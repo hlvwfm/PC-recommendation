@@ -35,10 +35,12 @@ def seed_admin() -> None:
         db.merge(Role(code="user",label="Người dùng"))
         for key,label in rules.items():
             db.merge(CompatibilityRule(key=key,label=label,unknown_behavior="unknown"))
-    if email and len(password)>=12:
+    if email:
         with SessionLocal.begin() as db:
             user=db.scalar(select(User).where(User.email==email))
             if user is None:
+                if len(password)<12:
+                    raise RuntimeError("ADMIN_PASSWORD trong .env phải có ít nhất 12 ký tự.")
                 db.add(User(email=email,name="Quản trị PC Insight",role="admin",password_hash=hasher.hash(password)))
             elif user.role!="admin":
                 raise RuntimeError("Email quản trị đã tồn tại với vai trò người dùng. Chọn một email quản trị khác.")
