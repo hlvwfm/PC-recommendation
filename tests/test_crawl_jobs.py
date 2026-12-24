@@ -1,3 +1,4 @@
+import random
 from contextlib import nullcontext
 from datetime import datetime
 from types import SimpleNamespace
@@ -7,18 +8,19 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from backend.app.models import Offer, PipelineRun, PipelineStep, PriceHistory, Retailer, TrainingRun
-from pipeline import extract, refresh_all, worker
+from backend.app.models import Component, Offer, PipelineRun, PipelineStep, PriceHistory, Retailer, TrainingRun
+from pipeline import extract, refresh_all, run_batch, worker
 
 
 @pytest.fixture
 def sessions(monkeypatch):
     engine=create_engine("sqlite://")
-    for model in (Offer,PipelineRun,PipelineStep,PriceHistory,Retailer,TrainingRun):
+    for model in (Component,Offer,PipelineRun,PipelineStep,PriceHistory,Retailer,TrainingRun):
         model.__table__.create(engine)
     maker=sessionmaker(engine,expire_on_commit=False)
     monkeypatch.setattr(refresh_all,"SessionLocal",maker)
     monkeypatch.setattr(worker,"SessionLocal",maker)
+    monkeypatch.setattr(run_batch,"SessionLocal",maker)
     return maker
 
 
@@ -99,3 +101,36 @@ def test_cleared_price_keeps_its_history(sessions,monkeypatch):
     with sessions() as db:
         assert [(x.price,x.stock) for x in db.query(Offer).order_by(Offer.id)]==[(None,"out"),(100,"in")]
         assert db.query(PriceHistory).one().price==100
+
+
+def small_crawl(sessions,monkeypatch,gone,failures):
+    """Chạy batch live với hai trang không đọc được giá. Trả giá và tình trạng của hai trang sau đó."""
+    monkeypatch.setattr(run_batch,"engine",SimpleNamespace(connect=lambda:nullcontext(Lock(True))))
+    monkeypatch.setattr(run_batch,"store_rows",lambda *_:None)
+    monkeypatch.setattr(run_batch,"extract_live",lambda *_:([],{"selected":2,"attempted":2,"extracted":0,"failures":failures,"gone":gone}))
+    with sessions.begin() as db:
+        db.add(Retailer(code="hacom",label="HACOM",website="",enabled=True))
+        db.add_all([Component(id=i,match_key=str(i),category="ssd",name=f"SSD {i}") for i in (1,2)])
+        db.add_all([Offer(id=i,component_id=i,retailer="hacom",url=f"https://hacom.vn/{i}",url_key=str(i),price=100,stock="in") for i in (1,2)])
+    run_batch.run_batch("hacom","live")
+    with sessions() as db:
+        return [(x.price,x.stock) for x in db.query(Offer).order_by(Offer.id)]
+
+
+def test_small_crawl_clears_removed_pages(sessions,monkeypatch):
+    assert small_crawl(sessions,monkeypatch,["https://hacom.vn/1"],{"http_404":1,"network_error":1})==[(None,"out"),(100,"in")]
+
+
+def test_small_crawl_keeps_prices_on_network_errors(sessions,monkeypatch):
+    assert small_crawl(sessions,monkeypatch,[],{"network_error":2})==[(100,"in"),(100,"in")]
+
+
+def test_small_crawl_does_not_repeat_the_same_pages(sessions,monkeypatch):
+    monkeypatch.setenv("LIVE_BATCH_LIMIT","10")
+    random.seed(1)
+    with sessions.begin() as db:
+        db.add_all([Component(id=i,match_key=str(i),category="ssd",name=f"SSD {i}") for i in range(30)])
+        db.add_all([Offer(id=i,component_id=i,retailer="hacom",url=f"https://hacom.vn/{i}",url_key=str(i),price=100,stock="in") for i in range(30)])
+    with sessions() as db:
+        chosen=[[url for url,_ in run_batch.live_products(db,"hacom")] for _ in range(20)]
+    assert all(len(set(urls))==10 for urls in chosen) and len({url for urls in chosen for url in urls})==30

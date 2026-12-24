@@ -39,13 +39,18 @@ def queue(source: str, mode: str) -> str:
 
 def live_products(session, source: str) -> list[tuple[str, str]]:
     limit=max(1,min(50,int(os.getenv("LIVE_BATCH_LIMIT","20"))))
-    checked=select(func.max(PriceHistory.observed_at)).join(PipelineRun,PipelineRun.id==PriceHistory.batch_id).where(
-        PriceHistory.offer_id==Offer.id, PriceHistory.is_synthetic.is_(False), PipelineRun.mode=="live"
-    ).correlate(Offer).scalar_subquery()
     query=select(Offer.url,Component.category).join(Component,Component.id==Offer.component_id).where(
-        Offer.retailer==source,Component.active.is_(True),Offer.price.is_not(None)
-    ).order_by(checked.is_not(None),checked.asc(),Offer.stock=="out",Offer.observed_at.desc(),Offer.id)
-    return list(session.execute(query.limit(limit)).tuples())
+        Offer.retailer==source,Component.active.is_(True),Offer.price.is_not(None))
+    rows=list(session.execute(query).tuples())
+    # Chọn ngẫu nhiên để các trang luôn lỗi không chiếm hết lượt.
+    return random.sample(rows,min(limit,len(rows)))
+
+
+def clear_removed(session, source: str, urls: list[str]) -> None:
+    """Trang đã gỡ: giữ lịch sử giá, bỏ giá hiện tại."""
+    if urls:
+        session.execute(update(Offer).where(Offer.retailer==source,Offer.url.in_(urls)).values(
+            price=None,list_price=None,stock="out",observed_at=now()))
 
 
 def snapshot(batch_id: str, source: str, pairs: list[tuple[dict, dict]]) -> Path:
@@ -348,6 +353,8 @@ def run_batch(source: str = "all", mode: str = MODE, batch_id: str | None = None
                 session.merge(PipelineStep(batch_id=batch_id,step="extract",status="partial" if source_errors else "success",
                                            duration_ms=extraction_ms,metadata_json={"sources":list(extracted),"live_results":live_results}))
                 started=perf_counter()
+                for code, details in live_results.items():
+                    clear_removed(session, code, details.get("gone", []))
                 store_rows(session, run, extracted)
                 if mode == "demo":
                     seed_demo(session, run)

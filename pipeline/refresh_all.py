@@ -12,13 +12,13 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from sqlalchemy import or_, select, text, update
+from sqlalchemy import or_, select, text
 
 from backend.app.database import ROOT, SessionLocal, engine
 from backend.app.models import Component, Offer, PipelineRun, PipelineStep, Retailer
 from .extract import extract_live
 from .normalization import SOURCES
-from .run_batch import now, store_rows
+from .run_batch import clear_removed, now, store_rows
 
 CHUNK = 100
 writing = threading.Lock()
@@ -54,10 +54,7 @@ def save(source: str, rows: list, details: dict, started: datetime) -> PipelineR
                                   records=0,valid=0,invalid=0,inserted=0,updated=0,snapshots=0)
                 db.add(run)
                 db.flush()
-                # Trang đã gỡ: giữ lịch sử giá, bỏ giá hiện tại.
-                if details["gone"]:
-                    db.execute(update(Offer).where(Offer.retailer==source,Offer.url.in_(details["gone"])).values(
-                        price=None,list_price=None,stock="out",observed_at=now()))
+                clear_removed(db,source,details["gone"])
                 store_rows(db,run,{source:rows})
                 run.status = "success" if details["extracted"]+len(details["gone"])==details["selected"] else "partial"
                 run.ended_at = now()
