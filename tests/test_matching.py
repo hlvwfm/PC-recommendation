@@ -1,6 +1,7 @@
 from pipeline.matching import product_keys, same_product
 from pipeline.normalization import spec_fields
 from pipeline.run_batch import grouped_specs
+from recommendation.power import gpu_chip
 
 
 def same(category,left,right,specs={"ddr":"DDR5"}):
@@ -52,3 +53,14 @@ def test_ram_kit_capacity_is_the_whole_kit():
     capacity=lambda name:spec_fields("ram",name,{},"")["specs"]["capacity_gb"]
     assert capacity("RAM desktop Corsair DOMINATOR (2 x 16GB) DDR5 7200MHz")==32
     assert capacity("RAM G.Skill 64GB (2x32GB) DDR5")==64 and capacity("RAM Kingston 16GB DDR4")==16
+
+
+def test_trademark_signs_do_not_change_the_model():
+    assert all(gpu_chip(f"VGA GeForce RTX{sign} 5060 Ti 16GB")=="5060ti" for sign in ("","™","\u00ad","®"))
+    assert same("cpu","CPU AMD RYZEN™ 5 5500 (6 Core/12 Threads)","CPU AMD Ryzen 5 5500")
+
+
+def test_same_number_from_intel_and_amd_is_not_one_cpu():
+    assert not same("cpu","CPU Intel Core i5-7600","CPU AMD Ryzen 5 7600")
+    assert same("cpu","CPU AMD Ryzen 5 7600 (3.8 GHz Upto 5.1GHz / 38MB / 6 Cores, 12 Threads / 65W / Socket AM5)",
+                "CPU AMD Ryzen 5 7600 (6 nhân 12 luồng - Boost to 5.1 GHz - 32MB - AM5)")
