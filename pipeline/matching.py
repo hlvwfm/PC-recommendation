@@ -33,9 +33,9 @@ def product_keys(category:str,name:str,specs:dict) -> list[tuple]:
     if category=="cpu":
         if title_category(name)!="cpu" or ARTICLE.search(title):
             return []
-        models={next(filter(None,found)) for found in CPU_MODEL.findall(title)}
+        models={("amd" if ryzen else "intel",core or ultra or ryzen) for core,ultra,ryzen in CPU_MODEL.findall(title)}
         pack="tray" if re.search(r"\btray\b|khong box",title) else "mpk" if "mpk" in title else "box"
-        return [(category,models.pop(),pack)] if len(models)==1 else []
+        return [(category,*models.pop(),pack)] if len(models)==1 else []
     if category=="mainboard":
         words=re.sub(r"\([^)]*\)|\b(?:mainboard|motherboard|bo mach chu|pc|ddr[345])\b"," ",title)
         words=frozenset(re.findall(r"[a-z0-9]+",re.sub(r"(?<=\w)[-/.](?=\w)","",words)))

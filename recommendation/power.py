@@ -1,6 +1,8 @@
 """Công suất tham chiếu của card đồ họa, dùng khi nhà bán lẻ không ghi TDP."""
 import re
 
+from pipeline.normalization import fold
+
 # Công suất toàn card (W) theo chip. Lấy mức cao khi chip có nhiều phiên bản.
 GPU_WATTS = {
     "5090":575,"5080":360,"5070ti":300,"5070":250,"5060ti":180,"5060":150,"5050":130,
@@ -22,7 +24,7 @@ CHIP = re.compile(r"\b(?:rtx|gtx|gt|rx|arc)[\s-]*([ab]?\d{3,4})(?!\d)[\s-]*(ti[\
 
 def gpu_chip(name: str) -> str | None:
     """Tên chip có trong bảng, ví dụ '4070tisuper'."""
-    for number,suffix in CHIP.findall(name):
+    for number,suffix in CHIP.findall(fold(name)):
         number = number.lower()
         variant = number+re.sub(r"[\s-]","",suffix).lower()
         if variant in GPU_WATTS:
@@ -48,7 +50,7 @@ CPU_HIGH_W = ((r"threadripper",350),(r"\bi[79][\s-]*1[2-4]\d{3}k",253),(r"\bi[79
 
 def cpu_watts(item: dict) -> int:
     """Mức lớn hơn giữa TDP đã ghi nhận và bảng trên, vì cửa hàng có khi chỉ ghi công suất cơ bản."""
-    title = item.get("name","").casefold()
+    title = fold(item.get("name",""))
     known = next((watts for pattern,watts in CPU_HIGH_W if re.search(pattern,title)),0)
     return max(item["specs"].get("tdp_w") or 0,known) or CPU_DEFAULT_W
 

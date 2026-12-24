@@ -125,7 +125,7 @@ def unpriced(offers) -> bool:
 def extract_live(code: str, urls: list[tuple[str, str]]) -> tuple[list[tuple[dict, dict]], dict]:
     """Đọc JSON-LD khi robots.txt cho phép. URL lấy từ danh mục đã có."""
     origin = SOURCES[code][1]
-    output, failures, attempted, gone = [], Counter(), 0, []
+    output, failures, attempted, gone, missing = [], Counter(), 0, [], []
     with httpx.Client(headers=HEADERS, timeout=12, follow_redirects=False, trust_env=False) as client:
         robots_response=request_page(client,origin+"/robots.txt")
         if not robots_response.headers.get("Content-Type","").lower().startswith("text/plain"):
@@ -160,6 +160,8 @@ def extract_live(code: str, urls: list[tuple[str, str]]) -> tuple[list[tuple[dic
                     gone.append(url)
                     continue
                 failures[f"http_{status}"] += 1
+                if status in {301,308}:
+                    missing.append(url)
                 if status in {401,403,429}:
                     break
                 continue
@@ -172,6 +174,7 @@ def extract_live(code: str, urls: list[tuple[str, str]]) -> tuple[list[tuple[dic
                 fallback=microdata_offer(response.text)
                 if fallback is None:
                     failures["missing_product"] += 1
+                    missing.append(url)
                     continue
                 item={**(item or {}),"name":fallback[0],"offers":fallback[1]}
             price=product_price(item,page_url)
@@ -192,4 +195,6 @@ def extract_live(code: str, urls: list[tuple[str, str]]) -> tuple[list[tuple[dic
                 "scraped_at": datetime.now().isoformat(timespec="seconds"),
                 "brand": None if code in REFERENCE_ONLY_RETAILERS else brand.get("name") if isinstance(brand,dict) else brand,
             }, {}))
+    if output:  # Không đọc được trang nào thì có thể cửa hàng đang chặn, nên giữ giá cũ.
+        gone += missing
     return output, {"selected":len(urls),"attempted":attempted,"extracted":len(output),"failures":dict(failures),"gone":gone}
