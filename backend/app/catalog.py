@@ -154,7 +154,23 @@ def history(session: Session, component_id: int, days: int, mode: Literal["live"
             "points":[{"date":r.day,"price":r.price_min,"average":r.price_avg,"observations":r.observations} for r in rows]}
 
 
+# shortcut: chỉ nhớ trong một tiến trình API, chuyển sang bảng tổng hợp nếu chạy nhiều tiến trình.
+moves_cache: dict = {}
+
+
 def price_moves(session: Session, days: int, category: str | None = None) -> tuple[date | None, dict]:
+    """Kết quả của read_moves, chỉ đọc lại khi có giá mới hoặc linh kiện thay đổi."""
+    version = tuple(session.execute(select(select(func.max(PriceHistory.id)).scalar_subquery(),
+                                           select(func.max(Component.updated_at)).scalar_subquery())).one())
+    found = moves_cache.get((days,category))
+    if found is None or found[0] != version:
+        if len(moves_cache) >= 16:
+            moves_cache.clear()
+        found = moves_cache[days,category] = version, read_moves(session,days,category)
+    return found[1]
+
+
+def read_moves(session: Session, days: int, category: str | None = None) -> tuple[date | None, dict]:
     """Giá trong kỳ của từng tin bán, kèm lần ghi nhận gần nhất trước kỳ làm mốc so sánh.
     Chỉ đọc lần đầu, lần cuối và các lần đổi giá, vì phần lớn các ngày giữ nguyên giá. Chỉ giữ tin có từ hai ngày. Giá đổi quá 5 lần thường là giá nhập sai, hàng cũ và hàng trưng bày không đại diện thị trường."""
     synthetic = MODE=="demo"
@@ -190,10 +206,12 @@ def price_moves(session: Session, days: int, category: str | None = None) -> tup
 def trend(session: Session, days: int, category: str | None = None) -> dict:
     """Giá trung bình của cùng một nhóm tin bán qua các ngày. Ngày không ghi nhận dùng giá gần nhất trước đó."""
     start, moves = price_moves(session,days,category)
+    if not moves:
+        return {"is_synthetic":MODE=="demo","as_of":None,"points":[]}
     seen = select(DailyPrice.day).distinct().where(DailyPrice.is_synthetic == (MODE=="demo"),DailyPrice.day >= start)
     if category:
         seen = seen.join(Component,Component.id == DailyPrice.component_id).where(Component.category == category)
-    dates = sorted({day for values in moves.values() for day,_ in values} | set(session.scalars(seen))) if moves else []
+    dates = sorted({day for values in moves.values() for day,_ in values} | set(session.scalars(seen)))
     base = [day for day in dates if day < start][-1:]
     dates = base + [day for day in dates if day >= start]
     totals = dict.fromkeys(dates,0)
@@ -202,7 +220,7 @@ def trend(session: Session, days: int, category: str | None = None) -> dict:
         for day in dates:
             current = known.get(day,current)
             totals[day] += current
-    return {"is_synthetic":MODE=="demo","as_of":dates[-1] if dates else None,
+    return {"is_synthetic":MODE=="demo","as_of":dates[-1],
             "points":[{"date":day,"price":round(total/len(moves)),"observations":len(moves)} for day,total in totals.items()]}
 
 

@@ -15,7 +15,7 @@ from sqlalchemy.pool import StaticPool
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 
-from backend.app import features, main
+from backend.app import catalog, features, main
 from backend.app.auth import get_user
 from backend.app.database import Base, get_db
 from backend.app.models import (Alert, Build, BuildItem, Component, ComponentSpec, MatchCandidate, ModelMetric, ModelVersion, Offer,
@@ -36,6 +36,7 @@ def sessions():
     def mysql_ignore(_conn,_cursor,sql,params,_context,_many):
         return sql.replace("UPDATE IGNORE","UPDATE OR IGNORE").replace("INSERT IGNORE","INSERT OR IGNORE"),params
     Base.metadata.create_all(engine)
+    catalog.moves_cache.clear()
     return sessionmaker(engine,expire_on_commit=False)
 
 
@@ -354,6 +355,29 @@ def test_newest_prices_come_from_finished_live_runs(sessions,api):
         db.add_all([row(3,"livesuccess",3),row(5,"livepartial",5),row(4,"livesuccess",4),row(6,"livefailed",6),row(7,"liverunning",7),
                     row(8,"archivesuccess",8),row(9,"livesuccess",9,synthetic=True),row(10,"livesuccess",10,offer=2),row(11,"demosuccess",11)])
     assert [x["price"] for x in api.get("analytics/live-batch").json()["items"]]==[5,4,3]
+
+
+def test_trend_is_empty_without_history(api):
+    response=api.get("analytics/trend")
+    assert response.status_code==200 and response.json()["points"]==[]
+
+
+def test_price_moves_are_reused_until_data_changes(sessions,api):
+    add_parts(sessions,[(1,"ssd","SSD A",{},1),(2,"ssd","SSD B",{},1)])
+    row=lambda offer,day,price:PriceHistory(component_id=offer,offer_id=offer,batch_id="r",observed_at=datetime(2026,12,day),price=price,is_synthetic=catalog.MODE=="demo")
+    with sessions.begin() as db:
+        db.add_all([row(offer,day,price) for offer in (1,2) for day,price in ((1,1_000_000),(3,1_200_000))])
+    reads=[]
+    event.listen(sessions.kw["bind"],"before_cursor_execute",lambda _conn,_cursor,sql,*_:reads.append(sql) if "lag(" in sql else None)
+    rising=lambda:{x["id"]:x["price"] for x in api.get("analytics/movers").json()["rising"]}
+    assert rising()==rising()=={1:1_200_000,2:1_200_000} and len(reads)==1
+    with sessions.begin() as db:
+        db.add(row(1,4,1_500_000))
+    assert rising()=={1:1_500_000,2:1_200_000} and len(reads)==2
+    with sessions.begin() as db:
+        part=db.get(Component,1)
+        part.active,part.updated_at=False,datetime(2100,1,1)
+    assert rising()=={2:1_200_000} and len(reads)==3
 
 
 def test_admin_page_follows_the_assistant_switch(api,sign_in,monkeypatch):
