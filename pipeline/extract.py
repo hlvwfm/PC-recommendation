@@ -19,7 +19,7 @@ HEADERS = {"User-Agent": AGENT, "Accept": "text/html, text/plain;q=0.9"}
 
 
 def read_csv(relative: str) -> list[dict]:
-    with (ROOT / relative).open(newline="", encoding="utf-8-sig") as source:
+    with (ROOT / "legacy" / relative).open(newline="", encoding="utf-8-sig") as source:
         return list(csv.DictReader(source))
 
 

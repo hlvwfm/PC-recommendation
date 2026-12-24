@@ -46,14 +46,14 @@ The project is structured into modular pipelines covering data engineering, expl
 ```text
 D:\DACSM\
 │
-├── 01_data_collection/      # Web crawling scripts & raw data from 5 major retailers 
+├── legacy/01_data_collection/      # Web crawling scripts & raw data from 5 major retailers 
 │                            # (GearVN, Hacom, MemoryZone, NguyenCongPC, PhongVu)
 │
-├── 02_data_processing/      # Data cleaning, text parsing (Regex), and creating ML_Ready datasets
+├── legacy/02_data_processing/      # Data cleaning, text parsing (Regex), and creating ML_Ready datasets
 │
-├── 03_data_train/           # Feature engineering, dataset splitting, and K-Means clustering
+├── legacy/03_data_train/           # Feature engineering, dataset splitting, and K-Means clustering
 │
-├── 04_model/                # Machine Learning models, training scripts, evaluation metrics, 
+├── legacy/04_model/                # Machine Learning models, training scripts, evaluation metrics, 
 │   ├── trained/             # Trained models (.pkl, .cbm for XGBoost, LightGBM, CatBoost, RF)
 │   ├── clusters/            # K-Means clustering results and market segmentation profiles
 │   └── figures/             # Evaluation charts, heatmaps, residual plots, and dashboards

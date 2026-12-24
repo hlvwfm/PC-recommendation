@@ -2,11 +2,11 @@
 
 | Nguồn | Dữ liệu có sẵn trong repo | Tin bán trong cơ sở dữ liệu | Giá đọc ngày 21/12/2026 |
 |---|---|---:|---:|
-| GearVN | `01_data_collection/gearvn/data/output/gearvn/` | 942 | 939 |
-| HACOM | `01_data_collection/HACOM/data/output/` | 1.166 | 1.082 |
-| Phong Vũ | `01_data_collection/phongvu/raw_data/` | 2.512 | 2.186 |
-| MemoryZone | `01_data_collection/memoryzone/data/` | 2.690 | 2.477 |
-| Nguyễn Công PC | `01_data_collection/nguyencongPC/data/output/` | 4.939 | 2.908 |
+| GearVN | `legacy/01_data_collection/gearvn/data/output/gearvn/` | 942 | 939 |
+| HACOM | `legacy/01_data_collection/HACOM/data/output/` | 1.166 | 1.082 |
+| Phong Vũ | `legacy/01_data_collection/phongvu/raw_data/` | 2.512 | 2.186 |
+| MemoryZone | `legacy/01_data_collection/memoryzone/data/` | 2.690 | 2.477 |
+| Nguyễn Công PC | `legacy/01_data_collection/nguyencongPC/data/output/` | 4.939 | 2.908 |
 | Tổng | | 12.249 | 9.592 |
 
 ## Đợt thu thập ngày 21/12/2026
