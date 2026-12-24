@@ -42,7 +42,7 @@ function Profile({session}:{session:Tokens}){
   const load=useMutation({mutationFn:(build:SavedBuild)=>api<Report>('/compatibility',send('POST',{items:build.items,budget:build.budget})),onSuccess:(data,build)=>{
     setSelected(selectedFrom(data.items))
     if(build.items.some(i=>i.offer_id&&i.offer_id!==data.items.find(p=>p.id===i.component_id)?.offer?.id))toast('Một số linh kiện không còn bán tại cửa hàng đã lưu')
-    if(build.budget!==null)localStorage.setItem('pcinsight-budget',String(build.budget));navigate('/pc-builder')
+    localStorage.setItem('pcinsight-budget',String(build.budget??''));navigate('/pc-builder')
   }})
   const share=useMutation({mutationFn:(id:number)=>api<{share_code:string}>('/builds/'+id+'/share',{method:'POST'},true),onSuccess:(data)=>{
     const url=location.origin+'/cau-hinh/'+data.share_code

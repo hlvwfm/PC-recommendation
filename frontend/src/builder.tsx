@@ -42,7 +42,7 @@ export function Builder(){
   const {selected,setSelected,put,session,toast}=useWorkspace()
   const {shareCode}=useParams()
   const shared=useGet<SavedBuild>('/builds/shared/'+shareCode,Boolean(shareCode))
-  const [budget,setBudget]=useState(()=>localStorage.getItem('pcinsight-budget')||'20000000')
+  const [budget,setBudget]=useState(()=>localStorage.getItem('pcinsight-budget')??'20000000')
   const [selecting,setSelecting]=useState('')
   const [name,setName]=useState('')
   const [upgradeCategory,setUpgradeCategory]=useState('gpu')
@@ -50,7 +50,7 @@ export function Builder(){
   const navigate=useNavigate()
   const client=useQueryClient()
   const items=shared.data?.items??selected.map(x=>x.choice)
-  const activeBudget=shared.data?.budget??(budget?Number(budget):null)
+  const activeBudget=shared.data?shared.data.budget:(budget?Number(budget):null)
   const input={items,budget:activeBudget}
   const evaluation=useQuery({queryKey:['compatibility',JSON.stringify(input)],queryFn:()=>api<Report>('/compatibility',send('POST',input)),enabled:shareCode?Boolean(shared.data):items.length>0})
   const report=evaluation.data
@@ -65,7 +65,7 @@ export function Builder(){
   const upgrade=useMutation({mutationFn:()=>api<{choices:{component:Product;cost:number;after:Report;improvement_metric:string|null}[];message:string|null}>
     ('/recommendations/upgrades',send('POST',{...refreshed,category:upgradeCategory,upgrade_budget:Number(upgradeBudget)}))})
   const update=(id:number,change:Partial<Choice>)=>setSelected(selected.map(s=>s.product.id===id?{...s,choice:{...s.choice,...change}}:s))
-  const copyCurrent=()=>{if(report){setSelected(selectedFrom(report.items));if(activeBudget!==null)localStorage.setItem('pcinsight-budget',String(activeBudget));navigate('/pc-builder');toast('Đã sao chép vào PC Builder')}}
+  const copyCurrent=()=>{if(report){setSelected(selectedFrom(report.items));localStorage.setItem('pcinsight-budget',String(activeBudget??''));navigate('/pc-builder');toast('Đã sao chép vào PC Builder')}}
   if(shared.isError)return <Failure error={shared.error}/>
   if(shareCode&&!shared.data)return <Loading/>
   return <>
@@ -101,7 +101,7 @@ export function Builder(){
         })}
       </div>
       <aside className="panel build-summary"><h2>Tóm tắt cấu hình</h2>
-        {shareCode?<p>Ngân sách {money(activeBudget)}</p>:<label>Ngân sách (₫)<input type="number" min={0} max={2000000000} value={budget} onChange={e=>setBudget(e.target.value)}/></label>}
+        {shareCode?<p>{activeBudget===null?'Không đặt ngân sách':'Ngân sách '+money(activeBudget)}</p>:<label>Ngân sách (₫)<input type="number" min={0} max={2000000000} value={budget} onChange={e=>setBudget(e.target.value)}/></label>}
         {evaluation.isError?<Failure error={evaluation.error}/>:evaluation.isFetching&&!report?<Loading/>:report?<>
           <div className="total-block"><span>{report.known_total?'Tổng giá':'Tổng phần giá đã biết'}</span><strong>{money(report.total)}</strong><small>{report.remaining===null?'Chưa tính được phần còn lại':report.remaining<0?'Vượt '+money(-report.remaining):'Còn lại '+money(report.remaining)}</small><PriceDate items={report.items}/></div>
           {report.estimated_psu_w!==null&&<p className="muted">Mức nguồn dự kiến tối thiểu {report.estimated_psu_w} W.</p>}

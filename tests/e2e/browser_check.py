@@ -72,6 +72,38 @@ def check_mobile_catalog(phone: Page, report: Path) -> None:
     assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Danh mục bị tràn chiều ngang."
 
 
+def check_empty_budget(page: Page) -> None:
+    """Cấu hình không đặt ngân sách phải giữ nguyên. API cấu hình được giả lập để không ghi vào cơ sở dữ liệu."""
+    part = page.request.get(URL + "/api/v1/components?category=ssd").json()["items"][0]["id"]
+    build = {"id": 1, "name": "PC không ngân sách", "budget": None, "share_code": "thu", "created_at": "2026-12-25T00:00:00",
+             "items": [{"component_id": part, "quantity": 1, "owned": False, "offer_id": None}]}
+    page.route("**/api/v1/builds/shared/thu", lambda route: route.fulfill(json=build))
+    page.route("**/api/v1/builds", lambda route: route.fulfill(json=[build]))
+    page.route(re.compile(r"/api/v1/(watchlists|alerts|notifications)$"), lambda route: route.fulfill(json=[]))
+    use_budget = lambda value: page.evaluate("value => localStorage.setItem('pcinsight-budget', value)", value)
+    budget = page.get_by_label("Ngân sách (₫)", exact=True)
+
+    page.goto(URL + "/pc-builder", wait_until="domcontentloaded")
+    budget.fill("")
+    page.reload(wait_until="domcontentloaded")
+    expect(budget).to_have_value("")
+
+    use_budget("1000")
+    page.goto(URL + "/cau-hinh/thu", wait_until="domcontentloaded")
+    expect(page.get_by_text("Tổng giá", exact=True)).to_be_visible()
+    expect(page.get_by_text("Không đặt ngân sách")).to_be_visible()
+    expect(page.get_by_text(re.compile("^Vượt "))).to_have_count(0)
+    page.get_by_role("button", name="Sao chép vào Builder").click()
+    expect(budget).to_have_value("")
+
+    use_budget("1000")
+    page.evaluate("""() => localStorage.setItem('pcinsight-session', JSON.stringify(
+        {access_token: 'x', refresh_token: 'x', user: {id: 1, name: 'Thử', email: 'thu@example.com', role: 'user'}}))""")
+    page.goto(URL + "/tai-khoan", wait_until="domcontentloaded")
+    page.get_by_role("button", name="Mở trong Builder").click()
+    expect(budget).to_have_value("")
+
+
 def run() -> None:
     report=ROOT/"reports"/"evaluation"
     report.mkdir(parents=True,exist_ok=True)
@@ -136,6 +168,7 @@ def run() -> None:
         else:
             expect(page.get_by_role("heading",name="Trợ lý AI chưa được cấu hình")).to_be_visible()
         check_catalog(page, report)
+        check_empty_budget(browser.new_page())
         if uncaught:
             raise AssertionError(uncaught)
         phone=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,reduced_motion="reduce")
