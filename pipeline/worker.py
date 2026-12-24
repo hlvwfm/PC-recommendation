@@ -67,21 +67,34 @@ def work() -> None:
         mutex.release()
 
 
-def main() -> None:
-    logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")
-    logging.getLogger("apscheduler.executors.default").setLevel(logging.WARNING)
-    with engine.connect() as lease:
-        if not lease.scalar(text("SELECT GET_LOCK('pc_insight_ai:worker', 0)")):
-            raise SystemExit("Đã có một worker đang chạy.")
+def fail_unfinished(connection) -> None:
+    """Đánh dấu lỗi các việc bị dừng giữa chừng. Batch đang chạy luôn giữ khóa, nên lấy được khóa nghĩa là batch đã dừng."""
+    stopped=[select(TrainingRun).where(TrainingRun.status=="running",TrainingRun.updated_at<datetime.now()-timedelta(hours=2))]
+    locked=connection.scalar(text("SELECT GET_LOCK('pc_insight_ai:batch', 5)"))
+    if locked:
+        stopped.append(select(PipelineRun).where(PipelineRun.status=="running"))
+    try:
         with SessionLocal.begin() as db:
-            for model in (PipelineRun,TrainingRun):
-                for row in db.scalars(select(model).where(model.status=="running",model.updated_at<datetime.now()-timedelta(hours=2))):
+            for query in stopped:
+                for row in db.scalars(query):
                     row.status="failed"
                     if isinstance(row,PipelineRun):
                         row.error="Worker trước dừng khi đang xử lý."
                         row.ended_at=datetime.now()
                     else:
                         row.message="Worker trước dừng khi đang xử lý."
+    finally:
+        if locked:
+            connection.execute(text("SELECT RELEASE_LOCK('pc_insight_ai:batch')"))
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")
+    logging.getLogger("apscheduler.executors.default").setLevel(logging.WARNING)
+    with engine.connect() as lease:
+        if not lease.scalar(text("SELECT GET_LOCK('pc_insight_ai:worker', 0)")):
+            raise SystemExit("Đã có một worker đang chạy.")
+        fail_unfinished(lease)
         check_schedule()
         clock.add_job(check_schedule,"interval",seconds=45,id="schedule-watch",max_instances=1)
         clock.add_job(work,"interval",seconds=3,id="process-queue",max_instances=1,coalesce=True)
