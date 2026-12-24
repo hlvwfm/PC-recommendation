@@ -493,3 +493,15 @@ def test_retraining_keeps_the_active_model_and_can_be_repeated(sessions,api,monk
     found=answer(feature_schema=columns,metrics={config["name"]:{"test":{"mae":1}}},artifact=(file.parent/"old.joblib").relative_to(tmp_path).as_posix(),
                  checksum=train.hashlib.sha256((file.parent/"old.joblib").read_bytes()).hexdigest())
     assert found["status"]=="available" and found["test_mdape"] is None and found["estimated_price"]>0
+
+
+def test_typical_error_needs_the_same_data_as_the_model(monkeypatch,tmp_path):
+    monkeypatch.setattr(features,"ROOT",tmp_path)
+    config={"name":"A","dataset_version":"d","metrics":{"A":{"test":{"mdape":12.5}}}}
+    assert features.typical_error(config,"ram")==12.5  # chưa có file
+    file=tmp_path/"reports"/"evaluation"/"repeated_splits.json"
+    file.parent.mkdir(parents=True)
+    file.write_text(json.dumps({"dataset_version":"d","categories":{"ram":{"methods":{"A":{"mdape":{"mean":20.4}}}}}}),"utf-8")
+    assert features.typical_error(config,"ram")==20.4
+    assert features.typical_error(config,"cpu")==features.typical_error({**config,"dataset_version":"x"},"ram")==12.5
+    assert features.typical_error({"name":"A","metrics":{"A":{"test":{"mae":1}}}},"ram") is None

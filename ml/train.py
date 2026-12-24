@@ -90,6 +90,10 @@ def dataset(db) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def table_csv(data:pd.DataFrame) -> bytes:
+    return data.to_csv(index=False,lineterminator="\n").encode()
+
+
 def write_metadata(artifact: Path, data: dict) -> None:
     with artifact.open("w",encoding="utf-8") as file:
         json.dump(data,file,indent=2,ensure_ascii=False,allow_nan=False)
@@ -262,7 +266,7 @@ def run_training(run_id:str|None=None) -> str:
         with SessionLocal() as db:
             data=dataset(db)
         if not data.empty:
-            table=data.to_csv(index=False,lineterminator="\n").encode()
+            table=table_csv(data)
             checksum=hashlib.sha256(table).hexdigest()
             (destination/"dataset.csv").write_bytes(table)
             for category,frame in data.groupby("category"):

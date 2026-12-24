@@ -1,4 +1,5 @@
 """Đánh giá mô hình giá trên 20 lần chia theo nhóm, so với hai mốc trung vị và đầu vào cũ. Chỉ đọc cơ sở dữ liệu, không lưu mô hình."""
+import hashlib
 import json
 
 import numpy as np
@@ -6,7 +7,7 @@ from joblib import Parallel, delayed
 from sklearn.model_selection import GroupShuffleSplit
 
 from backend.app.database import ROOT, SessionLocal
-from ml.train import FEATURES, dataset, estimators, evaluate, input_columns, lookup_median, price_model
+from ml.train import FEATURES, dataset, estimators, evaluate, input_columns, lookup_median, price_model, table_csv
 
 SPLITS=20
 OLD="Random Forest, đầu vào cũ"
@@ -38,7 +39,7 @@ def main():
         data=dataset(db)
     frames=[(category,frame.reset_index(drop=True)) for category,frame in data.groupby("category")]
     results=Parallel(n_jobs=len(frames))(delayed(compare)(frame,category) for category,frame in frames)
-    output={"splits":SPLITS,"test_size":.15,"categories":{category:result for (category,_),result in zip(frames,results)}}
+    output={"dataset_version":hashlib.sha256(table_csv(data)).hexdigest(),"splits":SPLITS,"test_size":.15,"categories":{category:result for (category,_),result in zip(frames,results)}}
     file=ROOT/"reports"/"evaluation"/"repeated_splits.json"
     file.write_text(json.dumps(output,indent=2,ensure_ascii=False),encoding="utf-8")
     for category,result in output["categories"].items():

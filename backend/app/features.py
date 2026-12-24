@@ -1,5 +1,6 @@
 """Tính năng bổ sung cho danh mục, tài khoản và suy luận mô hình."""
 import hashlib
+import json
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -56,6 +57,17 @@ def load_artifact(path:Path,expected:str):
     return joblib.load(path)
 
 
+def typical_error(config:dict,category:str) -> float|None:
+    """Sai số trung vị (%), trung bình 20 lần chia nếu đánh giá đó dùng đúng bảng dữ liệu của mô hình, nếu không thì của một lần kiểm thử."""
+    try:
+        report=json.loads((ROOT/"reports"/"evaluation"/"repeated_splits.json").read_text(encoding="utf-8"))
+        if report["dataset_version"]==config["dataset_version"]:
+            return report["categories"][category]["methods"][config["name"]]["mdape"]["mean"]
+    except (OSError,KeyError,ValueError):
+        pass
+    return config["metrics"][config["name"]]["test"].get("mdape")
+
+
 @router.get("/components/{component_id}/estimate")
 def estimate(component_id:int,db:Db) -> dict:
     component=db.get(Component,component_id)
@@ -89,4 +101,4 @@ def estimate(component_id:int,db:Db) -> dict:
     except (OSError,ValueError,TypeError,ImportError):
         return fallback
     return {"status":"available","estimated_price":value,"model":config["name"],"version":model.version,
-            "test_mdape":config["metrics"][config["name"]]["test"].get("mdape"),"data_mode":"live"}
+            "test_mdape":typical_error(config,component.category),"data_mode":"live"}
