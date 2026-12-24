@@ -15,7 +15,7 @@ const useCases=['Văn phòng','Học tập','Lập trình','Gaming eSports','Gam
 
 export function Compatibility({data}:{data:Report}){
   return <div className="compatibility"><Status status={data.status}/>{data.missing.length>0&&<p>Chưa chọn {data.missing.join(', ')}.</p>}
-    {data.checks.length>0&&<ul className="rules">{data.checks.map(r=><li key={r.key}><Status status={r.status}/><div><strong>{r.label}</strong><small>{r.message}</small></div></li>)}</ul>}
+    {data.checks.length>0&&<ul className="rules">{data.checks.map(r=><li key={r.key}>{r.key==='budget'&&r.status==='incompatible'?<Pill tone="red">Vượt ngân sách</Pill>:<Status status={r.status}/>}<div><strong>{r.label}</strong><small>{r.message}</small></div></li>)}</ul>}
   </div>
 }
 

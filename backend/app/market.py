@@ -7,7 +7,7 @@ from sqlalchemy import select
 
 from ml.forecast import get_forecast
 from pipeline.normalization import CATEGORIES
-from recommendation.compatibility import evaluate
+from recommendation.compatibility import doubtful_pair, evaluate
 from recommendation.performance import cpu_family, cpu_game, cpu_multi, gpu_points
 from recommendation.service import BuildRequest, RecommendRequest, pricing, recommendations, suitable
 from . import catalog
@@ -135,6 +135,8 @@ class UpgradeRequest(BuildRequest):
     upgrade_budget: int = Field(gt=0,le=2_000_000_000)
 
 
+# Quy tắc phải biết chắc khi đổi nhóm này. Thiếu thông số thì linh kiện mới có thể không lắp được.
+MUST_KNOW={"cpu":("socket","cooler_socket"),"mainboard":("socket","ddr"),"ram":("ddr",),"cooler":("cooler_socket",)}
 UPGRADE_FIELD={"ram":"capacity_gb","ssd":"capacity_gb","hdd":"capacity_gb","psu":"wattage"}
 
 
@@ -166,7 +168,11 @@ def upgrades(body:UpgradeRequest,db:Db) -> dict:
         # Bản nâng cấp phải mạnh hơn và không kém ở mặt nào. Mỗi mức hiệu năng chỉ giới thiệu mẫu rẻ nhất.
         if score in shown or floor and (not all(floor) or sum(score)<=sum(floor) or any(x<y for x,y in zip(score,floor))):
             continue
-        if evaluate([*kept,{**candidate,"quantity":1,"price":candidate["min_price"]}],None)["status"]=="incompatible":
+        fit=evaluate([*kept,{**candidate,"quantity":1,"price":candidate["min_price"]}],None)
+        parts={item["category"]:item for item in fit["items"]}
+        if (fit["status"]=="incompatible"
+                or any(rule["status"]=="unknown" and rule["key"] in MUST_KNOW.get(body.category,()) for rule in fit["checks"])
+                or body.category in {"cpu","mainboard"} and {"cpu","mainboard"}<=parts.keys() and doubtful_pair(parts["cpu"],parts["mainboard"])):
             continue
         after=pricing(db,BuildRequest(items=[*retained,{"component_id":candidate["id"]}]))
         if after["status"]!="incompatible":

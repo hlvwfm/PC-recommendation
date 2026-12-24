@@ -18,6 +18,12 @@ NATIVE = {
     **dict.fromkeys(("A620","B650","B650E","X670","X670E"),{("ryzen",7)}),
     **dict.fromkeys(("B840","B850","X870","X870E"),{("ryzen",7),("ryzen",8),("ryzen",9)}),
 }
+# Chipset cùng socket nhưng hãng chipset hoặc hãng bo mạch không công bố hỗ trợ thế hệ CPU này cho mọi mẫu.
+# Nguồn: Intel 000058324, danh sách CPU của ASUS và NZXT (xem 2026-12-24).
+DOUBTFUL = {
+    **dict.fromkeys(("H410","B460"),{("intel",11)}), **dict.fromkeys(("A520","B550"),{("ryzen",1),("ryzen",2)}),
+    **dict.fromkeys(("H310","B360","B365","Z370","Z390"),{("intel",6),("intel",7)}),
+}
 # Mức RAM an toàn cho mỗi khe khi bo mạch không ghi dung lượng tối đa.
 SAFE_GB_PER_SLOT = {"DDR3":8,"DDR4":16,"DDR5":32}
 LABELS = {"cpu":"CPU","mainboard":"Bo mạch chủ","ram":"RAM","gpu":"GPU","ssd":"Ổ lưu trữ","psu":"Bộ nguồn","case":"Vỏ máy","cooler":"Tản nhiệt"}
@@ -176,18 +182,33 @@ def evidence(item: dict) -> int:
                for key in RULE_FIELDS.get(item["category"],()))
 
 
+def chipset(board: dict) -> str | None:
+    match = re.search(r"\b([ABHQXZ]\d{3}E?)\b", (board["specs"].get("chipset") or "").upper())
+    return match[1] if match else None
+
+
+def doubtful_pair(cpu: dict, board: dict) -> bool:
+    """Cặp CPU và chipset phải xem danh sách CPU của đúng mẫu bo mạch, nên không tự đề xuất."""
+    name, chip = cpu.get("name",""), chipset(board)
+    # Ryzen 3 3200G và 5 3400G dùng Zen+: ASUS có ghi hỗ trợ trên A520 và B550, hãng khác thì không.
+    return cpu_family(name) in DOUBTFUL.get(chip,()) or chip in {"A520","B550"} and bool(re.search(r"\b3[24]00ge?\b",plain(name)))
+
+
 def bios_rule(cpu: dict, board: dict) -> dict:
     label = "Danh sách CPU và phiên bản BIOS"
-    match = re.search(r"\b([ABHQXZ]\d{3}E?)\b", (board["specs"].get("chipset") or "").upper())
-    native = NATIVE.get(match[1]) if match else None
+    chip = chipset(board)
+    native = NATIVE.get(chip)
     family = cpu_family(cpu.get("name",""))
+    if doubtful_pair(cpu,board):
+        return {"key":"bios","label":label,"status":"unknown",
+                "message":f"Chipset {chip} có thể không hỗ trợ CPU này. Xem danh sách CPU hỗ trợ của đúng mẫu bo mạch trước khi mua."}
     if native is None or family[1] is None:
         return {"key":"bios","label":label,"status":"unknown",
                 "message":"Kiểm tra danh sách CPU hỗ trợ và BIOS theo đúng phiên bản bo mạch chủ."}
     if family in native:
-        return {"key":"bios","label":label,"status":"compatible","message":f"Chipset {match[1]} hỗ trợ sẵn thế hệ CPU này."}
+        return {"key":"bios","label":label,"status":"compatible","message":f"Chipset {chip} hỗ trợ sẵn thế hệ CPU này."}
     return {"key":"bios","label":label,"status":"warning",
-            "message":f"Chipset {match[1]} ra mắt trước hoặc khác thế hệ CPU này: có thể cần cập nhật BIOS. Hỏi cửa hàng trước khi mua."}
+            "message":f"Chipset {chip} ra mắt trước hoặc khác thế hệ CPU này: có thể cần cập nhật BIOS. Hỏi cửa hàng trước khi mua."}
 
 
 def cooling_rule(cpu: dict, cooler: dict) -> dict:
@@ -244,7 +265,9 @@ def evaluate(items: list[dict], budget: int | None) -> dict:
             checks[-1].update(status="unknown",message="Một hoặc nhiều linh kiện chưa có giá.")
     if len(items) != len(by_category):
         checks.append({"key":"duplicates","label":"Số nhóm linh kiện","status":"incompatible","message":"Chọn một mẫu cho mỗi nhóm tương thích."})
-    status = "incompatible" if any(x["status"]=="incompatible" for x in checks) else "unknown" if missing or any(x["status"]=="unknown" for x in checks) else "compatible"
+    # Vượt ngân sách không phải là không tương thích, nên dòng ngân sách không tính vào kết luận chung.
+    found = {x["status"] for x in checks if x["key"]!="budget"}
+    status = "incompatible" if "incompatible" in found else "unknown" if missing or "unknown" in found else "compatible"
     return {"items":items,"status":status,"checks":checks,"missing":missing,"total":total,
             "known_total":not incomplete,"remaining":budget-total if budget is not None and not incomplete else None,
             "estimated_psu_w":power}

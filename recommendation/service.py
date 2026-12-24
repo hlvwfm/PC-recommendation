@@ -14,7 +14,7 @@ from backend.app.catalog import details, serialize
 from backend.app.models import Component, ComponentSpec, Offer
 from backend.app.source_rights import reference_only_products
 from pipeline.normalization import excluded_product, fold, title_category
-from .compatibility import PAIRS, REQUIRED, cooling_rule, evaluate, evidence, pair_checks
+from .compatibility import PAIRS, REQUIRED, cooling_rule, doubtful_pair, evaluate, evidence, pair_checks
 from .performance import GAMING, cpu_game, gpu_points, performance
 from .power import RESERVE_W, cpu_watts, gpu_chip, gpu_watts
 
@@ -189,11 +189,11 @@ def options(session: Session, request: RecommendRequest, exclude_reference_only:
         variants = defaultdict(list)
         for item in sorted(candidates,key=lambda x:(x["min_price"],x["id"])):
             spec = item["specs"]
-            variant = (spec.get("socket"),spec.get("ddr")) if category in {"cpu","mainboard","ram"} else (category,)
+            variant = (spec.get("socket"),spec.get("ddr")) if category in {"cpu","mainboard","ram"} else (spec.get("wattage"),) if category=="psu" else (category,)
             variants[variant].append(item)
         take = {}
         for group in variants.values():
-            width = 6 if category in {"cpu","mainboard"} else 12
+            width = 6 if category in {"cpu","mainboard"} else 3 if category=="psu" else 12
             ranked = sorted(group,key=lambda x:(-x["performance"],-len(x["specs"]),x["min_price"],x["id"]))
             rich = sorted(group,key=lambda x:(-len(x["specs"]),x["min_price"],x["id"]))
             known = sorted(group,key=lambda x:(-evidence(x),x["min_price"],x["id"]))
@@ -215,7 +215,7 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
     owned={item["category"]:item for item in owned_parts}
     if len(owned)!=len(owned_parts):
         raise HTTPException(422,"Chỉ chọn một mẫu đã sở hữu cho mỗi nhóm.")
-    required=tuple("hdd" if category=="ssd" and "hdd" in owned and "ssd" not in owned else category for category in REQUIRED)
+    required=(*REQUIRED,"hdd") if "hdd" in owned else REQUIRED
     extras=[item for item in owned_choices if all(item.component_id!=owned[key]["id"] for key in required if key in owned)]
     choices_by_id={item.component_id:item for item in owned_choices}
     for key,item in owned.items():
@@ -237,6 +237,8 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
                 if any(rule["status"]=="incompatible" for rule in pair_checks(left,a["specs"],right,b["specs"],b.get("quantity",1),
                                                                               gpu_watts(a) if left=="gpu" else None)):
                     model.AddBoolOr([av.Not(),bv.Not()])
+                elif left=="cpu" and right=="mainboard" and not (a["id"] in choices_by_id and b["id"] in choices_by_id) and doubtful_pair(a,b):
+                    model.AddBoolOr([av.Not(),bv.Not()])
     if "cooler" not in owned:
         for cpu,cpu_var in pairs["cpu"]:
             for cooler,cooler_var in pairs["cooler"]:
@@ -246,10 +248,12 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
     watts = {item["id"]:cpu_watts(item) if kind=="cpu" else gpu_watts(item) or 300
              for kind in ("cpu","gpu") for item,_ in pairs[kind]}
     power = sum(watts[item["id"]]*var for kind in ("cpu","gpu") for item,var in pairs[kind])
+    # Bộ nguồn mới dư 20% cho CPU và GPU. Đây là mức dư khi thiết kế, không phải số của hãng. Nguồn đã sở hữu chỉ cần đủ.
+    margin = 10 if "psu" in owned else 12
     if all(item["specs"].get("wattage") for item,_ in pairs["psu"]):
         model.Add(
-            power + RESERVE_W
-            <= sum(item["specs"]["wattage"]*var for item,var in pairs["psu"])
+            margin*power + 10*RESERVE_W
+            <= sum(10*item["specs"]["wattage"]*var for item,var in pairs["psu"])
         )
     # Chơi game: CPU phải đủ mạnh so với GPU để tránh nghẽn (ngưỡng ước lượng).
     if request.use_case in GAMING and "cpu" not in owned and "gpu" not in owned:
@@ -274,7 +278,8 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
         model.Maximize(score*1000+quality-units-power_preference)
         status = solver.Solve(model)
         model.ClearAssumptions()
-        if status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):
+        cheapest = status not in (cp_model.FEASIBLE,cp_model.OPTIMAL)
+        if cheapest:
             model.Maximize(-price-power_preference)
             status = solver.Solve(model)
         if status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):
@@ -284,11 +289,19 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
         model.Add(sum(var for _,var in selections) <= len(selections)-max(1,min(2,purchasable)))
         selected=[choices_by_id.get(item["id"]) or Choice(component_id=item["id"]) for item,_ in selections]
         result = pricing(session,BuildRequest(items=[*selected,*extras],budget=request.budget))
-        if result["status"]=="incompatible" or not result["known_total"]:
+        if result["status"]=="incompatible" or not result["known_total"] or result["remaining"]<0:
             continue
-        builds.append({"title":title,"score":sum(item["performance"] for item,_ in selections),
+        points = sum(item["performance"] for item,_ in selections)
+        if cheapest:
+            explanation = "Cấu hình rẻ nhất đáp ứng yêu cầu" if not builds else "Cấu hình rẻ nhất trong các phương án còn lại"
+            explanation += f"; ngân sách chưa đủ để giữ ở mức {share:.0%}." if result["total"]>share*request.budget else "."
+        elif builds and points<=max(build["score"] for build in builds):
+            explanation = "Phương án linh kiện khác; điểm hiệu năng không cao hơn phương án trước."
+        else:
+            explanation = {"Tối ưu chi phí":"Hiệu năng tốt nhất trong khoảng 60% ngân sách, phần còn lại để dành nâng cấp.",
+                           "Cân bằng":"Hiệu năng tốt nhất trong khoảng 80% ngân sách.",
+                           "Ưu tiên hiệu năng":"Hiệu năng tốt nhất trong toàn bộ ngân sách."}[title]
+        builds.append({"title":title,"score":points,
                        "score_label":"Điểm ước lượng theo bảng hiệu năng tham chiếu của CPU, GPU, dung lượng RAM và ổ lưu trữ",
-                       "explanation":{"Tối ưu chi phí":"Hiệu năng tốt nhất trong khoảng 60% ngân sách, phần còn lại để dành nâng cấp.",
-                        "Cân bằng":"Hiệu năng tốt nhất trong khoảng 80% ngân sách.",
-                        "Ưu tiên hiệu năng":"Hiệu năng tốt nhất trong toàn bộ ngân sách."}[title],**result})
+                       "explanation":explanation,**result})
     return {"builds":builds,"message":None if builds else "Không tìm thấy cấu hình trong ngân sách và các ràng buộc hiện tại."}
