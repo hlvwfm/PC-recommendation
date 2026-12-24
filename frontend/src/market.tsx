@@ -4,7 +4,7 @@ import { useMutation,useQueryClient } from '@tanstack/react-query'
 import { Bell, ChevronRight, ExternalLink, GitCompareArrows, Plus, Store, TrendingDown, TrendingUp } from 'lucide-react'
 import { api,params,send,useDebounced,useGet } from './api'
 import { Button } from './components/ui/button'
-import { CategoryIcon,Chart,dateLabel,Empty,Failure,FewPoints,labels,Loading,money,number,PageTitle,Pill,priceLabel,ProductCard,ProductIcon,SearchField,SectionTitle,Select,specLabels,stockLabels,useWorkspace,valueLabel } from './ui'
+import { bundleNote,CategoryIcon,Chart,dateLabel,Empty,Failure,FewPoints,labels,Loading,money,number,PageTitle,Pill,priceLabel,ProductCard,ProductIcon,SearchField,SectionTitle,Select,specLabels,stockLabels,ThirdParty,useWorkspace,valueLabel } from './ui'
 import type { Alert,Detail,Forecast,PriceSeries,Product,SearchResult,Summary } from './types'
 
 function Period({value,onChange}:{value:number;onChange:(days:number)=>void}){
@@ -56,7 +56,7 @@ export function ProductPage(){
   const priceStats=[
     ['Trung bình',p.retailer_count>1?p.average_price:null],
     ['Cao nhất',p.retailer_count>1?p.maximum_price:null],
-    ['Thấp nhất lịch sử',p.historical_min_price!==p.min_price?p.historical_min_price:null],
+    [settings.data?.mode==='live'?'Thấp nhất lịch sử, gồm dữ liệu bên thứ ba':'Thấp nhất lịch sử',p.historical_min_price!==p.min_price?p.historical_min_price:null],
   ] as const
   const priceObserved=p.offers.flatMap(offer=>offer.price!==null&&offer.price===p.min_price&&offer.observed_at?[offer.observed_at]:[]).sort().at(-1)
   return <>
@@ -88,11 +88,12 @@ export function ProductPage(){
     </nav>
     <section id="gia-cua-hang" className="content-section product-anchor"><SectionTitle title="Giá theo cửa hàng">Giá, tồn kho và thời điểm theo dữ liệu đã ghi nhận.</SectionTitle>
       <div className="table-wrap panel"><table><thead><tr><th>Nhà bán lẻ</th><th>Giá bán (₫)</th><th>Giá niêm yết</th><th>Tồn kho</th><th>Quan sát</th><th>Nguồn</th></tr></thead><tbody>{p.offers.map(o=><tr key={o.id}><td>{o.retailer_label}</td><td><strong>{money(o.price)}</strong></td><td>{money(o.list_price)}</td><td><Pill tone={o.stock==='in'?'green':o.stock==='out'?'red':'neutral'}>{stockLabels[o.stock]}</Pill></td><td>{dateLabel(o.observed_at)}</td><td><a href={o.url} target="_blank" rel="noopener noreferrer">Xem nguồn <ExternalLink size={14}/></a></td></tr>)}</tbody></table></div>
+      {p.category==='cpu'&&p.offers.some(o=>o.retailer==='nguyencongpc'&&o.price!==null)&&<p className="muted">{bundleNote}</p>}
     </section>
     <div className="split-layout content-section">
       <section id="lich-su-gia" className="panel price-panel product-anchor"><div className="panel-heading"><div><h2>Lịch sử giá</h2>{history.data?.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}</div><Period value={days} onChange={setDays}/></div>
         {settings.data?.mode==='demo'&&<div className="history-select"><Select aria-label="Nguồn lịch sử giá" value={selectedMode||'demo'} onChange={e=>setMode(e.target.value)}><option value="demo">Lịch sử mô phỏng</option><option value="live">Dữ liệu quan sát từ nhà bán lẻ</option></Select></div>}
-        {history.isError?<Failure error={history.error}/>:history.data?<Chart points={history.data.points} forecast={selectedMode===settings.data?.mode?forecast.data?.predictions:[]}/>:<Loading/>}
+        {history.isError?<Failure error={history.error}/>:history.data?<Chart points={history.data.points} forecast={selectedMode===settings.data?.mode?forecast.data?.predictions:[]} synthetic={history.data.is_synthetic}/>:<Loading/>}
       </section>
       <section className="panel price-panel"><h2>Dự báo giá</h2>{forecast.data?.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}{forecast.isError?<Failure error={forecast.error}/>:forecast.data?<ForecastPanel data={forecast.data}/>:<Loading/>}</section>
     </div>
@@ -120,11 +121,11 @@ export function PricingPage(){
     <section className="panel price-panel"><div className="panel-heading"><div><h2>Xu hướng giá thị trường</h2>{query.data?.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}</div><Period value={days} onChange={setDays}/></div>
       <div className="history-select"><Select aria-label="Danh mục thị trường" value={category} onChange={e=>setCategory(e.target.value)}><option value="">Tất cả danh mục</option>{Object.entries(labels).map(([k,v])=><option value={k} key={k}>{v}</option>)}</Select></div>
       <p className="muted">Giá trung bình của cùng một nhóm sản phẩm. Khi trong kỳ có ít ngày ghi nhận, biểu đồ bắt đầu từ lần ghi nhận gần nhất trước đó.</p>
-      {query.isError?<Failure error={query.error}/>:query.data?<><Chart points={query.data.points}/><FewPoints points={query.data.points}/></>:<Loading/>}</section>
+      {query.isError?<Failure error={query.error}/>:query.data?<><Chart points={query.data.points} synthetic={query.data.is_synthetic}/><FewPoints points={query.data.points}/></>:<Loading/>}</section>
     <div className="split-layout content-section">{(['falling','rising'] as const).map(kind=><section className="panel price-panel" key={kind}>
       <h2 className="icon-heading">{kind==='rising'?<TrendingUp size={21}/>:<TrendingDown size={21}/>} {kind==='rising'?'Giá tăng trong kỳ':'Giá giảm trong kỳ'}</h2>
       {changes.data?.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}
-      {changes.isError?<Failure error={changes.error}/>:changes.data?changes.data[kind].length?<div className="market-list">{changes.data[kind].map(c=><Link key={c.id} to={'/linh-kien/'+c.id}><span>{c.name} <small className="muted">so với {dateLabel(c.since)}</small></span><strong>{money(c.price)}</strong><Pill tone={kind==='rising'?'red':'green'}>{c.change_pct>0?'+':''}{c.change_pct}%</Pill></Link>)}</div>:<Empty title="Chưa ghi nhận biến động trong kỳ."/>:<Loading/>}</section>)}</div>
+      {changes.isError?<Failure error={changes.error}/>:changes.data?changes.data[kind].length?<div className="market-list">{changes.data[kind].map(c=><Link key={c.id} to={'/linh-kien/'+c.id}><span>{c.name} <small className="muted">so với {dateLabel(c.since)}</small></span><strong>{money(c.price)}</strong><Pill tone={kind==='rising'?'red':'green'}>{c.change_pct>0?'+':''}{c.change_pct}%</Pill></Link>)}{!changes.data.is_synthetic&&<ThirdParty dates={changes.data[kind].map(c=>c.since)}/>}</div>:<Empty title="Chưa ghi nhận biến động trong kỳ."/>:<Loading/>}</section>)}</div>
   </>
 }
 
@@ -137,7 +138,7 @@ export function ForecastPage(){
     <div className="split-layout">
       <section className="panel price-panel"><h2>Chọn linh kiện</h2><Select aria-label="Danh mục dự báo" value={category} onChange={e=>{setCategory(e.target.value);setProduct(null)}}>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</Select><ProductPicker key={category} category={category} onPick={setProduct}/></section>
       <section className="panel price-panel"><h2>{product?.name||'Lịch sử và dự báo'}</h2>
-        {history.isError||forecast.isError?<Failure error={history.error||forecast.error}/>:product?history.data&&forecast.data?<><div className="tag-row">{history.data.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}<Link className="text-button" to={'/linh-kien/'+product.id}>Chi tiết linh kiện</Link></div><Chart points={history.data.points} forecast={forecast.data.predictions}/><ForecastPanel data={forecast.data}/></>:<Loading/>:<Empty title="Chọn linh kiện để xem dự báo."/>}
+        {history.isError||forecast.isError?<Failure error={history.error||forecast.error}/>:product?history.data&&forecast.data?<><div className="tag-row">{history.data.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}<Link className="text-button" to={'/linh-kien/'+product.id}>Chi tiết linh kiện</Link></div><Chart points={history.data.points} forecast={forecast.data.predictions} synthetic={history.data.is_synthetic}/><ForecastPanel data={forecast.data}/></>:<Loading/>:<Empty title="Chọn linh kiện để xem dự báo."/>}
       </section>
     </div></>
 }

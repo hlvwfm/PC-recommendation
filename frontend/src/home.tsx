@@ -23,7 +23,7 @@ function MarketStrip({data}:{data:Summary}){
   const stats=[
     {label:'Linh kiện trong danh mục',value:data.components,icon:Boxes},
     {label:'Nhà bán lẻ có giá',value:data.retailers,icon:Store},
-    {label:data.mode==='demo'?'Quan sát giá mô phỏng':'Quan sát giá',value:data.price_records,icon:Activity},
+    {label:data.mode==='demo'?'Quan sát giá mô phỏng':'Quan sát giá, gồm dữ liệu bên thứ ba',value:data.price_records,icon:Activity},
   ]
   return <section className="market-strip" aria-label="Thống kê hệ thống">
     {stats.map(({label,value,icon:Icon})=><div className="strip-stat" key={label}><Icon size={21} strokeWidth={1.55} aria-hidden="true"/><div><strong>{number(value)}</strong><span>{label}</span></div></div>)}
@@ -85,7 +85,7 @@ function MarketDesk({live}:{live:boolean}){
           <Pill tone={Math.abs(change)<.05?'neutral':change<0?'green':'red'}>{changeLabel}</Pill><span>so với {dateLabel(points[0].date)}</span>
         </>}</div>}
         <div className="market-chart">
-          {trend.isError?<Failure error={trend.error}/>:trend.data?<Chart key={category+'/'+days} points={points} label="Giá danh mục trung bình"/>:<Loading/>}
+          {trend.isError?<Failure error={trend.error}/>:trend.data?<Chart key={category+'/'+days} points={points} label="Giá danh mục trung bình" synthetic={trend.data.is_synthetic}/>:<Loading/>}
         </div>
         <FewPoints points={points}/>
       </section>

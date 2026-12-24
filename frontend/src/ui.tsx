@@ -73,12 +73,15 @@ export function ProductCard({item}:{item:Product}){
   </article>
 }
 export function FewPoints({points}:{points:Point[]}){return points.length>0&&points.length<=2?<p className="muted">Mới có {points.length} mốc ghi nhận: {points.map(p=>dateLabel(p.date)).join(', ')}.</p>:null}
-export function Chart({points,forecast=[],label='Giá quan sát'}:{points:Point[];forecast?:Prediction[];label?:string}){
+// Lịch sử nhập từ tệp của bên thứ ba (batch mk-data-2-2026-12-24). Khi hoàn tác lần nhập đó thì bỏ các ghi chú này.
+export function ThirdParty({dates}:{dates:string[]}){return dates.some(d=>d>='2026-10-21'&&d<'2026-12-21')?<p className="muted">Lịch sử từ 21/10 đến 20/12/2026 do bên thứ ba cung cấp, chưa kiểm chứng.</p>:null}
+export const bundleNote='Giá CPU của Nguyễn Công PC có thể là giá khi mua cả bộ PC. Mua lẻ có thể cao hơn.'
+export function Chart({points,forecast=[],label='Giá quan sát',synthetic}:{points:Point[];forecast?:Prediction[];label?:string;synthetic?:boolean}){
   const reduce=useReducedMotion()
   const fillId=useId()
   if(!points.length)return <Empty title="Chưa có dữ liệu giá trong khoảng này."/>
   const rows=[...points.map(p=>({date:p.date,observed:p.price,predicted:p===points.at(-1)&&forecast.length?p.price:undefined,range:undefined})),...forecast.map(p=>({date:p.date,predicted:p.price,observed:undefined,range:[p.lower,p.upper]}))]
-  return <div className="chart" role="img" aria-label={label+' theo thời gian'}>
+  return <><div className="chart" role="img" aria-label={label+' theo thời gian'}>
     <ResponsiveContainer width="100%" height="100%"><ComposedChart data={rows} margin={{left:0,right:15,top:10,bottom:0}}>
       <defs><linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--accent)" stopOpacity=".26"/><stop offset="100%" stopColor="var(--accent)" stopOpacity=".02"/></linearGradient></defs>
       <CartesianGrid stroke="var(--chart-grid)" vertical={false} strokeDasharray="3 5"/>
@@ -88,7 +91,7 @@ export function Chart({points,forecast=[],label='Giá quan sát'}:{points:Point[
       {forecast.length>0&&<Area type="linear" dataKey="range" stroke="none" fill="var(--chart-prediction)" fillOpacity={.13} isAnimationActive={!reduce} animationDuration={650}/>}
       <Area type="linear" dataKey="observed" stroke="var(--accent)" fill={'url(#'+fillId+')'} strokeWidth={2.25} isAnimationActive={!reduce} animationDuration={650} dot={rows.length===1} connectNulls={false}/>
       {forecast.length>0&&<Line type="linear" dataKey="predicted" stroke="var(--chart-prediction)" strokeDasharray="6 5" dot={false} isAnimationActive={!reduce} animationDuration={650} strokeWidth={2}/>}
-    </ComposedChart></ResponsiveContainer></div>
+    </ComposedChart></ResponsiveContainer></div>{!synthetic&&<ThirdParty dates={points.map(p=>p.date)}/>}</>
 }
 export function Metric({label,value,icon,tone='violet'}:{label:string;value:ReactNode;icon?:ReactNode;tone?:string}){return <div className="metric"><span className={'metric-icon '+tone}>{icon||<Activity size={22}/>}</span><div><strong>{value}</strong><span>{label}</span></div></div>}
 export function downloadCsv(name:string,rows:(string|number|null)[][]){

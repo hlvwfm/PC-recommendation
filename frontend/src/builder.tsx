@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { api,send,useGet } from './api'
 import { Button } from './components/ui/button'
 import { ProductPicker } from './market'
-import { CategoryIcon,dateLabel,downloadCsv,Empty,Failure,labels,Loading,money,PageTitle,Pill,priceLabel,ProductIcon,Select,selectedFrom,specLabels,Status,useWorkspace,valueLabel } from './ui'
+import { bundleNote,CategoryIcon,dateLabel,downloadCsv,Empty,Failure,labels,Loading,money,PageTitle,Pill,priceLabel,ProductIcon,Select,selectedFrom,specLabels,Status,useWorkspace,valueLabel } from './ui'
 import type { BuildItem,Choice,Product,Proposed,Report,SavedBuild } from './types'
 
 const fields=['cpu','mainboard','gpu','ram','ssd','hdd','psu','case','cooler','monitor']
@@ -21,7 +21,8 @@ export function Compatibility({data}:{data:Report}){
 
 function PriceDate({items}:{items:BuildItem[]}){
   const oldest=items.flatMap(p=>p.offer?.observed_at?[p.offer.observed_at]:[]).sort()[0]
-  return oldest?<small className="muted">Giá ghi nhận từ {dateLabel(oldest)}</small>:null
+  const bundle=items.some(p=>p.category==='cpu'&&p.offer?.retailer==='nguyencongpc')
+  return <>{oldest&&<small className="muted">Giá ghi nhận từ {dateLabel(oldest)}</small>}{bundle&&<small className="muted">{bundleNote}</small>}</>
 }
 
 export function ProposedCards({builds,budget}:{builds:Proposed[];budget?:number}){
