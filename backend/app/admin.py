@@ -178,9 +178,10 @@ def change_role(user_id:int,body:UserRole,admin:Admin,db:Db) -> dict:
 @router.get("/settings")
 def settings(admin:Admin,db:Db) -> dict:
     from os import getenv
+    from ai_assistant.service import configured
     clock=db.get(Setting,"pipeline")
     return {"mode":MODE,"hour_interval":clock.value["hour_interval"] if clock else float(getenv("PIPELINE_INTERVAL_HOURS","6")),
-            "ai_configured":bool(getenv("OPENAI_API_KEY") and getenv("OPENAI_MODEL")),
+            "ai_configured":configured(),
             "retailers":[dict(code=r.code,label=r.label,enabled=r.enabled) for r in db.scalars(select(Retailer).order_by(Retailer.label))]}
 
 
