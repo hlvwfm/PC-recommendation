@@ -15,6 +15,8 @@ if exist requirements.lock.txt (
   ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto :fail
 )
 call npm.cmd --prefix frontend ci --no-audit --no-fund || goto :fail
+rem Tạo .env trước, vì cấu hình được đọc ngay khi bootstrap khởi động.
+".venv\Scripts\python.exe" -m scripts.bootstrap --env-only || goto :fail
 ".venv\Scripts\python.exe" -m scripts.bootstrap || goto :fail
 echo Sẵn sàng. Chạy start.bat để mở ứng dụng.
 exit /b 0
