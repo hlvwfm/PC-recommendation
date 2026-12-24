@@ -1,12 +1,13 @@
 # Báo cáo kiểm thử PC Insight AI
 
-Ngày kiểm tra 25/12/2026, nhánh `audit-fixes`, trên Windows 11, Python 3.11, Node.js và MySQL 8.4, một máy tính. Dữ liệu gồm 10.580 linh kiện đang hiển thị và 12.249 tin bán. Mọi giá bán hiện tại được ghi nhận ngày 21/12/2026. Migration 0004.
+Ngày kiểm tra 25/12/2026, nhánh `feature/audit-2`, trên Windows 11, Python 3.11, Node.js và MySQL 8.4, một máy tính. Dữ liệu gồm 10.580 linh kiện đang hiển thị và 12.249 tin bán. Mọi giá bán hiện tại được ghi nhận ngày 21/12/2026. Migration 0004.
 
 ## Cách chạy
 
 | Nhóm | Lệnh | Cần có |
 |---|---|---|
 | Không cần mạng hay MySQL | `python -m pytest -m "not integration"` | Không |
+| Phiên đăng nhập trên hai tab | `npm --prefix frontend test` | Không |
 | API | `python -m pytest -m integration` | Website và MySQL đang chạy. Nếu website tắt, pytest ghi SKIPPED, không phải PASSED |
 | Trình duyệt | `python tests/e2e/browser_check.py` | Website đang chạy, `requirements-e2e.txt`, Chromium hoặc Edge |
 | Đánh giá gợi ý cấu hình | `python -m evaluation.builds`, `.ablation`, `.solver` | MySQL đang chạy |
@@ -17,12 +18,13 @@ Kiểm thử API và trình duyệt có ghi dữ liệu, nên đã được ch�
 
 | Nhóm | Số lượng | Đạt | Lỗi | Bỏ qua |
 |---|---:|---:|---:|---:|
-| Không cần mạng hay MySQL | 103 | 103 | 0 | 0 |
+| Không cần mạng hay MySQL | 111 | 111 | 0 | 0 |
+| Phiên đăng nhập trên hai tab | 4 | 4 | 0 | 0 |
 | API trên bản sao | 5 | 5 | 0 | 0 |
-| Trình duyệt, máy tính và điện thoại | 1 kịch bản, 4 lần | 3 lần | 1 lần | 0 |
+| Trình duyệt, máy tính và điện thoại | 1 kịch bản, 5 lần | 3 lần | 2 lần | 0 |
 | Build giao diện (`tsc`, `vite build`) | 1 | 1 | 0 | 0 |
 
-Lần chạy trình duyệt đầu tiên bị lỗi khi máy đang build giao diện cùng lúc. Ba lần sau, khi không có việc khác, đều đạt. Nguyên nhân có thể là quá thời gian chờ, nhưng chưa được xác nhận.
+Hai lần chạy trình duyệt đầu tiên bị lỗi 429, vì một phép kiểm tra khác chạy cùng lúc và cả hai vượt giới hạn 240 yêu cầu mỗi phút của API. Ba lần sau, khi chạy riêng, đều đạt. Vì vậy, hãy chạy kiểm thử trình duyệt và API cách nhau một phút.
 
 | Chức năng | Cách kiểm tra | Kết quả |
 |---|---|---|
