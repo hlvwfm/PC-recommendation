@@ -379,6 +379,15 @@ def test_price_moves_are_reused_until_data_changes(sessions,api):
         part=db.get(Component,1)
         part.active,part.updated_at=False,datetime(2100,1,1)
     assert rising()=={2:1_200_000} and len(reads)==3
+    # Quản trị viên duyệt ghép tin bán: chỉ tin bán và lịch sử giá đổi linh kiện.
+    with sessions.begin() as db:
+        db.add(Component(id=3,match_key="3",category="ssd",name="SSD C",active=True))
+    rising()
+    with sessions.begin() as db:
+        offer=db.get(Offer,2)
+        offer.component_id,offer.updated_at=3,datetime(2100,1,2)
+        db.query(PriceHistory).filter_by(offer_id=2).update({"component_id":3})
+    assert rising()=={3:1_200_000}
 
 
 def test_admin_page_follows_the_assistant_switch(api,sign_in,monkeypatch):

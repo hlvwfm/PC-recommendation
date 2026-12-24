@@ -159,9 +159,10 @@ moves_cache: dict = {}
 
 
 def price_moves(session: Session, days: int, category: str | None = None) -> tuple[date | None, dict]:
-    """Kết quả của read_moves, chỉ đọc lại khi có giá mới hoặc linh kiện thay đổi."""
+    """Kết quả của read_moves, chỉ đọc lại khi có giá mới, linh kiện hoặc tin bán thay đổi."""
     version = tuple(session.execute(select(select(func.max(PriceHistory.id)).scalar_subquery(),
-                                           select(func.max(Component.updated_at)).scalar_subquery())).one())
+                                           select(func.max(Component.updated_at)).scalar_subquery(),
+                                           select(func.max(Offer.updated_at)).scalar_subquery())).one())
     found = moves_cache.get((days,category))
     if found is None or found[0] != version:
         if len(moves_cache) >= 16:

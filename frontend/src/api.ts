@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect,useState } from 'react'
-import type { Tokens } from './types'
+import type { Tokens,User } from './types'
 
 const TOKEN_KEY='pcinsight-session'
 export function readSession():Tokens|null {
@@ -10,6 +10,11 @@ export function saveSession(session:Tokens|null){
   if(session)localStorage.setItem(TOKEN_KEY,JSON.stringify(session))
   else localStorage.removeItem(TOKEN_KEY)
   window.dispatchEvent(new Event('pcinsight-session'))
+}
+// Giữ token đang lưu, vì tab khác có thể vừa gia hạn.
+export function saveUser(user:User){
+  const latest=readSession()
+  if(latest)saveSession({...latest,user})
 }
 let renewal:Promise<Tokens|null>|null=null
 async function refresh(token:string){

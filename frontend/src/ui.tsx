@@ -51,7 +51,7 @@ export function WorkspaceProvider({children}:{children:ReactNode}){
     if(compared.length===4||compared.some(c=>c.category!==p.category)){setNotice('Chọn tối đa 4 linh kiện cùng danh mục');return}
     setCompared(xs=>[...xs,p]);setNotice('Đã thêm vào danh sách so sánh')
   }
-  const signOut=async()=>{try{if(session)await api('/auth/logout',send('POST',{refresh_token:session.refresh_token}))}finally{saveSession(null)}}
+  const signOut=async()=>{const latest=readSession();try{if(latest)await api('/auth/logout',send('POST',{refresh_token:latest.refresh_token}))}finally{saveSession(null)}}
   return <Context.Provider value={{session,selected,compared,put,setSelected,toggle,toast:setNotice,signOut}}>
     {children}<AnimatePresence>{notice&&<motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0}} className="toast" role="status"><Check size={18}/>{notice}</motion.div>}</AnimatePresence>
   </Context.Provider>

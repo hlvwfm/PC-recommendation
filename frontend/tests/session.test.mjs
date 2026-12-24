@@ -46,6 +46,12 @@ test('two tabs renew once and both stay signed in',async()=>{
   assert.equal(one.readSession().refresh_token,'refresh-new')
 })
 
+test('saving the profile in one tab keeps the tokens renewed by another',async()=>{
+  await one.api('/builds',{},true)
+  two.saveUser({id:1,name:'Tên mới'})
+  assert.deepEqual([one.readSession().refresh_token,one.readSession().user.name],['refresh-new','Tên mới'])
+})
+
 test('a rejected token signs out',async()=>{
   failure=401
   await assert.rejects(one.api('/builds',{},true))

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link,useNavigate } from 'react-router-dom'
 import { useMutation,useQueryClient } from '@tanstack/react-query'
 import { Bell, Clipboard, LogOut, Save, Shield, Trash2, UserRound } from 'lucide-react'
-import { api,saveSession,send,useGet } from './api'
+import { api,saveSession,saveUser,send,useGet } from './api'
 import { Button } from './components/ui/button'
 import { dateLabel,Empty,Failure,Loading,money,PageTitle,Pill,Select,selectedFrom,useWorkspace } from './ui'
 import type { Alert,Notification,Product,Report,SavedBuild,Tokens,User } from './types'
@@ -36,7 +36,7 @@ function Profile({session}:{session:Tokens}){
   const notices=useGet<Notification[]>('/notifications',true,true)
   const request=useMutation({mutationFn:async ({path,method,data}:{path:string;method:string;data?:unknown})=>api(path,data===undefined?{method}:send(method,data),true),
     onSuccess:(_,args)=>{const key='/'+args.path.split('/')[1];queryClient.invalidateQueries({queryKey:[key]});toast('Đã cập nhật') }})
-  const profile=useMutation({mutationFn:()=>api<User>('/auth/me',send('PATCH',{name}),true),onSuccess:user=>{saveSession({...session,user});toast('Đã lưu hồ sơ')}})
+  const profile=useMutation({mutationFn:()=>api<User>('/auth/me',send('PATCH',{name}),true),onSuccess:user=>{saveUser(user);toast('Đã lưu hồ sơ')}})
   const password=useMutation({mutationFn:()=>api('/auth/password',send('POST',{current_password:current,new_password:next}),true),
     onSuccess:()=>{saveSession(null);toast('Đã đổi mật khẩu. Hãy đăng nhập lại.')}})
   const load=useMutation({mutationFn:(build:SavedBuild)=>api<Report>('/compatibility',send('POST',{items:build.items,budget:build.budget})),onSuccess:(data,build)=>{
