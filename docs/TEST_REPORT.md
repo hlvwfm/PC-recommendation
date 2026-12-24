@@ -66,6 +66,8 @@ Tỷ lệ cấu hình được xác nhận, với 11 nhu cầu:
 | Tham lam, tối đa 20.000 bước | 16/20 | -8,6% |
 | Ngẫu nhiên, tốt nhất trong 5.000 lần | - | -24,6% |
 
+Điểm của cách tham lam chỉ tính trên 16 yêu cầu tìm được cấu hình. Với cách ngẫu nhiên, lần chạy không tìm được cấu hình hợp lệ được tính 0 điểm.
+
 | Cơ chế bị tắt | Cấu hình trả về | Được xác nhận | Ảnh hưởng |
 |---|---:|---:|---|
 | Không tắt | 60 | 37 | |

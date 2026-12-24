@@ -20,8 +20,8 @@ from .power import RESERVE_W, cpu_watts, gpu_chip, gpu_watts
 
 USES = ("Văn phòng","Học tập","Lập trình","Gaming eSports","Gaming AAA","Thiết kế đồ họa",
         "Dựng phim","Render 3D","AI và Machine Learning","Streaming","Workstation")
-# Mỗi thông số cần cho quy tắc tương thích đáng 3 triệu đồng. Trên 60 cấu hình thử, điểm hiệu năng giảm trung bình 0,9%,
-# nhiều nhất 4,5%, nhỏ hơn sai số của bảng tham chiếu, còn số cấu hình được xác nhận đủ tăng từ 7 lên 39.
+# Mỗi thông số cần cho quy tắc tương thích đáng 3 triệu đồng. Trên 60 cấu hình thử, điểm hiệu năng giảm trung bình khoảng 1%,
+# còn số cấu hình được xác nhận đủ tăng từ 8 lên 37 (reports/evaluation/ablation.json).
 EVIDENCE_W = 3000
 SOLVE_SECONDS = 1.5
 

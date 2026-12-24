@@ -23,6 +23,6 @@ Bộ thu thập lấy Product và Offer từ JSON-LD trên các URL đã nhập,
 
 ## Lịch sử giá của bên thứ ba
 
-Cơ sở dữ liệu có thêm 558.505 dòng lịch sử giá từ 21/10 đến 20/12/2026 do một người ngoài dự án cung cấp. Dự án không tự thu thập các dòng này và **chưa kiểm chứng được nguồn gốc**. Chúng chỉ dùng cho biểu đồ lịch sử, không dùng làm giá bán hiện tại hay để huấn luyện mô hình ước lượng giá. Website ghi nhãn "bên thứ ba cung cấp, chưa kiểm chứng" ở các biểu đồ có dữ liệu này.
+Cơ sở dữ liệu có thêm 558.505 dòng lịch sử giá từ 21/10 đến 20/12/2026 do một người ngoài dự án cung cấp. Dự án không tự thu thập các dòng này và **chưa kiểm chứng được nguồn gốc**. Chúng chỉ dùng cho biểu đồ lịch sử và danh sách giá tăng, giảm, không dùng làm giá bán hiện tại hay để huấn luyện mô hình ước lượng giá. Website ghi nhãn "bên thứ ba cung cấp, chưa kiểm chứng" ở các biểu đồ và danh sách có dữ liệu này.
 
 Mã nguồn gốc dùng giấy phép MIT, xem [LICENSE](../LICENSE).
