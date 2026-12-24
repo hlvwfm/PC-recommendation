@@ -129,7 +129,8 @@ def link_products(session) -> set[int]:
     Không gộp nguồn chỉ dùng để tham chiếu, vì trợ lý và mô hình giá phải bỏ qua cả sản phẩm có nguồn đó."""
     products, shops, links, groups = {}, defaultdict(set), {}, defaultdict(set)
     for component, spec, shop, url in session.execute(select(Component, ComponentSpec, Offer.retailer, Offer.url).join(
-            ComponentSpec, ComponentSpec.component_id == Component.id).join(Offer, Offer.component_id == Component.id).order_by(Component.id)):
+            ComponentSpec, ComponentSpec.component_id == Component.id).join(Offer, Offer.component_id == Component.id).where(
+            Component.active.is_(True)).order_by(Component.id)):
         if not excluded_product(component.name):
             products[component.id] = (component, spec)
             shops[component.id].add(shop)
@@ -140,10 +141,10 @@ def link_products(session) -> set[int]:
                 groups[key].add(id_)
     target_of, changed = {}, set()
     for key, ids in groups.items():
-        members = sorted({target_of.get(id_, id_) for id_ in ids}, key=lambda id_: (not products[id_][0].active, -len(shops[id_]), id_))
+        members = sorted({target_of.get(id_, id_) for id_ in ids}, key=lambda id_: (-len(shops[id_]), id_))
         # CPU cùng model và kiểu đóng gói là một sản phẩm, kể cả khi một cửa hàng đăng hai trang.
         sellers = [(() if key[0] == "cpu" else shops[id_], products[id_][1].values) for id_ in members]
-        if len(members) < 2 or not products[members[0]][0].active or not same_product(sellers):
+        if len(members) < 2 or not same_product(sellers):
             continue
         target, *copies = members
         spec = products[target][1]

@@ -68,6 +68,18 @@ def test_linking_joins_two_shops_and_moves_the_alert(sessions):
         assert db.query(Alert).one().component_id==1
 
 
+def test_linking_leaves_hidden_parts_alone(sessions):
+    with sessions.begin() as db:
+        for id_,shop,active in ((1,"nguyencongpc",False),(2,"hacom",True)):
+            db.add_all([Component(id=id_,match_key=str(id_),category="cpu",name="CPU AMD Ryzen 7 9850X3D",active=active),
+                        ComponentSpec(component_id=id_,values={},provenance={}),
+                        Offer(id=id_,component_id=id_,retailer=shop,url_key=str(id_),url=f"https://x/{id_}",price=3_000_000,stock="in")])
+    with sessions.begin() as db:
+        link_products(db)
+    with sessions() as db:
+        assert {x.id:x.component_id for x in db.query(Offer)}=={1:1,2:2}
+
+
 def add_parts(sessions,rows):
     """rows: (id, nhóm, tên, thông số, giá)"""
     with sessions.begin() as db:
