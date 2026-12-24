@@ -1,3 +1,5 @@
+import pytest
+
 from recommendation.compatibility import evaluate, pair_checks
 from pipeline.normalization import normalize, spec_fields
 from recommendation.power import gpu_chip, gpu_watts
@@ -181,3 +183,56 @@ def test_m2_slots_listed_one_by_one_are_added():
     board=spec_fields("mainboard","Mainboard MSI B760M GAMING PLUS WIFI DDR4",row,"")["specs"]
     assert board["m2_slots"]==2
     assert statuses(pair_checks("mainboard",board,"ssd",{"interface":"nvme"},2))["storage_ssd"]=="compatible"
+
+
+def full_build():
+    specs={"cpu":("CPU Intel Core i5-12400F",{"socket":"LGA1700"}),
+           "mainboard":("Mainboard B660M",{"socket":"LGA1700","chipset":"B660","ddr":"DDR4","form_factor":"MATX","ram_slots":2,"max_ram_gb":64,"m2_slots":1}),
+           "ram":("RAM 16GB DDR4",{"ddr":"DDR4","capacity_gb":16,"modules":2}),
+           "gpu":("VGA RTX 4060 8GB",{"vram_gb":8,"length_mm":240,"power_connectors":"1x 8-pin"}),
+           "ssd":("SSD NVMe 500GB",{"capacity_gb":500,"interface":"nvme"}),
+           "psu":("Nguồn 550W",{"wattage":550,"form_factor":"ATX","length_mm":140,"gpu_connectors":"2 x 8-pin"}),
+           "case":("Vỏ case",{"supported_form_factors":["ATX","MATX"],"gpu_max_mm":330,"cooler_max_mm":160}),
+           "cooler":("Tản nhiệt khí",{"sockets":["LGA1700"],"height_mm":155})}
+    return {key:{"category":key,"name":name,"price":1_000_000,"quantity":1,"specs":values} for key,(name,values) in specs.items()}
+
+
+def test_over_budget_is_not_incompatible():
+    build=full_build()
+    def check(budget):
+        result=evaluate(list(build.values()),budget)
+        return result["status"],statuses(result["checks"])["budget"],result["remaining"]
+    assert check(8_000_000)==("compatible","compatible",0)
+    assert check(7_999_999)==("compatible","incompatible",-1)
+    build["case"]["price"]=None
+    assert check(7_000_000)==("compatible","unknown",None)
+    assert check(6_999_999)==("compatible","incompatible",None)
+    build["ram"]["specs"]["ddr"]="DDR5"
+    assert check(6_999_999)[0]==check(100_000_000)[0]=="incompatible"
+
+
+def bios(cpu,chip):
+    specs={"socket":"X"}
+    checks=evaluate([{"category":"cpu","name":cpu,"price":1,"quantity":1,"specs":specs},
+                     {"category":"mainboard","name":"Bo mạch","price":1,"quantity":1,"specs":{**specs,"chipset":chip}}],None)["checks"]
+    return next(x for x in checks if x["key"]=="bios")
+
+
+@pytest.mark.parametrize("cpus,chips",[
+    (("CPU Intel Core i5-11400F","CPU Intel® Core™ i7 11700K"),("H410","B460","Intel H410")),
+    (("CPU AMD Ryzen 5 1600","CPU AMD Ryzen™ 7 2700X","CPU AMD Ryzen 3 3200G","CPU AMD Ryzen 5 PRO 3400GE"),("A520","B550","AMD B550")),
+    (("CPU Intel Core i5-6500","CPU Intel Core i7-7700K"),("H310","B360","B365","Z370","Z390"))])
+def test_doubtful_cpu_and_chipset_pairs_ask_for_the_cpu_list(cpus,chips):
+    for cpu in cpus:
+        for chip in chips:
+            rule=bios(cpu,chip)
+            assert rule["status"]=="unknown",(cpu,chip)
+            assert f"Chipset {chip.split()[-1]} có thể không hỗ trợ" in rule["message"] and "danh sách CPU" in rule["message"]
+
+
+def test_other_cpu_and_chipset_pairs_keep_their_result():
+    for cpu,chip,status in (("CPU Intel Core i5-12400F","B660","compatible"),("CPU AMD Ryzen 5 5600","B550","warning"),
+                            ("CPU AMD Ryzen 5 3600","B550","compatible"),("CPU Intel Core i5-11400F","Z490","warning"),
+                            ("CPU Intel Core i5-11400F","H510","compatible"),("CPU Intel Core i5-10400F","H410","compatible"),
+                            ("CPU AMD Ryzen 5 2600","B450","compatible"),("CPU Intel Core i5-8400","B360","compatible")):
+        assert bios(cpu,chip)["status"]==status,(cpu,chip)

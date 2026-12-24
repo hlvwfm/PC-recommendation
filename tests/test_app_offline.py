@@ -1,21 +1,51 @@
 """Kiểm tra trên SQLite trong bộ nhớ, không cần MySQL hay ứng dụng đang chạy."""
+import re
+from collections import defaultdict, deque
+from datetime import datetime
+from itertools import product
+
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
-from backend.app.database import Base
-from backend.app.models import Alert, Component, ComponentSpec, Offer
+from backend.app import main
+from backend.app.auth import get_user
+from backend.app.database import Base, get_db
+from backend.app.models import (Alert, Build, BuildItem, Component, ComponentSpec, MatchCandidate, Offer, PipelineRun, PriceHistory,
+                                Retailer, User, Watch)
+from backend.app.market import UpgradeRequest, upgrades
+from pipeline import run_batch
 from pipeline.run_batch import link_products
+from recommendation import service
+from recommendation.compatibility import REQUIRED, cooling_rule, evaluate, evidence
+from recommendation.power import cpu_watts, gpu_watts
 
 
 @pytest.fixture
 def sessions():
-    engine=create_engine("sqlite://")
+    engine=create_engine("sqlite://",connect_args={"check_same_thread":False},poolclass=StaticPool)
     @event.listens_for(engine,"before_cursor_execute",retval=True)
     def mysql_ignore(_conn,_cursor,sql,params,_context,_many):
         return sql.replace("UPDATE IGNORE","UPDATE OR IGNORE"),params
     Base.metadata.create_all(engine)
     return sessionmaker(engine,expire_on_commit=False)
+
+
+@pytest.fixture
+def api(sessions,monkeypatch):
+    def db():
+        with sessions() as session:
+            yield session
+    monkeypatch.setitem(main.app.dependency_overrides,get_db,db)
+    monkeypatch.setattr(main,"buckets",defaultdict(deque))
+    return TestClient(main.app,base_url="http://testserver/api/v1/")
+
+
+@pytest.fixture
+def sign_in(monkeypatch):
+    return lambda role="user":monkeypatch.setitem(main.app.dependency_overrides,get_user,lambda:User(id=1,role=role))
 
 
 def test_linking_joins_two_shops_and_moves_the_alert(sessions):
@@ -30,3 +60,297 @@ def test_linking_joins_two_shops_and_moves_the_alert(sessions):
     with sessions() as db:
         assert {x.id:x.component_id for x in db.query(Offer)}=={1:1,2:1,3:3}
         assert db.query(Alert).one().component_id==1
+
+
+def add_parts(sessions,rows):
+    """rows: (id, nhóm, tên, thông số, giá)"""
+    with sessions.begin() as db:
+        db.add(Retailer(code="hacom",label="HACOM",website=""))
+        for id_,category,name,specs,price in rows:
+            db.add_all([Component(id=id_,match_key=str(id_),category=category,name=name,active=True),
+                        ComponentSpec(component_id=id_,values=specs,provenance={}),
+                        Offer(id=id_,component_id=id_,retailer="hacom",url_key=str(id_),url=f"https://x/{id_}",price=price,stock="in")])
+
+
+def upgrade_ids(sessions,build,category):
+    with sessions() as db:
+        found=upgrades(UpgradeRequest(items=[{"component_id":x} for x in build],category=category,upgrade_budget=9_000_000),db)
+    return [x["component"]["id"] for x in found["choices"]]
+
+
+S1200={"socket":"LGA1200"}
+BOARD={**S1200,"ddr":"DDR4","chipset":"H510"}
+
+
+def test_upgrades_need_a_known_socket_and_ram_type(sessions):
+    add_parts(sessions,[
+        (1,"cpu","CPU Intel Core i3-10105F",{**S1200,"cores":4},2_000_000),(2,"mainboard","Mainboard H510M",BOARD,1_500_000),
+        (3,"ram","RAM 8GB DDR4",{"ddr":"DDR4","capacity_gb":8},500_000),(4,"cooler","Tản nhiệt khí A",{"sockets":["LGA1200"]},300_000),
+        (10,"cpu","CPU AMD Ryzen 9 5950X",{"cores":16},8_000_000),(11,"cpu","CPU Intel Core i7-11700",{**S1200,"cores":8},6_000_000),
+        (20,"mainboard","Mainboard B550M",{"ddr":"DDR4","chipset":"B550"},3_000_000),(21,"mainboard","Mainboard B560M",{**S1200,"chipset":"B560"},2_900_000),
+        (22,"mainboard","Mainboard B560M DDR4",{**BOARD,"chipset":"B560"},2_000_000),
+        (30,"ram","RAM 32GB",{"capacity_gb":32},900_000),(31,"ram","RAM 32GB DDR4",{"ddr":"DDR4","capacity_gb":32},1_500_000),
+        (40,"cooler","Tản nhiệt khí B",{},900_000),(41,"cooler","Tản nhiệt khí C",{"sockets":["AM4"]},800_000),(42,"cooler","Tản nhiệt khí D",{"sockets":["LGA1200"]},700_000)])
+    for category,good in (("cpu",11),("mainboard",22),("ram",31),("cooler",42)):
+        assert upgrade_ids(sessions,(1,2,3,4),category)==[good],category
+
+
+def test_gpu_upgrade_ignores_an_unknown_socket(sessions):
+    add_parts(sessions,[(1,"cpu","CPU Intel Core i5-12400F",{"socket":"LGA1700","cores":6},3_000_000),(2,"mainboard","Mainboard B660M",{"ddr":"DDR4"},2_000_000),
+                        (3,"gpu","VGA GTX 1650 4GB",{"vram_gb":4},3_000_000),(4,"gpu","VGA RTX 4060 8GB",{"vram_gb":8},8_000_000)])
+    assert upgrade_ids(sessions,(1,2,3),"gpu")==[4]
+
+
+def test_upgrades_skip_doubtful_cpu_and_board_pairs(sessions):
+    add_parts(sessions,[(1,"cpu","CPU Intel Core i3-10105F",{**S1200,"cores":4},2_000_000),(2,"mainboard","Mainboard H410M",{**BOARD,"chipset":"H410"},1_000_000),
+                        (3,"cpu","CPU Intel Core i5-11400F",{**S1200,"cores":6},3_000_000),(4,"cpu","CPU Intel Core i5-10400F",{**S1200,"cores":6},2_500_000),
+                        (5,"mainboard","Mainboard H510M",BOARD,900_000)])
+    assert upgrade_ids(sessions,(1,2),"cpu")==[4]
+    assert upgrade_ids(sessions,(3,),"mainboard")==[5]
+
+
+CARD={"power_connectors":"1x 8-pin","length_mm":240}
+SUPPLY={"gpu_connectors":"2 x 8-pin","form_factor":"ATX"}
+SHOP=[
+    (1,"cpu","CPU Intel Core i5-12400F",{"socket":"LGA1700","cores":6},3_000_000),(2,"cpu","CPU Intel Core i5-13400F",{"socket":"LGA1700","cores":10},4_500_000),
+    (3,"cpu","CPU Intel Core i5-11400F",{**S1200,"cores":6},2_000_000),(4,"cpu","CPU Intel Core i3-10105F",{**S1200,"cores":4},2_600_000),
+    (5,"mainboard","Mainboard H610M",{"socket":"LGA1700","ddr":"DDR4","chipset":"H610","form_factor":"MATX","ram_slots":2,"m2_slots":1,"sata_ports":4},1_800_000),
+    (6,"mainboard","Mainboard H410M",{**S1200,"ddr":"DDR4","chipset":"H410","form_factor":"MATX","ram_slots":2,"m2_slots":1,"sata_ports":4},1_000_000),
+    (7,"ram","RAM 16GB (2x8GB) DDR4",{"ddr":"DDR4","capacity_gb":16,"modules":2},1_200_000),
+    (8,"gpu","VGA GTX 1650 4GB",{**CARD,"vram_gb":4},3_000_000),(9,"gpu","VGA RTX 4060 8GB",{**CARD,"vram_gb":8},8_000_000),
+    (10,"gpu","VGA RTX 4070 12GB",{**CARD,"vram_gb":12},14_000_000),(11,"ssd","SSD NVMe 500GB",{"capacity_gb":500,"interface":"nvme"},1_000_000),
+    (12,"psu","Nguồn 350W",{**SUPPLY,"wattage":350},400_000),(13,"psu","Nguồn 450W",{**SUPPLY,"wattage":450},700_000),(14,"psu","Nguồn 550W",{**SUPPLY,"wattage":550},900_000),
+    (15,"case","Vỏ case ATX",{"supported_form_factors":["ATX","MATX"],"gpu_max_mm":330,"cooler_max_mm":160},600_000),
+    (16,"cooler","Tản nhiệt khí",{"sockets":["LGA1700","LGA1200"],"height_mm":155},400_000)]
+HDD=(17,"hdd","HDD 1TB",{"capacity_gb":1000,"interface":"sata"},1_000_000)
+DOUBTFUL_IDS={3,6}
+TITLES={"Tối ưu chi phí":0.6,"Cân bằng":0.8,"Ưu tiên hiệu năng":1.0}
+NORMAL={"Tối ưu chi phí":"Hiệu năng tốt nhất trong khoảng 60% ngân sách, phần còn lại để dành nâng cấp.",
+        "Cân bằng":"Hiệu năng tốt nhất trong khoảng 80% ngân sách.","Ưu tiên hiệu năng":"Hiệu năng tốt nhất trong toàn bộ ngân sách."}
+OTHER="Phương án linh kiện khác; điểm hiệu năng không cao hơn phương án trước."
+
+
+def recommend(sessions,budget,use_case="Gaming eSports",owned=(),**request):
+    with sessions() as db:
+        return service.recommendations(db,service.RecommendRequest(budget=budget,use_case=use_case,owned_items=[{"component_id":x} for x in owned],**request))["builds"]
+
+
+def ids(build):
+    return {item["category"]:item["id"] for item in build["items"]}
+
+
+def load(parts):
+    return cpu_watts(parts["cpu"])+gpu_watts(parts["gpu"])
+
+
+def all_builds(sessions,budget,use_case):
+    """Thử mọi tổ hợp: [(giá trị mục tiêu, điểm, giá, tập mã)]. Luật được viết lại ở đây, trừ evaluate và cooling_rule."""
+    with sessions() as db:
+        pool=service.options(db,service.RecommendRequest(budget=budget,use_case=use_case))
+    assert sum(len(x) for x in pool.values())==sum(row[4]<=budget for row in SHOP)
+    result=[]
+    for combo in product(*(pool[key] for key in REQUIRED)):
+        parts={x["category"]:x for x in combo}
+        price=sum(x["min_price"] for x in combo)
+        report=evaluate([{**x,"price":x["min_price"],"quantity":1} for x in combo],None)
+        if (report["status"]=="incompatible" or price>budget or DOUBTFUL_IDS<={x["id"] for x in combo}
+                or cooling_rule(parts["cpu"],parts["cooler"])["status"]!="compatible"
+                or parts["psu"]["specs"]["wattage"]<1.2*load(parts)+100
+                or use_case in service.GAMING and round(service.cpu_game(parts["cpu"]))<60+round(.4*service.gpu_points(parts["gpu"]))):
+            continue
+        score=sum(x["performance"] for x in combo)
+        value=score*1000+sum(len(x["specs"])*300+evidence(x)*service.EVIDENCE_W-x["min_price"]//1000 for x in combo)
+        result.append((value,score,price,{x["id"] for x in combo}))
+    return result
+
+
+@pytest.mark.parametrize("use_case",["Gaming eSports","Lập trình"])
+def test_solver_and_sentences_equal_trying_every_build(sessions,use_case):
+    add_parts(sessions,SHOP)
+    seen=set()
+    for budget in (10_500_000,13_000_000,16_000_000,20_000_000,25_000_000,40_000_000):
+        left,best=all_builds(sessions,budget,use_case),[]
+        builds={x["title"]:x for x in recommend(sessions,budget,use_case)}
+        for title,share in TITLES.items():
+            inside=[x for x in left if x[2]<=int(share*budget)]
+            if not left:
+                assert title not in builds
+                continue
+            build=builds[title]
+            chosen=set(ids(build).values())
+            mine=next((x for x in left if x[3]==chosen),None)
+            assert mine,(budget,title,chosen)  # đúng luật, trong ngân sách và khác ít nhất hai món
+            assert (build["score"],build["total"])==mine[1:3] and build["remaining"]==budget-mine[2]>=0
+            if inside:
+                assert mine[0]==max(x[0] for x in inside),(budget,title)
+                text=OTHER if best and mine[1]<=max(best) else NORMAL[title]
+            else:
+                assert mine[2]==min(x[2] for x in left),(budget,title)
+                text="Cấu hình rẻ nhất trong các phương án còn lại" if best else "Cấu hình rẻ nhất đáp ứng yêu cầu"
+                text+="." if share==1 else f"; ngân sách chưa đủ để giữ ở mức {share:.0%}."
+            assert build["explanation"]==text,(budget,title)
+            seen.add(text.split(";")[0])
+            best.append(mine[1])
+            left=[x for x in left if len(x[3]&chosen)<=len(REQUIRED)-2]
+    assert OTHER.split(";")[0] in seen and "Cấu hình rẻ nhất đáp ứng yêu cầu" in seen and NORMAL["Tối ưu chi phí"] in seen
+
+
+def test_build_sentences(sessions):
+    add_parts(sessions,SHOP)
+    texts=lambda budget:[x["explanation"] for x in recommend(sessions,budget)]
+    assert texts(25_000_000)==list(NORMAL.values())
+    assert texts(60_000_000)==[NORMAL["Tối ưu chi phí"],OTHER,OTHER]
+    first,*rest=recommend(sessions,11_500_000)
+    assert first["total"]>0.6*11_500_000 and first["explanation"]=="Cấu hình rẻ nhất đáp ứng yêu cầu; ngân sách chưa đủ để giữ ở mức 60%."
+    assert rest and not any("đáp ứng yêu cầu" in x["explanation"] or "tốt nhất" in x["explanation"] and x["score"]<=first["score"] for x in rest)
+
+
+def test_equal_score_is_not_called_the_best(sessions):
+    """Bản thứ hai chỉ khác hãng RAM và SSD, nên điểm bằng bản đầu."""
+    add_parts(sessions,[x for x in SHOP if x[0] in {1,5,7,8,11,13,15,16}]+[(20,"ram","RAM 16GB (2x8GB) DDR4 B",SHOP[6][3],1_250_000),(21,"ssd","SSD NVMe 500GB B",SHOP[10][3],1_050_000)])
+    first,second=recommend(sessions,40_000_000)[:2]
+    assert first["score"]==second["score"] and [x["explanation"] for x in (first,second)]==[NORMAL["Tối ưu chi phí"],OTHER]
+
+
+def test_cheapest_sentence_is_true_with_low_power(sessions):
+    """Hai card dùng chung bộ nguồn 450 W: bản tốn thêm 60 W rẻ hơn 20 nghìn đồng, nên nó mới là cấu hình rẻ nhất."""
+    add_parts(sessions,[x for x in SHOP if x[1]!="gpu"]+[(20,"gpu","VGA GTX 1650 4GB A",{**CARD,"vram_gb":4,"tdp_w":160},3_000_000),
+                                                       (21,"gpu","VGA GTX 1650 4GB B",{**CARD,"vram_gb":4,"tdp_w":100},3_020_000)])
+    first=recommend(sessions,12_000_000,prefer_low_power=True)[0]
+    assert "rẻ nhất đáp ứng" in first["explanation"] and (ids(first)["gpu"],ids(first)["psu"])==(20,13)
+
+
+def test_new_power_supply_has_a_margin_and_an_owned_one_only_has_to_fit(sessions):
+    add_parts(sessions,SHOP)
+    for use_case in ("Gaming eSports","Lập trình"):
+        for budget in (12_000_000,20_000_000,30_000_000):
+            for build in recommend(sessions,budget,use_case):
+                parts={x["category"]:x for x in build["items"]}
+                assert parts["psu"]["specs"]["wattage"]>=1.2*load(parts)+100
+    builds=recommend(sessions,30_000_000,owned=[12])
+    assert builds and all(ids(x)["psu"]==12 and x["estimated_psu_w"]<=350 for x in builds)
+    assert any(ids(x)["gpu"]==9 for x in builds)  # 125+115+100 W vừa đủ, dù dưới mức dư 1,2
+
+
+def test_owned_hdd_does_not_replace_the_ssd(sessions):
+    add_parts(sessions,[*SHOP,HDD])
+    builds=recommend(sessions,20_000_000,owned=[17])
+    assert builds
+    for build in builds:
+        assert ids(build)["ssd"]==11 and ids(build)["hdd"]==17 and len(build["items"])==9
+        assert next(x for x in build["items"] if x["category"]=="hdd")["price"]==0
+
+
+def test_doubtful_pair_is_used_only_when_both_parts_are_owned(sessions):
+    add_parts(sessions,SHOP)
+    pair=lambda build:{ids(build)["cpu"],ids(build)["mainboard"]}
+    # Cặp 3+6 rẻ nhất trong cửa hàng, và CPU 3 mạnh nhất cho bo mạch 6.
+    for owned in ((),(6,),(3,)):
+        for budget in (10_500_000,13_000_000,30_000_000):
+            assert all(pair(x)!=DOUBTFUL_IDS for x in recommend(sessions,budget,"Lập trình",owned)),(owned,budget)
+    assert ids(recommend(sessions,30_000_000,"Lập trình",(6,))[0])["cpu"]==4
+    builds=recommend(sessions,30_000_000,"Lập trình",(3,6))
+    assert builds and all(pair(x)==DOUBTFUL_IDS and x["status"]!="incompatible" for x in builds)
+
+
+def test_big_power_supply_is_reachable_behind_many_cheap_ones(sessions):
+    add_parts(sessions,[x for x in SHOP if x[1] not in {"gpu","psu"}]+[(20,"gpu","VGA RTX 4090 24GB",{**CARD,"vram_gb":24},45_000_000)]
+              +[(30+n,"psu",f"Nguồn 450W mẫu {n}",{**SUPPLY,"wattage":450},400_000+n) for n in range(13)]
+              +[(50,"psu","Nguồn 850W",{**SUPPLY,"wattage":850},2_000_000)])
+    builds=recommend(sessions,100_000_000,"AI và Machine Learning")
+    assert builds and all(ids(x)["psu"]==50 for x in builds)
+
+
+def test_saved_build_opens_when_shops_or_parts_are_gone(sessions,api,sign_in):
+    sign_in()
+    add_parts(sessions,[(1,"cpu","CPU Intel Core i5-12400F",{"socket":"LGA1700"},3_000_000),(2,"ram","RAM 16GB DDR4",{"ddr":"DDR4"},1_000_000),
+                        (3,"ssd","SSD A",{},1_500_000),(4,"ssd","SSD B",{},900_000),(5,"case","Vỏ case",{},600_000),(6,"gpu","VGA RTX 4060",{},8_000_000)])
+    with sessions.begin() as db:
+        db.add_all([Offer(id=n,component_id=1,retailer="hacom",url_key=str(n),url="x",price=price,stock=stock)
+                    for n,price,stock in ((11,3_300_000,"in"),(12,3_200_000,"in"),(13,2_000_000,"out"),(14,None,"in"))])
+        db.add(Offer(id=15,component_id=6,retailer="hacom",url_key="15",url="x",price=None,stock="in"))
+        db.get(Offer,1).stock=db.get(Offer,6).stock="out"
+        db.get(Component,2).active=db.get(Component,5).active=False
+    # (mục đã lưu, nơi bán dùng để tính giá, giá, còn trong danh mục, mã lỗi khi lưu lại nguyên trạng)
+    cases=(({"component_id":1,"offer_id":1},12,3_200_000,True,422),({"component_id":2,"offer_id":2},None,None,False,404),
+           ({"component_id":3,"offer_id":4},3,1_500_000,True,422),({"component_id":5,"owned":True},None,0,False,404),
+           ({"component_id":6,"offer_id":6},None,None,True,422))
+    opened=api.post("compatibility",json={"items":[x[0] for x in cases],"budget":20_000_000})
+    assert opened.status_code==200
+    report=opened.json()
+    assert [(x["offer"] and x["offer"]["id"],x["price"],x["active"]) for x in report["items"]]==[x[1:4] for x in cases]
+    assert all(x["name"] for x in report["items"]) and (report["total"],report["known_total"])==(4_700_000,False)
+    for item,*_,code in cases:
+        assert api.post("builds",json={"name":"Bản cũ","items":[item]}).status_code==code
+        assert api.post("recommendations/upgrades",json={"items":[item],"category":"psu","upgrade_budget":5_000_000}).status_code==code
+    refreshed=[{**x,"offer_id":x.get("offer_id") and (y["offer"] and y["offer"]["id"])} for (x,*_),y in zip(cases,report["items"])]
+    assert api.post("builds",json={"name":"Còn linh kiện đã ẩn","items":refreshed}).status_code==404
+    replaced=[x for x in refreshed if x["component_id"] not in {2,5}]
+    saved=api.post("builds",json={"name":"Bản mới","items":replaced})
+    assert saved.status_code==201 and [x["offer_id"] for x in saved.json()["items"]]==[12,3,None]
+    assert len(api.get("builds").json())==1
+    assert api.get("components/2").status_code==404
+
+
+def test_approved_match_moves_user_data(sessions,api,sign_in,monkeypatch):
+    sign_in("admin")
+    monkeypatch.setattr(run_batch,"aggregate",lambda *_:None)
+    add_parts(sessions,[(1,"cpu","CPU i5-12400F",{"socket":"LGA1700"},3_000_000),(2,"cpu","CPU Intel Core i5-12400F",{"socket":"LGA1700"},3_100_000)])
+    with sessions.begin() as db:
+        db.add_all([Offer(id=3,component_id=1,retailer="hacom",url_key="3",url="x",price=3_200_000,stock="in"),
+                    Build(id=1,user_id=1,name="Một CPU"),Build(id=2,user_id=1,name="Cả hai CPU"),Alert(user_id=1,component_id=1,target=1),
+                    BuildItem(build_id=1,component_id=1,offer_id=1,quantity=1),BuildItem(build_id=2,component_id=1,quantity=1),
+                    BuildItem(build_id=2,component_id=2,quantity=1),
+                    Watch(user_id=1,component_id=1),Watch(user_id=1,component_id=2),Watch(user_id=2,component_id=1),
+                    *(MatchCandidate(id=n,offer_id=n,candidate_id=2,score=90,status="pending") for n in (1,3))])
+    def state():
+        with sessions() as db:
+            return ({(x.build_id,x.component_id) for x in db.query(BuildItem)},{x.component_id for x in db.query(Alert)},
+                    {(x.user_id,x.component_id) for x in db.query(Watch)},db.get(Component,1).active)
+    before=state()
+    assert api.patch("admin/matching/1",json={"approved":True}).status_code==200
+    assert state()==before and before[3]  # sản phẩm cũ còn tin bán 3
+    assert api.patch("admin/matching/3",json={"approved":True}).status_code==200
+    # Người đã theo dõi hoặc đã lưu cả hai giữ nguyên hai dòng.
+    assert state()==({(1,2),(2,1),(2,2)},{2},{(1,1),(1,2),(2,2)},False)
+    assert api.post("compatibility",json={"items":api.get("builds").json()[1]["items"]}).json()["items"][0]["offer"]["id"]==1
+
+
+def test_only_shops_that_sell_are_counted(sessions,api):
+    add_parts(sessions,[(1,"ssd","SSD A",{},1_000_000)])
+    with sessions.begin() as db:
+        db.add_all([Retailer(code=x,label=x,website="") for x in ("phongvu","memoryzone")])
+        db.add_all([Offer(id=2,component_id=1,retailer="phongvu",url_key="2",url="x",price=900_000,stock="out"),
+                    Offer(id=3,component_id=1,retailer="memoryzone",url_key="3",url="x",price=None,stock="in")])
+    found=api.get("components/1").json()
+    assert (found["retailer_count"],found["min_price"],len(found["offers"]))==(1,1_000_000,3)
+
+
+def test_newest_prices_come_from_finished_live_runs(sessions,api):
+    add_parts(sessions,[(1,"ssd","SSD A",{},1),(2,"ssd","SSD B",{},1)])
+    runs=[("live","success"),("live","partial"),("live","failed"),("live","running"),("archive","success"),("demo","success")]
+    with sessions.begin() as db:
+        db.get(Component,2).active=False
+        db.add_all([PipelineRun(id=mode+status,source="hacom",mode=mode,status=status,snapshots=1,ended_at=datetime(2026,12,30-n)) for n,(mode,status) in enumerate(runs)])
+        row=lambda day,run,price,offer=1,synthetic=False:PriceHistory(component_id=offer,offer_id=offer,batch_id=run,observed_at=datetime(2026,12,day),price=price,is_synthetic=synthetic)
+        db.add_all([row(3,"livesuccess",3),row(5,"livepartial",5),row(4,"livesuccess",4),row(6,"livefailed",6),row(7,"liverunning",7),
+                    row(8,"archivesuccess",8),row(9,"livesuccess",9,synthetic=True),row(10,"livesuccess",10,offer=2),row(11,"demosuccess",11)])
+    assert [x["price"] for x in api.get("analytics/live-batch").json()["items"]]==[5,4,3]
+
+
+def test_admin_page_follows_the_assistant_switch(api,sign_in,monkeypatch):
+    sign_in("admin")
+    monkeypatch.setenv("OPENAI_API_KEY","x")
+    monkeypatch.setenv("OPENAI_MODEL","x")
+    for value in ("true","false"):
+        monkeypatch.setenv("OPENAI_ENABLED",value)
+        assert api.get("admin/settings").json()["ai_configured"] is api.get("chat/status").json()["configured"] is (value=="true")
+
+
+def test_every_admin_route_needs_an_admin(api,sign_in):
+    routes=[(method,re.sub(r"\{\w+\}","1",x.path.removeprefix("/api/v1/"))) for x in main.app.routes if x.path.startswith("/api/v1/admin") for method in x.methods]
+    assert len(routes)>=20
+    codes=lambda:{(x,api.request(*x).status_code) for x in routes}
+    assert codes()=={(x,401) for x in routes}
+    sign_in()
+    assert codes()=={(x,403) for x in routes}

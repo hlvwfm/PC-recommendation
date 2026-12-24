@@ -69,7 +69,7 @@ def test_prices_forecast_and_recommendation(client):
         assert predicted["status"]=="available" and predicted["is_synthetic"]
         assert all(predicted["predictions"][i-1]["horizon"]==i for i in (7,14,30))
     suggestions=client.post("/recommendations",json={"budget":20_000_000,"use_case":"Gaming AAA"}).json()
-    assert suggestions["builds"]
+    assert len(suggestions["builds"])==3
     assert all(len(x["items"])==8 and x["status"]!="incompatible" and x["total"]<=20_000_000 for x in suggestions["builds"])
     for build in suggestions["builds"]:
         parts={item["category"]:item for item in build["items"]}
