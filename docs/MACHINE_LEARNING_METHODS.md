@@ -7,4 +7,4 @@
 | Phân cụm | CPU và GPU dùng StandardScaler, K-Means, Silhouette để chọn k và PCA để trực quan hóa. |
 | Tối ưu cấu hình | CP-SAT giải bài toán ngân sách và tương thích. Điểm ước lượng nội bộ hỗ trợ sắp thứ tự. |
 
-Các biến suy ra trực tiếp từ giá mục tiêu được loại khỏi đầu vào hồi quy. Chỉ số trên chuỗi mô phỏng phục vụ kiểm tra kỹ thuật. Chuỗi giá thực cần đủ ngày liên tục để dự báo.
+Các biến suy ra trực tiếp từ giá mục tiêu được loại khỏi đầu vào hồi quy. Chỉ số trên chuỗi mô phỏng phục vụ kiểm tra kỹ thuật. Với giá thật, sai số được tính gộp trên mọi sản phẩm: các ngày đầu dùng để chọn phương pháp, bảy ngày cuối dùng để báo cáo sai số. Kết quả nằm trong `reports/evaluation/forecast.json`.
