@@ -99,3 +99,6 @@ Thu thập Dữ liệu: Selenium, BeautifulSoup
 
 -- Chạy script crawl data
 .\.venv\Scripts\python.exe -m pipeline.run_batch --source gearvn --mode live
+
+
+workflow: audit -> plan -> prototype -> feature -> merge
