@@ -1,0 +1,796 @@
+{
+ "products": 7516,
+ "first_day": "2026-10-21",
+ "last_day": "2026-12-21",
+ "horizons": {
+  "7": {
+   "method": "Naive",
+   "selection_days": 33,
+   "final_days": 7,
+   "selection": {
+    "Naive": {
+     "all": {
+      "mae": 24300,
+      "rmse": 451834,
+      "smape": 0.202,
+      "rows": 237626
+     },
+     "changed_before": {
+      "mae": 65952,
+      "rmse": 886955,
+      "smape": 0.53,
+      "rows": 33013
+     },
+     "price_moved": {
+      "mae": 872111,
+      "rmse": 2706850,
+      "smape": 7.25,
+      "rows": 6621
+     }
+    },
+    "Moving Average": {
+     "all": {
+      "mae": 34264,
+      "rmse": 454267,
+      "smape": 0.297,
+      "rows": 237626
+     },
+     "changed_before": {
+      "mae": 137674,
+      "rmse": 895855,
+      "smape": 1.217,
+      "rows": 33013
+     },
+     "price_moved": {
+      "mae": 796442,
+      "rmse": 2429557,
+      "smape": 6.64,
+      "rows": 6621
+     }
+    },
+    "Seasonal Naive": {
+     "all": {
+      "mae": 61516,
+      "rmse": 677873,
+      "smape": 0.474,
+      "rows": 237626
+     },
+     "changed_before": {
+      "mae": 333831,
+      "rmse": 1620105,
+      "smape": 2.488,
+      "rows": 33013
+     },
+     "price_moved": {
+      "mae": 782574,
+      "rmse": 2529731,
+      "smape": 6.318,
+      "rows": 6621
+     }
+    },
+    "Damped Holt": {
+     "all": {
+      "mae": 34879,
+      "rmse": 431867,
+      "smape": 0.305,
+      "rows": 237626
+     },
+     "changed_before": {
+      "mae": 142098,
+      "rmse": 812208,
+      "smape": 1.269,
+      "rows": 33013
+     },
+     "price_moved": {
+      "mae": 816597,
+      "rmse": 2428910,
+      "smape": 6.882,
+      "rows": 6621
+     }
+    }
+   },
+   "final": {
+    "Naive": {
+     "all": {
+      "mae": 25908,
+      "rmse": 534204,
+      "smape": 0.202,
+      "rows": 50866
+     },
+     "changed_before": {
+      "mae": 77794,
+      "rmse": 1071167,
+      "smape": 0.486,
+      "rows": 10276
+     },
+     "price_moved": {
+      "mae": 867565,
+      "rmse": 3091307,
+      "smape": 6.76,
+      "rows": 1519
+     }
+    },
+    "Moving Average": {
+     "all": {
+      "mae": 32166,
+      "rmse": 514411,
+      "smape": 0.281,
+      "rows": 50866
+     },
+     "changed_before": {
+      "mae": 108772,
+      "rmse": 1022087,
+      "smape": 0.877,
+      "rows": 10276
+     },
+     "price_moved": {
+      "mae": 784444,
+      "rmse": 2774787,
+      "smape": 6.247,
+      "rows": 1519
+     }
+    },
+    "Seasonal Naive": {
+     "all": {
+      "mae": 52759,
+      "rmse": 594710,
+      "smape": 0.418,
+      "rows": 50866
+     },
+     "changed_before": {
+      "mae": 210705,
+      "rmse": 1218817,
+      "smape": 1.557,
+      "rows": 10276
+     },
+     "price_moved": {
+      "mae": 693991,
+      "rmse": 2734574,
+      "smape": 5.404,
+      "rows": 1519
+     }
+    },
+    "Damped Holt": {
+     "all": {
+      "mae": 33071,
+      "rmse": 507064,
+      "smape": 0.288,
+      "rows": 50866
+     },
+     "changed_before": {
+      "mae": 113250,
+      "rmse": 1003749,
+      "smape": 0.91,
+      "rows": 10276
+     },
+     "price_moved": {
+      "mae": 814764,
+      "rmse": 2818909,
+      "smape": 6.478,
+      "rows": 1519
+     }
+    }
+   },
+   "groups": {
+    "changed": {
+     "margin": 0.0274,
+     "changed_share": 0.0735,
+     "rows": 33013,
+     "final": {
+      "coverage": 0.9449,
+      "changed_share": 0.0817,
+      "rows": 10276
+     }
+    },
+    "steady": {
+     "margin": 0.0,
+     "changed_share": 0.0205,
+     "rows": 204613,
+     "final": {
+      "coverage": 0.9833,
+      "changed_share": 0.0167,
+      "rows": 40590
+     }
+    }
+   }
+  },
+  "14": {
+   "method": "Naive",
+   "selection_days": 26,
+   "final_days": 7,
+   "selection": {
+    "Naive": {
+     "all": {
+      "mae": 43490,
+      "rmse": 588986,
+      "smape": 0.346,
+      "rows": 186629
+     },
+     "changed_before": {
+      "mae": 112615,
+      "rmse": 1118199,
+      "smape": 0.86,
+      "rows": 23717
+     },
+     "price_moved": {
+      "mae": 821009,
+      "rmse": 2559084,
+      "smape": 6.533,
+      "rows": 9886
+     }
+    },
+    "Moving Average": {
+     "all": {
+      "mae": 53819,
+      "rmse": 599062,
+      "smape": 0.446,
+      "rows": 186629
+     },
+     "changed_before": {
+      "mae": 193893,
+      "rmse": 1159552,
+      "smape": 1.643,
+      "rows": 23717
+     },
+     "price_moved": {
+      "mae": 776512,
+      "rmse": 2419246,
+      "smape": 6.221,
+      "rows": 9886
+     }
+    },
+    "Seasonal Naive": {
+     "all": {
+      "mae": 78682,
+      "rmse": 801756,
+      "smape": 0.599,
+      "rows": 186629
+     },
+     "changed_before": {
+      "mae": 389542,
+      "rmse": 1891789,
+      "smape": 2.85,
+      "rows": 23717
+     },
+     "price_moved": {
+      "mae": 766050,
+      "rmse": 2550216,
+      "smape": 5.945,
+      "rows": 9886
+     }
+    },
+    "Damped Holt": {
+     "all": {
+      "mae": 56294,
+      "rmse": 574933,
+      "smape": 0.467,
+      "rows": 186629
+     },
+     "changed_before": {
+      "mae": 213369,
+      "rmse": 1059082,
+      "smape": 1.81,
+      "rows": 23717
+     },
+     "price_moved": {
+      "mae": 796643,
+      "rmse": 2386458,
+      "smape": 6.44,
+      "rows": 9886
+     }
+    }
+   },
+   "final": {
+    "Naive": {
+     "all": {
+      "mae": 39926,
+      "rmse": 566510,
+      "smape": 0.334,
+      "rows": 50828
+     },
+     "changed_before": {
+      "mae": 108046,
+      "rmse": 1088713,
+      "smape": 0.784,
+      "rows": 9506
+     },
+     "price_moved": {
+      "mae": 779031,
+      "rmse": 2502390,
+      "smape": 6.514,
+      "rows": 2605
+     }
+    },
+    "Moving Average": {
+     "all": {
+      "mae": 45166,
+      "rmse": 558611,
+      "smape": 0.384,
+      "rows": 50828
+     },
+     "changed_before": {
+      "mae": 136064,
+      "rmse": 1066665,
+      "smape": 1.051,
+      "rows": 9506
+     },
+     "price_moved": {
+      "mae": 735107,
+      "rmse": 2416354,
+      "smape": 5.999,
+      "rows": 2605
+     }
+    },
+    "Seasonal Naive": {
+     "all": {
+      "mae": 64796,
+      "rmse": 611093,
+      "smape": 0.52,
+      "rows": 50828
+     },
+     "changed_before": {
+      "mae": 241022,
+      "rmse": 1210793,
+      "smape": 1.78,
+      "rows": 9506
+     },
+     "price_moved": {
+      "mae": 599418,
+      "rmse": 2018166,
+      "smape": 5.021,
+      "rows": 2605
+     }
+    },
+    "Damped Holt": {
+     "all": {
+      "mae": 48518,
+      "rmse": 568698,
+      "smape": 0.427,
+      "rows": 50828
+     },
+     "changed_before": {
+      "mae": 153985,
+      "rmse": 1094796,
+      "smape": 1.282,
+      "rows": 9506
+     },
+     "price_moved": {
+      "mae": 771620,
+      "rmse": 2480766,
+      "smape": 6.398,
+      "rows": 2605
+     }
+    }
+   },
+   "groups": {
+    "changed": {
+     "margin": 0.0503,
+     "changed_share": 0.1473,
+     "rows": 23717,
+     "final": {
+      "coverage": 0.953,
+      "changed_share": 0.137,
+      "rows": 9506
+     }
+    },
+    "steady": {
+     "margin": 0.0,
+     "changed_share": 0.0392,
+     "rows": 162912,
+     "final": {
+      "coverage": 0.9685,
+      "changed_share": 0.0315,
+      "rows": 41322
+     }
+    }
+   }
+  },
+  "30": {
+   "method": "Naive",
+   "selection_days": 12,
+   "final_days": 6,
+   "selection": {
+    "Naive": {
+     "all": {
+      "mae": 81060,
+      "rmse": 798017,
+      "smape": 0.637,
+      "rows": 85072
+     },
+     "changed_before": {
+      "mae": 227867,
+      "rmse": 1681234,
+      "smape": 1.657,
+      "rows": 7807
+     },
+     "price_moved": {
+      "mae": 855147,
+      "rmse": 2591972,
+      "smape": 6.718,
+      "rows": 8064
+     }
+    },
+    "Moving Average": {
+     "all": {
+      "mae": 89790,
+      "rmse": 805075,
+      "smape": 0.713,
+      "rows": 85072
+     },
+     "changed_before": {
+      "mae": 322997,
+      "rmse": 1717512,
+      "smape": 2.488,
+      "rows": 7807
+     },
+     "price_moved": {
+      "mae": 828749,
+      "rmse": 2525286,
+      "smape": 6.493,
+      "rows": 8064
+     }
+    },
+    "Seasonal Naive": {
+     "all": {
+      "mae": 113138,
+      "rmse": 970380,
+      "smape": 0.856,
+      "rows": 85072
+     },
+     "changed_before": {
+      "mae": 577425,
+      "rmse": 2479513,
+      "smape": 4.046,
+      "rows": 7807
+     },
+     "price_moved": {
+      "mae": 830839,
+      "rmse": 2766474,
+      "smape": 6.309,
+      "rows": 8064
+     }
+    },
+    "Damped Holt": {
+     "all": {
+      "mae": 92819,
+      "rmse": 774567,
+      "smape": 0.742,
+      "rows": 85072
+     },
+     "changed_before": {
+      "mae": 356002,
+      "rmse": 1557146,
+      "smape": 2.801,
+      "rows": 7807
+     },
+     "price_moved": {
+      "mae": 843880,
+      "rmse": 2461132,
+      "smape": 6.716,
+      "rows": 8064
+     }
+    }
+   },
+   "final": {
+    "Naive": {
+     "all": {
+      "mae": 70238,
+      "rmse": 735797,
+      "smape": 0.542,
+      "rows": 43335
+     },
+     "changed_before": {
+      "mae": 172844,
+      "rmse": 1371784,
+      "smape": 1.172,
+      "rows": 5431
+     },
+     "price_moved": {
+      "mae": 816675,
+      "rmse": 2508983,
+      "smape": 6.302,
+      "rows": 3727
+     }
+    },
+    "Moving Average": {
+     "all": {
+      "mae": 72507,
+      "rmse": 640954,
+      "smape": 0.605,
+      "rows": 43335
+     },
+     "changed_before": {
+      "mae": 190955,
+      "rmse": 916465,
+      "smape": 1.677,
+      "rows": 5431
+     },
+     "price_moved": {
+      "mae": 753594,
+      "rmse": 2136436,
+      "smape": 6.043,
+      "rows": 3727
+     }
+    },
+    "Seasonal Naive": {
+     "all": {
+      "mae": 102883,
+      "rmse": 776191,
+      "smape": 0.846,
+      "rows": 43335
+     },
+     "changed_before": {
+      "mae": 433331,
+      "rmse": 1539196,
+      "smape": 3.601,
+      "rows": 5431
+     },
+     "price_moved": {
+      "mae": 699262,
+      "rmse": 2006112,
+      "smape": 5.643,
+      "rows": 3727
+     }
+    },
+    "Damped Holt": {
+     "all": {
+      "mae": 81030,
+      "rmse": 728274,
+      "smape": 0.647,
+      "rows": 43335
+     },
+     "changed_before": {
+      "mae": 258961,
+      "rmse": 1339370,
+      "smape": 2.008,
+      "rows": 5431
+     },
+     "price_moved": {
+      "mae": 806087,
+      "rmse": 2439835,
+      "smape": 6.276,
+      "rows": 3727
+     }
+    }
+   },
+   "groups": {
+    "changed": {
+     "margin": 0.0691,
+     "changed_share": 0.3084,
+     "rows": 7807,
+     "final": {
+      "coverage": 0.9687,
+      "changed_share": 0.2559,
+      "rows": 5431
+     }
+    },
+    "steady": {
+     "margin": 0.0336,
+     "changed_share": 0.0732,
+     "rows": 77265,
+     "final": {
+      "coverage": 0.9596,
+      "changed_share": 0.0617,
+      "rows": 37904
+     }
+    }
+   }
+  }
+ },
+ "never_changed_share": 0.7785,
+ "changes_per_day": {
+  "median": 40.0,
+  "last_day": 224
+ },
+ "without_last_day": {
+  "7": {
+   "method": "Naive",
+   "final": {
+    "mae": 26213,
+    "rmse": 556262,
+    "smape": 0.197,
+    "rows": 50811
+   }
+  },
+  "14": {
+   "method": "Naive",
+   "final": {
+    "mae": 39927,
+    "rmse": 580201,
+    "smape": 0.325,
+    "rows": 50737
+   }
+  },
+  "30": {
+   "method": "Naive",
+   "final": {
+    "mae": 69792,
+    "rmse": 743164,
+    "smape": 0.541,
+    "rows": 50554
+   }
+  }
+ },
+ "lightgbm": {
+  "7": {
+   "selection": {
+    "days": 21,
+    "LightGBM": {
+     "all": {
+      "mae": 20550,
+      "rmse": 363864,
+      "smape": 0.173,
+      "rows": 152302
+     },
+     "changed_before": {
+      "mae": 49604,
+      "rmse": 596004,
+      "smape": 0.436,
+      "rows": 25192
+     },
+     "price_moved": {
+      "mae": 797736,
+      "rmse": 2270415,
+      "smape": 6.731,
+      "rows": 3900
+     }
+    },
+    "Naive": {
+     "all": {
+      "mae": 21178,
+      "rmse": 379619,
+      "smape": 0.18,
+      "rows": 152302
+     },
+     "changed_before": {
+      "mae": 53397,
+      "rmse": 652715,
+      "smape": 0.475,
+      "rows": 25192
+     },
+     "price_moved": {
+      "mae": 827019,
+      "rmse": 2372293,
+      "smape": 7.018,
+      "rows": 3900
+     }
+    },
+    "rows_differing_over_half_pct": 104
+   },
+   "final": {
+    "days": 7,
+    "LightGBM": {
+     "all": {
+      "mae": 25056,
+      "rmse": 518177,
+      "smape": 0.197,
+      "rows": 50866
+     },
+     "changed_before": {
+      "mae": 73578,
+      "rmse": 1031460,
+      "smape": 0.46,
+      "rows": 10276
+     },
+     "price_moved": {
+      "mae": 836085,
+      "rmse": 2998069,
+      "smape": 6.472,
+      "rows": 1519
+     }
+    },
+    "Naive": {
+     "all": {
+      "mae": 25908,
+      "rmse": 534204,
+      "smape": 0.202,
+      "rows": 50866
+     },
+     "changed_before": {
+      "mae": 77794,
+      "rmse": 1071167,
+      "smape": 0.486,
+      "rows": 10276
+     },
+     "price_moved": {
+      "mae": 867565,
+      "rmse": 3091307,
+      "smape": 6.76,
+      "rows": 1519
+     }
+    },
+    "rows_differing_over_half_pct": 37
+   }
+  },
+  "14": {
+   "selection": {
+    "days": 7,
+    "LightGBM": {
+     "all": {
+      "mae": 35639,
+      "rmse": 443676,
+      "smape": 0.299,
+      "rows": 50675
+     },
+     "changed_before": {
+      "mae": 97628,
+      "rmse": 835260,
+      "smape": 0.773,
+      "rows": 8763
+     },
+     "price_moved": {
+      "mae": 733968,
+      "rmse": 2015640,
+      "smape": 6.151,
+      "rows": 2455
+     }
+    },
+    "Naive": {
+     "all": {
+      "mae": 35652,
+      "rmse": 444049,
+      "smape": 0.299,
+      "rows": 50675
+     },
+     "changed_before": {
+      "mae": 97703,
+      "rmse": 836407,
+      "smape": 0.775,
+      "rows": 8763
+     },
+     "price_moved": {
+      "mae": 735917,
+      "rmse": 2017448,
+      "smape": 6.171,
+      "rows": 2455
+     }
+    },
+    "rows_differing_over_half_pct": 34
+   },
+   "final": {
+    "days": 7,
+    "LightGBM": {
+     "all": {
+      "mae": 39901,
+      "rmse": 565796,
+      "smape": 0.333,
+      "rows": 50828
+     },
+     "changed_before": {
+      "mae": 107913,
+      "rmse": 1086727,
+      "smape": 0.779,
+      "rows": 9506
+     },
+     "price_moved": {
+      "mae": 777403,
+      "rmse": 2499177,
+      "smape": 6.487,
+      "rows": 2605
+     }
+    },
+    "Naive": {
+     "all": {
+      "mae": 39926,
+      "rmse": 566510,
+      "smape": 0.334,
+      "rows": 50828
+     },
+     "changed_before": {
+      "mae": 108046,
+      "rmse": 1088713,
+      "smape": 0.784,
+      "rows": 9506
+     },
+     "price_moved": {
+      "mae": 779031,
+      "rmse": 2502390,
+      "smape": 6.514,
+      "rows": 2605
+     }
+    },
+    "rows_differing_over_half_pct": 33
+   }
+  }
+ }
+}

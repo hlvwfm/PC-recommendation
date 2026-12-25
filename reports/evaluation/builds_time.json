@@ -6,38 +6,47 @@
   "builds": 60,
   "dropped_by_final_check": 0,
   "status": {
-   "unknown": 23,
-   "compatible": 37
+   "compatible": 40,
+   "unknown": 20
   },
   "over_budget": 0,
   "under_powered": 0,
   "below_margin": 0,
+  "below_recommended_psu": 0,
+  "whole_pc_price": 0,
   "doubtful_pair": 0,
   "false_share": 0,
-  "oldest_price": "2026-12-21 00:26:09",
+  "oldest_price": "2026-12-21 00:25:22",
   "checks_per_build": {
-   "compatible": 15.85,
-   "warning": 0.63,
-   "unknown": 0.52
+   "compatible": 15.83,
+   "warning": 0.98,
+   "unknown": 0.55
   },
   "unknown_rules": {
-   "gpu_power": 9,
-   "psu_length": 8,
-   "cooler_height": 6,
-   "board_case": 2,
-   "gpu_length": 2,
-   "bios": 2,
-   "storage_ssd": 1,
-   "psu_case": 1
+   "gpu_power": 11,
+   "psu_length": 11,
+   "storage_ssd": 4,
+   "gpu_length": 3,
+   "board_case": 1,
+   "psu_case": 1,
+   "cooler_height": 1,
+   "radiator": 1
   },
   "budget_used_pct": {
-   "Tối ưu chi phí": 57.1,
-   "Cân bằng": 74.1,
-   "Ưu tiên hiệu năng": 89.1
+   "Tối ưu chi phí": 56.2,
+   "Cân bằng": 72.9,
+   "Ưu tiên hiệu năng": 87.9
   },
-  "different_cpu": 11,
-  "different_gpu": 17,
-  "seconds_median": 2.46,
-  "seconds_max": 3.53
+  "different_cpu": 12,
+  "different_gpu": 13,
+  "no_card": 15,
+  "no_card_confirmed": 15,
+  "by_shops": {
+   "3": 23,
+   "4": 36,
+   "5": 1
+  },
+  "seconds_median": 1.23,
+  "seconds_max": 1.61
  }
 }

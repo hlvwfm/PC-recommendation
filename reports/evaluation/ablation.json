@@ -2,34 +2,34 @@
  "Đầy đủ": {
   "solved": 60,
   "returned": 60,
-  "confirmed": 37,
+  "confirmed": 40,
   "incompatible": 0,
   "under_powered": 0,
   "unbalanced": 0
  },
  "Bỏ các cặp xung đột": {
   "solved": 60,
-  "returned": 0,
-  "confirmed": 0,
-  "incompatible": 60,
+  "returned": 4,
+  "confirmed": 1,
+  "incompatible": 56,
   "under_powered": 0,
   "unbalanced": 0
  },
  "Bỏ ràng buộc công suất": {
   "solved": 60,
-  "returned": 10,
-  "confirmed": 7,
+  "returned": 23,
+  "confirmed": 19,
   "incompatible": 0,
-  "under_powered": 50,
+  "under_powered": 37,
   "unbalanced": 0
  },
  "Bỏ cân bằng CPU và GPU": {
   "solved": 60,
   "returned": 60,
-  "confirmed": 37,
+  "confirmed": 40,
   "incompatible": 0,
   "under_powered": 0,
-  "unbalanced": 1,
+  "unbalanced": 0,
   "score_change_pct": {
    "mean": 0.0,
    "worst": 0.0
@@ -38,7 +38,7 @@
  "Bỏ mức giá sàn của GPU": {
   "solved": 60,
   "returned": 60,
-  "confirmed": 37,
+  "confirmed": 40,
   "incompatible": 0,
   "under_powered": 0,
   "unbalanced": 0,
@@ -50,25 +50,25 @@
  "Bỏ ứng viên không bị lấn át": {
   "solved": 60,
   "returned": 60,
-  "confirmed": 28,
+  "confirmed": 23,
   "incompatible": 0,
   "under_powered": 0,
   "unbalanced": 0,
   "score_change_pct": {
-   "mean": -5.7,
-   "worst": -31.4
+   "mean": -5.9,
+   "worst": -28.6
   }
  },
  "Bỏ điểm thưởng thông số rõ ràng": {
   "solved": 60,
   "returned": 60,
-  "confirmed": 8,
+  "confirmed": 9,
   "incompatible": 0,
   "under_powered": 0,
   "unbalanced": 0,
   "score_change_pct": {
-   "mean": 1.1,
-   "worst": -0.7
+   "mean": 1.0,
+   "worst": 0.0
   }
  }
 }

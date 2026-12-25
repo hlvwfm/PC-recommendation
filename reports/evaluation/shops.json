@@ -1,0 +1,68 @@
+{
+ "Mọi giá, không giới hạn": {
+  "found": "20/20",
+  "confirmed": 11,
+  "score_change_pct": {
+   "mean": 3.7,
+   "worst": -0.5
+  },
+  "price_change_pct": -0.5,
+  "by_shops": {
+   "2": 3,
+   "3": 2,
+   "4": 15
+  }
+ },
+ "Giá mua lẻ, không giới hạn": {
+  "found": "20/20",
+  "confirmed": 12,
+  "score_change_pct": {
+   "mean": 0.0,
+   "worst": 0.0
+  },
+  "price_change_pct": 0.0,
+  "by_shops": {
+   "3": 8,
+   "4": 11,
+   "5": 1
+  }
+ },
+ "Giá mua lẻ, tối đa 3 cửa hàng": {
+  "found": "20/20",
+  "confirmed": 12,
+  "score_change_pct": {
+   "mean": -0.6,
+   "worst": -2.6
+  },
+  "price_change_pct": 0.6,
+  "by_shops": {
+   "3": 20
+  }
+ },
+ "Giá mua lẻ, tối đa 2 cửa hàng": {
+  "found": "20/20",
+  "confirmed": 1,
+  "score_change_pct": {
+   "mean": -3.1,
+   "worst": -8.7
+  },
+  "price_change_pct": 3.0,
+  "by_shops": {
+   "2": 20
+  }
+ },
+ "Giá mua lẻ, chỉ món còn hàng": {
+  "found": "20/20",
+  "confirmed": 4,
+  "score_change_pct": {
+   "mean": -9.6,
+   "worst": -47.4
+  },
+  "price_change_pct": 7.3,
+  "by_shops": {
+   "3": 3,
+   "4": 10,
+   "5": 7
+  }
+ }
+}
