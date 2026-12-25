@@ -2,7 +2,8 @@ import pytest
 
 from recommendation.compatibility import evaluate, pair_checks
 from pipeline.normalization import normalize, spec_fields
-from recommendation.power import gpu_chip, gpu_watts
+from recommendation.performance import has_graphics
+from recommendation.power import gpu_chip, gpu_watts, recommended_psu
 from recommendation.service import suitable
 
 
@@ -137,6 +138,16 @@ def test_size_and_connector_parsing():
     assert pcie_connectors("1 x 24-pin, 6 x SATA") is None
 
 
+@pytest.mark.parametrize("cpu,sockets,expected",[
+    ("LGA1851",["AM4","LGA1700"],"compatible"),("LGA1851",["AM5","LGA1851"],"compatible"),
+    ("LGA1700",["AM4","LGA1200"],"incompatible"),("LGA1851",["AM4","LGA1200"],"incompatible"),("LGA1200",["AM4","LGA1700"],"incompatible"),
+    ("AM5",["LGA1700","LGA1851"],"unknown"),("LGA1700",["AM4","AM5"],"unknown"),
+    ("AM5",["AM4","LGA1700"],"incompatible"),("LGA1700",["SP3","TR4"],"incompatible"),("LGA1700",None,"unknown")])
+def test_cooler_sockets(cpu,sockets,expected):
+    rule,=pair_checks("cpu",{"socket":cpu},"cooler",{"sockets":sockets})
+    assert (rule["key"],rule["status"])==("cooler_socket",expected)
+
+
 def test_cooler_bound_and_atx_board_case():
     case={"cooler_max_mm":150,"supported_form_factors":["ATX","MATX"]}
     assert statuses(pair_checks("cooler",{"height_max_mm":132},"case",case))["cooler_height"]=="compatible"
@@ -242,3 +253,27 @@ def test_other_cpu_and_chipset_pairs_keep_their_result():
 def test_sata3_is_read_as_sata_but_msata_is_not():
     read=lambda name:spec_fields("ssd",name,{},"")["specs"].get("interface")
     assert [read(f"Ổ cứng SSD AGI 256GB {x}") for x in ("2.5 inch SATA3","SATA III","SATAIII","SATA 3","M.2 NVMe SATA3","mSATA")]==["sata","sata","sata","sata","nvme",None]
+
+
+@pytest.mark.parametrize("name,socket,expected",[
+    ("CPU Intel Core i5-13400F (up to 4.6Ghz)","LGA1700",False),("CPU Intel Core i5-13400 TRAY NEW","LGA1700",True),
+    ("CPU Intel Core i5-14600KF (Tray)","LGA1700",False),("CPU Intel Core I9-12900KS (5.20 GHz)","LGA1700",True),
+    ("CPU Intel Core I7 8086K 4.0 Ghz","LGA1151",True),("CPU Intel Core I9-9900X (3.5GHz)","LGA2066",False),
+    ("CPU Intel Core Ultra 7-265 (20 nhân)","LGA1851",True),("CPU Intel Core Ultra 5 225F (UP TO 4.9Ghz)","LGA1851",False),
+    ("CPU Intel Pentium Gold G6405 (2 Nhân)","LGA1200",True),("CPU Intel Xeon E5-2680v3","LGA2011",False),
+    ("CPU AMD Ryzen 5 4500 (3.6 GHz)","AM4",False),("CPU AMD Ryzen 5 PRO 4650G Up to 4.2GHz","AM4",True),("CPU AMD Ryzen 5 5500GT","AM4",True),
+    ("CPU AMD Ryzen 5 7600 (3.8 GHz)","AM5",True),("CPU AMD Ryzen 9 9950X3D2 Dual Edition","AM5",True),("CPU AMD Ryzen Ryzen 5 7500F","AM5",False),
+    ("CPU AMD Ryzen Ryzen 5 8700F (4.1 GHz)","AM5",False),("CPU AMD Ryzen 7 8700G","AM5",True),("CPU AMD Ryzen Threadripper 7960X","STR5",False),
+    ("Bộ vi xử lý AMD Athlon 3000G / 3.5GHz","AM4",True),("CPU Intel Core i5-12400",None,False)])
+def test_built_in_graphics_by_model_name(name,socket,expected):
+    assert has_graphics({"name":name,"specs":{"socket":socket}}) is expected
+
+
+def test_recommended_power_supply_is_a_warning():
+    def rule(watts):
+        parts=[{"category":"cpu","name":"CPU Intel Core i5-12400F","price":1,"quantity":1,"specs":{}},{"category":"gpu","name":"VGA RTX 4070 12GB","price":1,"quantity":1,"specs":{}},
+               {"category":"psu","name":"Nguồn","price":1,"quantity":1,"specs":{"wattage":watts}}]
+        return {x["key"]:x["status"] for x in evaluate(parts,None)["checks"]}
+    assert rule(650)["psu_recommended"]=="compatible" and rule(550)["psu_recommended"]=="warning"
+    assert rule(400)["psu"]=="incompatible" and "psu_recommended" not in rule(400)
+    assert [recommended_psu({"name":f"VGA RTX 3050 {gb}GB","specs":{"vram_gb":gb}}) for gb in (6,8)]==[450,550]

@@ -79,6 +79,18 @@ def cpu_family(name: str) -> tuple[str, int | None]:
     return "other", None
 
 
+def has_graphics(cpu: dict) -> bool:
+    """CPU xuất được hình khi không có card rời. Xét theo tên mẫu vì cửa hàng ghi sai, ví dụ ghi i5-13400F có UHD 730. Không chắc thì trả False.
+    Intel: đuôi F và dòng X không có đồ họa. AMD: đuôi G và GT có, Ryzen 7000 và 9000 trên AM5 có trừ đuôi F."""
+    title, socket = plain(cpu.get("name","")), cpu["specs"].get("socket")
+    if socket in {"LGA1151","LGA1200","LGA1700","LGA1851"}:
+        match = re.search(r"\b(?:i[3579][\s-]*\d{4,5}|ultra\s*[3579][\s-]*\d{3}|g\d{4})([a-z]*)", title)
+        return bool(match) and not re.search(r"[fx]", match[1])
+    if socket in {"AM4","AM5"} and (match := re.search(r"\b(?:ryzen|athlon)\D*(?:[3579]\s+(?:pro\s+)?)?(\d)\d{3}([a-z0-9]*)", title)):
+        return "g" in match[2] or socket == "AM5" and match[1] in "79" and "f" not in match[2]
+    return False
+
+
 def cpu_single(name: str) -> float:
     title = plain(name)
     kind, generation = cpu_family(name)

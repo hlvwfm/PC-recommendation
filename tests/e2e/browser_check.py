@@ -104,6 +104,59 @@ def check_empty_budget(page: Page) -> None:
     expect(budget).to_have_value("")
 
 
+def check_office_and_forecast(page: Page, report: Path) -> None:
+    """Máy văn phòng không có card rời, giới hạn cửa hàng và trang dự báo."""
+    page.goto(URL + "/goi-y-cau-hinh", wait_until="domcontentloaded")
+    page.get_by_label("Mục đích sử dụng").select_option("Văn phòng")
+    page.get_by_role("button", name="Tiếp tục").click()
+    page.get_by_label("Ngân sách (₫)").fill("15000000")
+    page.get_by_role("button", name="Tiếp tục").click()
+    page.get_by_label("Số cửa hàng tối đa").select_option("3")
+    page.get_by_role("button", name="Tạo cấu hình").click()
+    card = page.locator(".proposal").first
+    expect(card).to_be_visible(timeout=25000)
+    expect(card.get_by_text("Dùng đồ họa tích hợp trong CPU")).to_be_visible()
+    for shops in page.locator(".proposal .build-kpis div:nth-child(2) strong").all_inner_texts():
+        assert int(shops) <= 3, shops
+    # Đổi một món hết hàng: tên và tổng giá đổi theo, và món cũ không được gợi ý lại.
+    row = card.locator(".specs-list > div").filter(has=page.get_by_text("Bộ nhớ RAM", exact=True))
+    expect(row.locator(".shop-links a").first).to_have_attribute("href", re.compile("^https://"))
+    old, total = row.locator("dd > a").inner_text(), card.get_by_role("heading").inner_text()
+    row.get_by_role("button", name="Hết hàng? Tìm món khác").click()
+    choice = row.locator(".replacements > div").first
+    new = choice.get_by_role("link").inner_text()
+    page.screenshot(path=report / "website-replace.png", full_page=True, animations="disabled")
+    choice.get_by_role("button", name="Chọn").click()
+    expect(row.locator("dd > a")).to_have_text(new)
+    expect(card.get_by_role("heading")).not_to_have_text(total)
+    row.get_by_role("button", name="Hết hàng? Tìm món khác").click()
+    expect(row.locator(".replacements a").first).to_be_visible()
+    assert old not in row.locator(".replacements a").all_inner_texts()
+    # Xem một linh kiện rồi quay lại thì phương án và món đã đổi vẫn còn.
+    row.locator("dd > a").click()
+    expect(page.get_by_role("heading", name="Giá theo cửa hàng")).to_be_visible()
+    page.go_back()
+    expect(row.locator("dd > a")).to_have_text(new)
+    expect(page.get_by_label("Số cửa hàng tối đa")).to_have_value("3")
+    page.get_by_label("Chỉ chọn món còn hàng").check()
+    with page.expect_response("**/api/v1/recommendations", timeout=25000):
+        page.get_by_role("button", name="Tạo cấu hình").click()
+    expect(row.locator(".shop-links")).to_contain_text("Còn hàng")
+    for part in card.locator(".shop-links").all():
+        assert "Còn hàng" in part.inner_text(), part.inner_text()
+    page.screenshot(path=report / "website-office.png", full_page=True, animations="disabled")
+
+    page.goto(URL + "/du-bao-gia", wait_until="domcontentloaded")
+    if page.request.get(URL + "/api/v1/analytics/summary").json()["has_forecasts"]:
+        page.get_by_role("textbox", name="Tìm linh kiện").fill("RTX 4060")
+        found = page.request.get(URL + "/api/v1/components?category=gpu&q=RTX%204060&size=8&sort=featured").json()["items"]
+        # Sản phẩm chỉ có ở GearVN không được dự báo.
+        product = next(p for p in found if page.request.get(f"{URL}/api/v1/forecasts/{p['id']}").json()["status"] == "available")
+        page.locator(".picker").get_by_role("button", name=product["name"]).first.click()
+        expect(page.get_by_text(re.compile(r"^Sau 30 ngày \("))).to_be_visible()
+        page.screenshot(path=report / "website-forecast.png", full_page=True, animations="disabled")
+
+
 def run() -> None:
     report=ROOT/"reports"/"evaluation"
     report.mkdir(parents=True,exist_ok=True)
@@ -152,7 +205,8 @@ def run() -> None:
         choice.click()
         expect(page.get_by_role("progressbar",name="Tiến độ chọn linh kiện")).to_have_attribute("aria-valuenow","2")
         expect(page.get_by_text("Socket CPU LGA1851 khác socket bo mạch chủ LGA1700.")).to_be_visible()
-        expect(page.get_by_text("Chưa chọn RAM, GPU",exact=False)).to_be_visible()
+        expect(page.get_by_text("Chưa chọn RAM, Ổ lưu trữ",exact=False)).to_be_visible()
+        expect(page.get_by_text("2/7 nhóm cần thiết")).to_be_visible()
         page.screenshot(path=report/"website-builder.png",full_page=True,animations="disabled")
         page.get_by_role("link",name="Gợi ý theo ngân sách").click()
         expect(page.get_by_role("heading",name="Gợi ý cấu hình thông minh")).to_be_visible()
@@ -169,6 +223,7 @@ def run() -> None:
             expect(page.get_by_role("heading",name="Trợ lý AI chưa được cấu hình")).to_be_visible()
         check_catalog(page, report)
         check_empty_budget(browser.new_page())
+        check_office_and_forecast(page, report)
         if uncaught:
             raise AssertionError(uncaught)
         phone=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,reduced_motion="reduce")

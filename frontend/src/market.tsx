@@ -22,11 +22,17 @@ export function ProductPicker({category,onPick,placeholder}:{category:string;onP
   </div>
 }
 
+const methodLabels:Record<string,string>={'Naive':'giữ nguyên giá hiện tại','Moving Average':'trung bình 7 ngày gần nhất','Seasonal Naive':'giá cùng thứ của các tuần trước','Damped Holt':'xu hướng giảm dần'}
 function ForecastPanel({data}:{data:Forecast}){
-  if(data.status==='insufficient')return <Empty title="Chưa có dự báo.">{data.message||'Cần ít nhất 65 ngày liên tục.'}</Empty>
+  if(data.status==='insufficient')return <Empty title="Chưa có dự báo.">{data.message}</Empty>
+  const shown=data.predictions?.filter(p=>[7,14,30].includes(p.horizon))||[]
+  const flat=shown.every(p=>Math.abs(p.change_pct)<.5)
   return <>
-    <div className="forecast-metrics">{data.predictions?.filter(p=>[7,14,30].includes(p.horizon)).map(p=><div key={p.date}><small>Sau {p.horizon} ngày</small><strong>{money(p.price)}</strong><span className={p.change_pct>0?'red-text':'green-text'}>{p.change_pct>0?'+':''}{p.change_pct}%</span></div>)}</div>
-    <p className="muted">Mô hình {data.model} · {data.sample_days} ngày dữ liệu · Cập nhật từ {dateLabel(data.generated_from)}.</p><p className="muted">Dự báo là ước lượng. Giá thực tế có thể thay đổi.</p>
+    {flat&&<p><strong>Dự báo: giá gần như không đổi.</strong> {data.price_changed===false?'Sản phẩm này giữ nguyên giá trong '+data.sample_days+' ngày có giá gần đây.':'Chưa có dấu hiệu đủ rõ để dự báo tăng hay giảm.'}</p>}
+    <div className="forecast-metrics">{shown.map(p=><div key={p.date}><small>Sau {p.horizon} ngày ({dateLabel(p.date)})</small><strong>{money(p.price)}</strong>{p.change_pct===0?<span className="muted">Không đổi</span>:<span className={p.change_pct>0?'red-text':'green-text'}>{p.change_pct>0?'+':''}{p.change_pct}%</span>}
+      {p.lower<p.upper&&<small>Từ {money(p.lower)} đến {money(p.upper)}</small>}{p.changed_share!==undefined&&<small>{number(Math.round(p.changed_share*100))}% sản phẩm tương tự đã đổi giá</small>}</div>)}</div>
+    <p className="muted">Cách dự báo: {data.model?.split(', ').map(name=>methodLabels[name]||name).join(', ')} · {data.sample_days} ngày có giá · Tính từ giá ngày {dateLabel(data.generated_from)}.</p>
+    <p className="muted">Khoảng giá và tỷ lệ đổi giá lấy từ việc thử lại trên các ngày trước. Giá thực tế có thể khác.</p>
   </>
 }
 
@@ -86,8 +92,8 @@ export function ProductPage(){
       <a href="#gia-cua-hang">Giá cửa hàng</a><a href="#lich-su-gia">Lịch sử giá</a><a href="#thong-so">Thông số kỹ thuật</a>
     </nav>
     <section id="gia-cua-hang" className="content-section product-anchor"><SectionTitle title="Giá theo cửa hàng">Giá, tồn kho và thời điểm theo dữ liệu đã ghi nhận.</SectionTitle>
-      <div className="table-wrap panel"><table><thead><tr><th>Nhà bán lẻ</th><th>Giá bán (₫)</th><th>Giá niêm yết</th><th>Tồn kho</th><th>Quan sát</th><th>Nguồn</th></tr></thead><tbody>{p.offers.map(o=><tr key={o.id}><td>{o.retailer_label}</td><td><strong>{money(o.price)}</strong></td><td>{money(o.list_price)}</td><td><Pill tone={o.stock==='in'?'green':o.stock==='out'?'red':'neutral'}>{stockLabels[o.stock]}</Pill></td><td>{dateLabel(o.observed_at)}</td><td><a href={o.url} target="_blank" rel="noopener noreferrer">Xem nguồn <ExternalLink size={14}/></a></td></tr>)}</tbody></table></div>
-      {p.category==='cpu'&&p.offers.some(o=>o.retailer==='nguyencongpc'&&o.price!==null)&&<p className="muted">{bundleNote}</p>}
+      <div className="table-wrap panel"><table><thead><tr><th>Nhà bán lẻ</th><th>Giá bán (₫)</th><th>Giá niêm yết</th><th>Tồn kho</th><th>Quan sát</th><th>Nguồn</th></tr></thead><tbody>{p.offers.map(o=><tr key={o.id}><td>{o.retailer_label}</td><td><strong>{money(o.price)}</strong></td><td>{o.list_price===null?'Không ghi':money(o.list_price)}</td><td><Pill tone={o.stock==='in'?'green':o.stock==='out'?'red':'neutral'}>{stockLabels[o.stock]}</Pill></td><td>{dateLabel(o.observed_at)}</td><td><a href={o.url} target="_blank" rel="noopener noreferrer">Xem nguồn <ExternalLink size={14}/></a></td></tr>)}</tbody></table></div>
+      {p.offers.some(o=>o.whole_pc_only&&o.price!==null)&&<p className="muted">{p.offers.filter(o=>o.whole_pc_only).map(o=>o.retailer_label).join(', ')}: {bundleNote}</p>}
     </section>
     <div className="split-layout content-section">
       <section id="lich-su-gia" className="panel price-panel product-anchor"><div className="panel-heading"><div><h2>Lịch sử giá</h2>{history.data?.is_synthetic&&<Pill tone="amber">Dữ liệu mô phỏng</Pill>}</div><Period value={days} onChange={setDays}/></div>

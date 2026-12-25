@@ -4,6 +4,7 @@ import json
 import re
 import unicodedata
 from datetime import datetime
+from functools import lru_cache
 from urllib.parse import urlsplit, urlunsplit
 
 CATEGORIES = {
@@ -29,6 +30,7 @@ def clean(value: object) -> str:
     return "" if value.casefold() in {"nan", "none", "n/a", "null", "unknown", "-", "-1"} else value
 
 
+@lru_cache(maxsize=5000)
 def fold(value: str) -> str:
     # Bỏ ký hiệu nhãn hiệu trước, vì NFKD đổi ™ thành chữ "tm" dính vào tên.
     value = re.sub(r"\s*[™®©]\s*", " ", value.replace("\u00ad", "")).casefold().replace("đ", "d")

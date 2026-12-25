@@ -12,8 +12,8 @@ from statistics import mean, median
 import recommendation.service as service
 from backend.app.database import SessionLocal
 from recommendation.compatibility import doubtful_pair
-from recommendation.power import RESERVE_W, cpu_watts, gpu_watts
-from . import FULL_SOLVE, MAIN_BUDGETS, MAIN_USES, save
+from recommendation.power import RESERVE_W, recommended_psu
+from . import FULL_SOLVE, MAIN_BUDGETS, MAIN_USES, load, save
 
 BUDGETS = (6,7,8,9,10,12,15,20,25,30,40,60,100)
 GROUPS = {"6-12":(6,7,8,9,10,12),"15-20":(15,20),"25-30":(25,30),"40-60":(40,60),"100":(100,)}
@@ -28,7 +28,7 @@ def request(budget: int, use: str, solve_seconds: float) -> dict:
         nonlocal dropped
         result = original(db,body,*args)
         # Bộ tối ưu không được tạo ra cấu hình mà bước kiểm tra cuối phải loại.
-        dropped += len(result["items"])>=8 and (result["status"]=="incompatible" or result["remaining"] is None or result["remaining"]<0)
+        dropped += len(result["items"])>=7 and (result["status"]=="incompatible" or result["remaining"] is None or result["remaining"]<0)
         return result
 
     service.pricing = counted
@@ -42,12 +42,14 @@ def request(budget: int, use: str, solve_seconds: float) -> dict:
     rows = []
     for build in builds:
         part = {item["category"]:item for item in build["items"]}
-        load, psu = cpu_watts(part["cpu"])+gpu_watts(part["gpu"]), part["psu"]["specs"]["wattage"]
+        need, psu = load(part), part["psu"]["specs"]["wattage"]
         claim = re.search(r"trong khoảng (\d+)%",build["explanation"])
         rows.append({"title":build["title"],"total":build["total"],"score":build["score"],"status":build["status"],
                      "parts":{key:item["name"] for key,item in part.items()},
                      "oldest_price":min(str(item["offer"]["observed_at"]) for item in part.values()),
-                     "over_budget":build["total"]>budget*10**6,"under_powered":load+RESERVE_W>psu,"below_margin":1.2*load+RESERVE_W>psu,
+                     "over_budget":build["total"]>budget*10**6,"under_powered":need+RESERVE_W>psu,"below_margin":1.2*need+RESERVE_W>psu,
+                     "below_recommended_psu":"gpu" in part and recommended_psu(part["gpu"])>psu,"no_card":"gpu" not in part,
+                     "whole_pc_price":any(item["offer"]["whole_pc_only"] for item in part.values()),"shops":len({item["offer"]["retailer"] for item in part.values()}),
                      "doubtful_pair":doubtful_pair(part["cpu"],part["mainboard"]),
                      "false_share":bool(claim) and build["total"]>int(claim[1])*budget*10**4,
                      "checks":dict(Counter(check["status"] for check in build["checks"])),
@@ -57,7 +59,7 @@ def request(budget: int, use: str, solve_seconds: float) -> dict:
 
 def summary(requests: list[dict]) -> dict:
     builds = [(r["budget"],b) for r in requests for b in r["builds"]]
-    faults = ("over_budget","under_powered","below_margin","doubtful_pair","false_share")
+    faults = ("over_budget","under_powered","below_margin","below_recommended_psu","whole_pc_price","doubtful_pair","false_share")
     return {"requests":len(requests),"requests_without_build":sum(not r["builds"] for r in requests),"builds":len(builds),
             "dropped_by_final_check":sum(r["dropped"] for r in requests),"status":dict(Counter(b["status"] for _,b in builds)),
             **{key:sum(b[key] for _,b in builds) for key in faults},"oldest_price":min(b["oldest_price"] for _,b in builds),
@@ -65,7 +67,9 @@ def summary(requests: list[dict]) -> dict:
             "unknown_rules":dict(Counter(key for _,b in builds for key in b["unknown"]).most_common()),
             "budget_used_pct":{title:round(100*mean(b["total"]/(budget*10**6) for budget,b in builds if b["title"]==title),1)
                                for title in dict.fromkeys(b["title"] for _,b in builds)},
-            "different_cpu":len({b["parts"]["cpu"] for _,b in builds}),"different_gpu":len({b["parts"]["gpu"] for _,b in builds}),
+            "different_cpu":len({b["parts"]["cpu"] for _,b in builds}),"different_gpu":len({b["parts"]["gpu"] for _,b in builds if not b["no_card"]}),
+            "no_card":sum(b["no_card"] for _,b in builds),"no_card_confirmed":sum(b["no_card"] and b["status"]=="compatible" for _,b in builds),
+            "by_shops":dict(sorted(Counter(b["shops"] for _,b in builds).items())),
             "seconds_median":round(median(r["seconds"] for r in requests),2),"seconds_max":max(r["seconds"] for r in requests)}
 
 
@@ -85,7 +89,7 @@ def main() -> None:
     save("builds" if jobs>1 else "builds_time",output)
     for name in ("main_60_builds","low_budget"):
         found = output.get(name,{})
-        assert not any(found.get(key) for key in ("dropped_by_final_check","over_budget","below_margin","doubtful_pair","false_share")), name
+        assert not any(found.get(key) for key in ("dropped_by_final_check","over_budget","below_margin","below_recommended_psu","whole_pc_price","doubtful_pair","false_share")), name
     assert output["main_60_builds"]["builds"]==60
 
 

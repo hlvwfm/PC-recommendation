@@ -9,7 +9,7 @@ from ml.forecast import get_forecast
 from pipeline.normalization import CATEGORIES
 from recommendation.compatibility import doubtful_pair, evaluate
 from recommendation.performance import cpu_family, cpu_game, cpu_multi, gpu_points
-from recommendation.service import BuildRequest, RecommendRequest, pricing, recommendations, suitable
+from recommendation.service import BuildRequest, RecommendRequest, ReplaceRequest, pricing, recommendations, replacements, suitable
 from . import catalog
 from .auth import Db
 from .database import MODE
@@ -130,6 +130,11 @@ def recommend(body:RecommendRequest,db:Db) -> dict:
     return result
 
 
+@router.post("/recommendations/replacements")
+def replace_part(body:ReplaceRequest,db:Db) -> dict:
+    return replacements(db,body)
+
+
 class UpgradeRequest(BuildRequest):
     category: str = Field(max_length=20)
     upgrade_budget: int = Field(gt=0,le=2_000_000_000)
@@ -161,7 +166,7 @@ def upgrades(body:UpgradeRequest,db:Db) -> dict:
     kept=[item for item in before["items"] if item["id"] not in old_ids]
     retained=[item for item in body.items if item.component_id not in old_ids]
     floor=upgrade_score(old[0]) if old else None
-    pool=[(upgrade_score(item),item) for item in catalog.search(db,category=body.category,max_price=body.upgrade_budget,sort="price_asc",size=2000)["items"]
+    pool=[(upgrade_score(item),item) for item in catalog.search(db,category=body.category,max_price=body.upgrade_budget,sort="price_asc",size=2000,sold_alone=True)["items"]
           if item["id"] not in old_ids and suitable(item) and (body.category!="cpu" or cpu_family(item["name"])[0]!="other")]
     choices,shown=[],set()
     for score,candidate in sorted(pool,key=lambda pair:(-sum(pair[0]),pair[1]["min_price"]*(1 if pair[0] else -1))):
@@ -170,12 +175,15 @@ def upgrades(body:UpgradeRequest,db:Db) -> dict:
             continue
         fit=evaluate([*kept,{**candidate,"quantity":1,"price":candidate["min_price"]}],None)
         parts={item["category"]:item for item in fit["items"]}
+        # Mua nguồn mới thì phải đạt mức nguồn đề nghị cho card, giống phần gợi ý cấu hình.
         if (fit["status"]=="incompatible"
+                or body.category=="psu" and any(rule["key"]=="psu_recommended" and rule["status"]=="warning" for rule in fit["checks"])
                 or any(rule["status"]=="unknown" and rule["key"] in MUST_KNOW.get(body.category,()) for rule in fit["checks"])
                 or body.category in {"cpu","mainboard"} and {"cpu","mainboard"}<=parts.keys() and doubtful_pair(parts["cpu"],parts["mainboard"])):
             continue
         after=pricing(db,BuildRequest(items=[*retained,{"component_id":candidate["id"]}]))
-        if after["status"]!="incompatible":
+        # CPU mới không có đồ họa tích hợp thì bộ máy không có card rời sẽ không xuất được hình.
+        if after["status"]!="incompatible" and set(after["missing"])<=set(before["missing"]):
             choices.append({"component":candidate,"cost":candidate["min_price"],"after":after,
                             "improvement_metric":"performance" if body.category in {"cpu","gpu"} else UPGRADE_FIELD.get(body.category)})
             if score:

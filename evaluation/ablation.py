@@ -8,13 +8,13 @@ from statistics import mean
 import recommendation.service as service
 from backend.app.database import SessionLocal
 from recommendation.performance import GAMING, cpu_game, gpu_points
-from recommendation.power import RESERVE_W, cpu_watts, gpu_watts
-from . import CASES, FULL_SOLVE, save
+from recommendation.power import RESERVE_W
+from . import CASES, FULL_SOLVE, load, save
 
 SWITCHES = {
     "Đầy đủ":{},
     "Bỏ các cặp xung đột":{"pair_checks":lambda *args:[],"doubtful_pair":lambda *args:False,"cooling_rule":lambda *args:{"status":"compatible"}},
-    "Bỏ ràng buộc công suất":{"RESERVE_W":-10**6},
+    "Bỏ ràng buộc công suất":{"RESERVE_W":-10**6,"recommended_psu":lambda card:0},
     "Bỏ cân bằng CPU và GPU":{"GAMING":set()},
     "Bỏ mức giá sàn của GPU":{"gpu_price_floors":lambda db:{}},
     "Bỏ ứng viên không bị lấn át":{"frontier":lambda items:[]},
@@ -30,7 +30,7 @@ def run(switch: str, budget: int, use: str) -> dict:
 
     def pricing(db, body):
         result = original["pricing"](db,body)
-        if len(result["items"])==8:
+        if result["items"]:
             solved.append(result)
         return result
 
@@ -48,7 +48,7 @@ def run(switch: str, budget: int, use: str) -> dict:
         part = {item["category"]:item for item in result["items"]}
         row["confirmed"] += result["status"]=="compatible"
         row["incompatible"] += any(check["status"]=="incompatible" and check["key"] not in {"psu","budget"} for check in result["checks"])
-        row["under_powered"] += cpu_watts(part["cpu"])+gpu_watts(part["gpu"])+RESERVE_W>part["psu"]["specs"]["wattage"]
+        row["under_powered"] += load(part)+RESERVE_W>part["psu"]["specs"]["wattage"]
         row["unbalanced"] += use in GAMING and round(cpu_game(part["cpu"]))<60+round(0.4*gpu_points(part["gpu"]))
     return row
 

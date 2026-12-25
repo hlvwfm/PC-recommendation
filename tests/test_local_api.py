@@ -68,6 +68,9 @@ def test_prices_forecast_and_recommendation(client):
         assert client.get(f"/prices/{pid}/history",params={"mode":"live"}).json()["is_synthetic"] is False
         assert predicted["status"]=="available" and predicted["is_synthetic"]
         assert all(predicted["predictions"][i-1]["horizon"]==i for i in (7,14,30))
+    elif summary["has_forecasts"]:
+        found=[client.get(f"/forecasts/{p['id']}").json() for p in listings]
+        assert any(x["status"]=="available" and all(p["lower"]<=p["price"]<=p["upper"] for p in x["predictions"]) for x in found)
     suggestions=client.post("/recommendations",json={"budget":20_000_000,"use_case":"Gaming AAA"}).json()
     assert len(suggestions["builds"])==3
     assert all(len(x["items"])==8 and x["status"]!="incompatible" and x["total"]<=20_000_000 for x in suggestions["builds"])
@@ -79,6 +82,26 @@ def test_prices_forecast_and_recommendation(client):
                       "owned_items":[{"component_id":retained["id"],"owned":True}]}).json()
     assert reuse["builds"] and all(any(item["id"]==retained["id"] and item["owned"] and item["price"]==0
         for item in build["items"]) for build in reuse["builds"])
+    limited=client.post("/recommendations",json={"budget":20_000_000,"use_case":"Gaming AAA","max_shops":2}).json()["builds"]
+    assert limited and all(len({item["offer"]["retailer"] for item in build["items"]})<=2 for build in limited)
+    office=client.post("/recommendations",json={"budget":15_000_000,"use_case":"Văn phòng"}).json()["builds"]
+    assert office and any(all(item["category"]!="gpu" for item in build["items"]) and build["missing"]==[] for build in office)
+
+
+def test_sold_out_part_gets_a_replacement(client):
+    wish={"budget":20_000_000,"use_case":"Gaming eSports","max_shops":3}
+    build=client.post("/recommendations",json=wish).json()["builds"][0]
+    items=[{"component_id":x["id"],"offer_id":x["offer"]["id"]} for x in build["items"]]
+    old=next(x for x in build["items"] if x["category"]=="ram")
+    body={"request":wish,"build":{"items":items},"category":"ram","skip":[]}
+    choices=client.post("/recommendations/replacements",json=body).json()["choices"]
+    assert choices
+    for choice in choices:
+        after=choice["after"]
+        assert choice["id"]!=old["id"] and after["status"]!="incompatible" and after["remaining"]>=0
+        assert len({x["offer"]["retailer"] for x in after["items"]})<=3
+        assert {x["id"] for x in after["items"]}=={x["id"] for x in build["items"]}-{old["id"]}|{choice["id"]}
+    assert client.post("/recommendations/replacements",json={**body,"category":"monitor"}).status_code==422
 
 
 def test_auth_ownership_and_optional_ai(client):

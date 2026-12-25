@@ -6,11 +6,17 @@ Website giới hạn mỗi lần giải 1,5 giây. Khi chạy nhiều tiến tr�
 import json
 
 from backend.app.database import ROOT
+from recommendation.power import cpu_watts, gpu_watts
 
 FULL_SOLVE = 30
 MAIN_BUDGETS = (15,20,30,40,60)
 MAIN_USES = ("Văn phòng","Gaming eSports","Gaming AAA","AI và Machine Learning")
 CASES = [(budget,use) for budget in MAIN_BUDGETS for use in MAIN_USES]
+
+
+def load(part: dict) -> int:
+    """Công suất CPU và card (W). Cấu hình dùng đồ họa tích hợp không có card."""
+    return cpu_watts(part["cpu"])+(gpu_watts(part["gpu"]) or 0 if "gpu" in part else 0)
 
 
 def save(name: str, data: dict, hide: str = "") -> None:

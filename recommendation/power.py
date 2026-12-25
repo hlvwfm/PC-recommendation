@@ -17,6 +17,16 @@ GPU_WATTS = {
     "6500xt":107,"6400":53,"5700xt":225,"5700":180,"5600xt":160,"5600":150,"5500xt":130,"580":185,"570":150,"560":80,"550":50,
     "b580":190,"b570":150,"a770":225,"a750":225,"a580":185,"a380":75,
 }
+# Công suất nguồn (W) mà trang sản phẩm đề nghị cho cả máy, lấy trung vị theo chip rồi làm tròn lên bội số của 50.
+# Nguồn: 1.110 dòng thông số card ở Phong Vũ, MemoryZone, Nguyễn Công PC và HACOM. Chip có dưới 3 mẫu thì bỏ qua.
+GPU_PSU_W = {
+    "5090":1000,"5080":850,"5070ti":750,"5070":650,"5060ti":600,"5060":550,"5050":550,
+    "4090":1000,"4080super":850,"4080":850,"4070tisuper":750,"4070ti":750,"4070super":700,"4070":650,"4060ti":550,"4060":550,
+    "3090ti":850,"3090":800,"3080ti":750,"3080":800,"3070ti":750,"3070":650,"3060ti":650,"3060":550,"3050":550,
+    "2060super":550,"2060":500,"1660ti":450,"1660super":450,"1650":300,"1050ti":300,"1030":300,"730":300,"710":300,
+    "9070xt":850,"9070":750,"9060xt":550,"7900xtx":800,"7900xt":750,"7800xt":700,"7700xt":700,"7600":550,
+    "6950xt":850,"6900xt":850,"6800":650,"6750xt":650,"6700xt":650,"6650xt":500,"6600xt":500,"6600":500,"6500xt":400,"6400":350,
+}
 CPU_DEFAULT_W = 125
 RESERVE_W = 100
 CHIP = re.compile(r"\b(?:rtx|gtx|gt|rx|arc)[\s-]*([ab]?\d{3,4})(?!\d)[\s-]*(ti[\s-]*super|ti|super|xtx|xt|gre)?(?![a-z])",re.I)
@@ -37,6 +47,13 @@ def gpu_chip(name: str) -> str | None:
 def gpu_watts(item: dict) -> int | None:
     """Mức lớn hơn giữa TDP đã ghi nhận và bảng tham chiếu. None khi không có cả hai."""
     return max(item["specs"].get("tdp_w") or 0,GPU_WATTS.get(gpu_chip(item.get("name","")),0)) or None
+
+
+def recommended_psu(card: dict) -> int:
+    """Mức nguồn thường được đề nghị cho card, 0 khi không có dữ liệu."""
+    chip = gpu_chip(card.get("name",""))
+    # RTX 3050 6 GB là chip khác bản 8 GB, trung vị của 17 mẫu là 450 W.
+    return 450 if chip=="3050" and card["specs"].get("vram_gb")==6 else GPU_PSU_W.get(chip,0)
 
 
 # Công suất tối đa (W) của các dòng CPU tiêu thụ cao, theo công bố của Intel/AMD. Ryzen 7 X3D dùng PPT 162 W, Ryzen đời trước 142 W.

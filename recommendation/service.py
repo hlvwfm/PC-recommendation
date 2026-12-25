@@ -7,23 +7,26 @@ from typing import Literal
 from fastapi import HTTPException
 from ortools.sat.python import cp_model
 from pydantic import BaseModel, Field, field_validator, model_validator
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.catalog import details, serialize
 from backend.app.models import Component, ComponentSpec, Offer
-from backend.app.source_rights import reference_only_products
+from backend.app.source_rights import reference_only_products, whole_pc_only
 from pipeline.normalization import excluded_product, fold, title_category
 from .compatibility import PAIRS, REQUIRED, cooling_rule, doubtful_pair, evaluate, evidence, pair_checks
-from .performance import GAMING, cpu_game, gpu_points, performance
-from .power import RESERVE_W, cpu_watts, gpu_chip, gpu_watts
+from .performance import GAMING, cpu_game, gpu_points, has_graphics, performance
+from .power import RESERVE_W, cpu_watts, gpu_chip, gpu_watts, recommended_psu
 
 USES = ("Văn phòng","Học tập","Lập trình","Gaming eSports","Gaming AAA","Thiết kế đồ họa",
         "Dựng phim","Render 3D","AI và Machine Learning","Streaming","Workstation")
 # Mỗi thông số cần cho quy tắc tương thích đáng 3 triệu đồng. Trên 60 cấu hình thử, điểm hiệu năng giảm trung bình khoảng 1%,
-# còn số cấu hình được xác nhận đủ tăng từ 8 lên 37 (reports/evaluation/ablation.json).
+# còn số cấu hình được xác nhận đủ tăng từ 9 lên 40 (reports/evaluation/ablation.json).
 EVIDENCE_W = 3000
 SOLVE_SECONDS = 1.5
+# Nhu cầu chạy được bằng đồ họa tích hợp, nên bộ tối ưu được chọn không mua card rời.
+CARD_OPTIONAL = {"Văn phòng","Học tập","Lập trình"}
+NO_CARD = {"id":0,"name":"","category":"gpu","brand":None,"specs":{},"min_price":0,"performance":0,"shop":None,"offer_id":None}
 
 
 class Choice(BaseModel):
@@ -62,6 +65,8 @@ class RecommendRequest(BaseModel):
     prefer_low_power: bool = False
     minimum_ram_gb: int = Field(default=8,ge=0,le=256)
     minimum_vram_gb: int = Field(default=0,ge=0,le=48)
+    max_shops: Literal[2,3] | None = None
+    in_stock_only: bool = False
     owned_items: list[Choice] = Field(default_factory=list,max_length=10)
 
     @field_validator("use_case")
@@ -70,6 +75,13 @@ class RecommendRequest(BaseModel):
         if value not in USES:
             raise ValueError("Nhu cầu sử dụng không hợp lệ.")
         return value
+
+
+class ReplaceRequest(BaseModel):
+    request: RecommendRequest
+    build: BuildRequest
+    category: str = Field(max_length=20)
+    skip: list[int] = Field(default_factory=list,max_length=100)
 
 
 def pricing(session: Session, request: BuildRequest, reopen: bool = False) -> dict:
@@ -90,7 +102,9 @@ def pricing(session: Session, request: BuildRequest, reopen: bool = False) -> di
             if offer["stock"]=="out":
                 raise HTTPException(422,"Linh kiện đã hết hàng tại nhà bán lẻ đã chọn.")
         if offer is None or offer["stock"]=="out":
-            offer = next((o for o in offers if o["stock"]!="out" and o["price"] is not None),None)
+            usable = [o for o in offers if o["stock"]!="out" and o["price"] is not None]
+            # Ưu tiên giá mua lẻ được. Giá chỉ dành cho cả bộ PC chỉ dùng khi không còn nơi nào khác.
+            offer = next((o for o in usable if not o["whole_pc_only"]),usable[0] if usable else None)
         items.append({**component,"quantity":choice.quantity,"offer":offer,"price":offer["price"] if offer else None,"owned":False})
     return evaluate(items,request.budget)
 
@@ -141,24 +155,29 @@ def frontier(items: list[dict]) -> list[dict]:
     return result
 
 
-def options(session: Session, request: RecommendRequest, exclude_reference_only:bool=False) -> dict[str, list[dict]]:
+def purchasable(session: Session, request: RecommendRequest, exclude_reference_only:bool=False) -> dict[str, list[dict]]:
+    """Linh kiện đáp ứng yêu cầu, mỗi linh kiện ở nơi bán rẻ nhất. Khi giới hạn số cửa hàng thì tính riêng từng cửa hàng."""
     workload_floor={"Gaming AAA":(4,4,240),"AI và Machine Learning":(4,6,240),"Render 3D":(4,4,240),
                     "Dựng phim":(4,4,240),"Streaming":(4,4,240)}
     cpu_min,gpu_min,disk_min=workload_floor.get(request.use_case,(0,2,120))
     ram_min=8 if request.use_case in {"Văn phòng","Học tập","Lập trình","Gaming eSports"} else 16
     if request.use_case in {"Gaming AAA","Gaming eSports","Render 3D","Dựng phim"}:
         gpu_min=max(gpu_min,{"1440p":8,"4K":12}.get(request.resolution,0))
-    price = select(Offer.component_id,func.min(Offer.price).label("amount")).where(
-        Offer.price.is_not(None), Offer.stock!="out",Offer.price<=request.budget
-    ).group_by(Offer.component_id).subquery()
-    query = select(Component,ComponentSpec,price.c.amount).join(price,price.c.component_id==Component.id).join(
-        ComponentSpec,ComponentSpec.component_id==Component.id).where(Component.active.is_(True),Component.category.in_(REQUIRED))
+    query = select(Component,ComponentSpec,Offer).join(Offer,Offer.component_id==Component.id).join(
+        ComponentSpec,ComponentSpec.component_id==Component.id).where(Component.active.is_(True),Component.category.in_(REQUIRED),
+        Offer.price.is_not(None),Offer.stock!="out",Offer.price<=request.budget,~whole_pc_only()).order_by(Offer.price,Offer.id)
+    if request.in_stock_only:
+        query=query.where(Offer.stock=="in")
     if exclude_reference_only:
         query=query.where(~Component.id.in_(reference_only_products()))
     floors = gpu_price_floors(session)
-    grouped = defaultdict(list)
-    for component,spec,amount in session.execute(query):
-        item = serialize(component,spec,amount)
+    grouped, seen = defaultdict(list), set()
+    for component,spec,offer in session.execute(query):
+        amount, shop = offer.price, offer.retailer if request.max_shops else None
+        if (component.id,shop) in seen:
+            continue
+        seen.add((component.id,shop))
+        item = {**serialize(component,spec,amount),"shop":shop,"offer_id":offer.id}
         if not suitable(item):
             continue
         s = item["specs"]
@@ -188,14 +207,22 @@ def options(session: Session, request: RecommendRequest, exclude_reference_only:
             continue
         item["performance"] = performance(item,request.use_case)
         grouped[component.category].append(item)
+    return grouped
 
+
+def options(session: Session, request: RecommendRequest, exclude_reference_only:bool=False) -> dict[str, list[dict]]:
+    """Rút gọn linh kiện mua được của mỗi nhóm thành ứng viên cho bộ tối ưu."""
+    card_optional = request.use_case in CARD_OPTIONAL and not request.minimum_vram_gb
+    grouped = purchasable(session,request,exclude_reference_only)
     selected = {}
     for category,candidates in grouped.items():
         variants = defaultdict(list)
         for item in sorted(candidates,key=lambda x:(x["min_price"],x["id"])):
             spec = item["specs"]
             variant = (spec.get("socket"),spec.get("ddr")) if category in {"cpu","mainboard","ram"} else (spec.get("wattage"),) if category=="psu" else (category,)
-            variants[variant].append(item)
+            if category=="cpu" and card_optional:
+                variant += (has_graphics(item),)
+            variants[(*variant,item["shop"])].append(item)
         take = {}
         for group in variants.values():
             width = 6 if category in {"cpu","mainboard"} else 3 if category=="psu" else 12
@@ -204,8 +231,10 @@ def options(session: Session, request: RecommendRequest, exclude_reference_only:
             known = sorted(group,key=lambda x:(-evidence(x),x["min_price"],x["id"]))
             preferred = [x for x in group if request.brand and (x["brand"] or "").casefold()==request.brand.casefold()]
             for item in group[:width]+frontier(group)+ranked[:width]+rich[:width]+known[:width]+preferred[:width]:
-                take[item["id"]] = item
+                take[item["offer_id"]] = item
         selected[category] = list(take.values())
+    if card_optional:
+        selected["gpu"] = [*selected.get("gpu",[]),NO_CARD]
     return selected
 
 
@@ -224,33 +253,40 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
     extras=[item for item in owned_choices if all(item.component_id!=owned[key]["id"] for key in required if key in owned)]
     choices_by_id={item.component_id:item for item in owned_choices}
     for key,item in owned.items():
-        candidates[key]=[{**item,"min_price":0,"performance":performance(item,request.use_case)}]
+        candidates[key]=[{**item,"min_price":0,"performance":performance(item,request.use_case),"shop":None,"offer_id":None}]
     if any(not candidates.get(key) for key in required):
         return {"builds":[],"message":"Danh mục chưa có đủ linh kiện đáp ứng lựa chọn. Hãy thử nới yêu cầu."}
     model = cp_model.CpModel()
-    pairs = {key:[(item, model.NewBoolVar(str(item["id"]))) for item in candidates[key]] for key in required}
+    pairs = {key:[(item, model.NewBoolVar(str(item["offer_id"]))) for item in candidates[key]] for key in required}
     flat = [value for group in pairs.values() for value in group]
     for group in pairs.values():
         model.AddExactlyOne(var for _,var in group)
     price = sum(item["min_price"]*var for item,var in flat)
     model.Add(price <= request.budget)
+    if request.max_shops:
+        used = {shop:model.NewBoolVar(shop) for shop in {item["shop"] for item,_ in flat} if shop}
+        for group in pairs.values():
+            for shop,var in used.items():
+                model.Add(sum(v for item,v in group if item["shop"]==shop) <= var)
+        model.Add(sum(used.values()) <= request.max_shops)
+    for card,card_var in pairs["gpu"]:
+        if card is NO_CARD:
+            model.Add(sum(var for item,var in pairs["cpu"] if has_graphics(item)) >= card_var)
+    # Mỗi nhóm chọn đúng một món, nên mọi món không hợp với a gộp được vào một ràng buộc.
     for left,right in PAIRS:
         if left not in pairs or right not in pairs:
             continue
         for a,av in pairs[left]:
-            for b,bv in pairs[right]:
-                if any(rule["status"]=="incompatible" for rule in pair_checks(left,a["specs"],right,b["specs"],b.get("quantity",1),
-                                                                              gpu_watts(a) if left=="gpu" else None)):
-                    model.AddBoolOr([av.Not(),bv.Not()])
-                elif left=="cpu" and right=="mainboard" and not (a["id"] in choices_by_id and b["id"] in choices_by_id) and doubtful_pair(a,b):
-                    model.AddBoolOr([av.Not(),bv.Not()])
+            watts_a = gpu_watts(a) if left=="gpu" else None
+            model.AddAtMostOne([av,*(bv for b,bv in pairs[right]
+                if any(rule["status"]=="incompatible" for rule in pair_checks(left,a["specs"],right,b["specs"],b.get("quantity",1),watts_a))
+                or left=="cpu" and right=="mainboard" and not (a["id"] in choices_by_id and b["id"] in choices_by_id) and doubtful_pair(a,b))])
     if "cooler" not in owned:
         for cpu,cpu_var in pairs["cpu"]:
-            for cooler,cooler_var in pairs["cooler"]:
-                if cooling_rule(cpu,cooler)["status"]!="compatible":
-                    model.AddBoolOr([cpu_var.Not(),cooler_var.Not()])
+            model.AddAtMostOne([cpu_var,*(var for cooler,var in pairs["cooler"] if cooling_rule(cpu,cooler)["status"]!="compatible"
+                or any(rule["status"]!="compatible" for rule in pair_checks("cpu",cpu["specs"],"cooler",cooler["specs"])))])
     # GPU đã sở hữu có thể không rõ công suất. Khi đó dùng mức 300 W.
-    watts = {item["id"]:cpu_watts(item) if kind=="cpu" else gpu_watts(item) or 300
+    watts = {item["id"]:0 if item is NO_CARD else cpu_watts(item) if kind=="cpu" else gpu_watts(item) or 300
              for kind in ("cpu","gpu") for item,_ in pairs[kind]}
     power = sum(watts[item["id"]]*var for kind in ("cpu","gpu") for item,var in pairs[kind])
     # Bộ nguồn mới dư 20% cho CPU và GPU. Đây là mức dư khi thiết kế, không phải số của hãng. Nguồn đã sở hữu chỉ cần đủ.
@@ -260,13 +296,21 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
             margin*power + 10*RESERVE_W
             <= sum(10*item["specs"]["wattage"]*var for item,var in pairs["psu"])
         )
+    if "psu" not in owned:
+        for psu,psu_var in pairs["psu"]:
+            model.AddAtMostOne([psu_var,*(var for card,var in pairs["gpu"] if recommended_psu(card)>psu["specs"]["wattage"])])
     # Chơi game: CPU phải đủ mạnh so với GPU để tránh nghẽn (ngưỡng ước lượng).
     if request.use_case in GAMING and "cpu" not in owned and "gpu" not in owned:
         model.Add(sum(round(cpu_game(item))*var for item,var in pairs["cpu"])
                   >= 60 + sum(round(0.4*gpu_points(item))*var for item,var in pairs["gpu"]))
     # Mỗi thông số đã biết đáng 300 nghìn đồng, đúng thương hiệu ưu tiên đáng 3 triệu đồng mỗi linh kiện.
     # Thông số cần cho quy tắc tương thích đáng thêm EVIDENCE_W nghìn đồng.
-    quality = sum((len(item["specs"])*300 + evidence(item)*EVIDENCE_W + (3000 if request.brand and (item["brand"] or "").casefold()==request.brand.casefold() else 0))*var for item,var in flat)
+    # Không mua card thì không có gì chưa rõ, nên lựa chọn đó được cộng bằng card có thông số đầy đủ nhất.
+    def known(item: dict) -> int:
+        if item is NO_CARD:
+            return max((known(card) for card,_ in pairs["gpu"] if card is not NO_CARD),default=0)
+        return len(item["specs"])*300 + evidence(item)*EVIDENCE_W + (3000 if request.brand and (item["brand"] or "").casefold()==request.brand.casefold() else 0)
+    quality = sum(known(item)*var for item,var in flat)
     score = sum(item["performance"]*var for item,var in flat)
     units = sum((item["min_price"]//1000)*var for item,var in flat)
     power_preference = 500*power if request.prefer_low_power else 0  # 100 W bằng 50 điểm hiệu năng
@@ -278,6 +322,7 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
         solver = cp_model.CpSolver()
         solver.parameters.max_time_in_seconds = SOLVE_SECONDS
         solver.parameters.num_search_workers = 1
+        solver.parameters.cp_model_probing_level = 0  # nhanh hơn khoảng một phần ba, kết quả như cũ
         model.ClearAssumptions()
         model.AddAssumptions([cap])
         model.Maximize(score*1000+quality-units-power_preference)
@@ -289,14 +334,15 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
             status = solver.Solve(model)
         if status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):
             continue
-        selections = [(item,var) for item,var in flat if solver.Value(var)]
-        purchasable=sum(item["id"] not in choices_by_id for item,_ in selections)
-        model.Add(sum(var for _,var in selections) <= len(selections)-max(1,min(2,purchasable)))
-        selected=[choices_by_id.get(item["id"]) or Choice(component_id=item["id"]) for item,_ in selections]
+        selections = [item for item,var in flat if solver.Value(var)]
+        chosen = {item["id"] for item in selections}
+        purchasable=sum(item["id"] not in choices_by_id for item in selections)
+        model.Add(sum(var for item,var in flat if item["id"] in chosen) <= len(selections)-max(1,min(2,purchasable)))
+        selected=[choices_by_id.get(item["id"]) or Choice(component_id=item["id"],offer_id=item["offer_id"]) for item in selections if item is not NO_CARD]
         result = pricing(session,BuildRequest(items=[*selected,*extras],budget=request.budget))
         if result["status"]=="incompatible" or not result["known_total"] or result["remaining"]<0:
             continue
-        points = sum(item["performance"] for item,_ in selections)
+        points = sum(item["performance"] for item in selections)
         if cheapest:
             explanation = "Cấu hình rẻ nhất đáp ứng yêu cầu" if not builds else "Cấu hình rẻ nhất trong các phương án còn lại"
             explanation += f"; ngân sách chưa đủ để giữ ở mức {share:.0%}." if result["total"]>share*request.budget else "."
@@ -310,3 +356,43 @@ def recommendations(session: Session, request: RecommendRequest, exclude_referen
                        "score_label":"Điểm ước lượng theo bảng hiệu năng tham chiếu của CPU, GPU, dung lượng RAM và ổ lưu trữ",
                        "explanation":explanation,**result})
     return {"builds":builds,"message":None if builds else "Không tìm thấy cấu hình trong ngân sách và các ràng buộc hiện tại."}
+
+
+def replacements(session: Session, body: ReplaceRequest) -> dict:
+    """Ba món thay thế gần giống nhất cho một linh kiện đã hết hàng, theo đúng các ràng buộc của bộ tối ưu và giữ nguyên các món khác."""
+    request, before = body.request, pricing(session,body.build,reopen=True)
+    old = next((item for item in before["items"] if item["category"]==body.category and not item["owned"]),None)
+    if old is None or old["category"] not in REQUIRED or not before["known_total"]:
+        raise HTTPException(422,"Không thể tìm món thay thế cho nhóm này.")
+    kept = [item for item in before["items"] if item is not old]
+    owned = {item["category"] for item in kept if item["owned"]}
+    shops = {item["offer"]["retailer"] for item in kept if item["offer"]}
+    spent = sum(item["price"]*item["quantity"] for item in kept)
+    unclear = lambda report: sum(rule["status"]=="unknown" for rule in report["checks"])
+    ranked = []
+    for item in purchasable(session,request)[body.category]:
+        if (item["id"]==old["id"] or item["id"] in body.skip or spent+item["min_price"]*old["quantity"]>request.budget
+                or request.max_shops and len(shops|{item["shop"]})>request.max_shops):
+            continue
+        report = evaluate([*kept,{**item,"quantity":old["quantity"],"price":item["min_price"]}],None)
+        parts, checks = {x["category"]:x for x in report["items"]}, {rule["key"]:rule["status"] for rule in report["checks"]}
+        cpu, gpu, psu = parts.get("cpu"), parts.get("gpu"), parts.get("psu")
+        if (report["status"]=="incompatible" or not set(report["missing"])<=set(before["missing"])
+                or body.category in {"cpu","mainboard"} and cpu and "mainboard" in parts and doubtful_pair(cpu,parts["mainboard"])
+                or "cooler" not in owned and any(checks.get(key,"compatible")!="compatible" for key in ("cooler_socket","cooling"))
+                or "psu" not in owned and checks.get("psu_recommended")=="warning"
+                or "psu" not in owned and cpu and psu and 1.2*(cpu_watts(cpu)+(gpu_watts(gpu) or 300 if gpu else 0))+RESERVE_W>psu["specs"]["wattage"]
+                or request.use_case in GAMING and cpu and gpu and not owned&{"cpu","gpu"} and round(cpu_game(cpu))<60+round(0.4*gpu_points(gpu))):
+            continue
+        change = item["performance"]-performance(old,request.use_case)
+        ranked.append((max(0,unclear(report)-unclear(before)),abs(change),abs(item["min_price"]-old["price"]),item["min_price"],item["id"],change,item["offer_id"]))
+    choices = {}
+    for *_,id_,change,offer_id in sorted(ranked):
+        if id_ in choices:
+            continue
+        items = [Choice(component_id=id_,quantity=old["quantity"],offer_id=offer_id) if x is old
+                 else Choice(component_id=x["id"],quantity=x["quantity"],offer_id=x["offer"] and x["offer"]["id"],owned=x["owned"]) for x in before["items"]]
+        choices[id_] = {"id":id_,"score_change":change,"after":pricing(session,BuildRequest(items=items,budget=request.budget))}
+        if len(choices)==3:
+            break
+    return {"choices":list(choices.values()),"message":None if choices else "Không có món khác vừa với cấu hình và ngân sách. Hãy tăng ngân sách rồi tạo lại gợi ý."}

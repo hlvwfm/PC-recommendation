@@ -14,22 +14,24 @@ from ortools.sat.python import cp_model
 import recommendation.service as service
 from backend.app.database import SessionLocal
 from recommendation.compatibility import PAIRS, REQUIRED, cooling_rule, doubtful_pair, pair_checks
-from recommendation.performance import GAMING, USE_WEIGHTS, cpu_game, gpu_points
-from recommendation.power import RESERVE_W, cpu_watts, gpu_watts
-from . import CASES, save
+from recommendation.performance import GAMING, USE_WEIGHTS, cpu_game, gpu_points, has_graphics
+from recommendation.power import RESERVE_W, cpu_watts, gpu_watts, recommended_psu
+from . import CASES, load, save
 
 STEPS, SEEDS, DRAWS = 20_000, 10, 5_000
 
 
 def forbidden(choices: dict) -> set[tuple[int, int]]:
     bad = set()
-    for left,right in dict.fromkeys((*PAIRS,("cpu","cooler"))):
+    for left,right in dict.fromkeys((*PAIRS,("cpu","cooler"),("cpu","gpu"))):
         for a in choices.get(left,()):
             for b in choices.get(right,()):
                 rules = pair_checks(left,a["specs"],right,b["specs"],1,gpu_watts(a) if left=="gpu" else None)
                 if (any(rule["status"]=="incompatible" for rule in rules)
                         or (left,right)==("cpu","mainboard") and doubtful_pair(a,b)
-                        or (left,right)==("cpu","cooler") and cooling_rule(a,b)["status"]!="compatible"):
+                        or (left,right)==("cpu","cooler") and any(rule["status"]!="compatible" for rule in (*rules,cooling_rule(a,b)))
+                        or (left,right)==("gpu","psu") and recommended_psu(a)>b["specs"]["wattage"]
+                        or (left,right)==("cpu","gpu") and b is service.NO_CARD and not has_graphics(a)):
                     bad.add((a["id"],b["id"]))
     return bad
 
@@ -40,7 +42,7 @@ def valid(build: dict, budget: int, bad: set, use: str) -> bool:
     if sum(item["min_price"] for item in items)>budget or any((a["id"],b["id"]) in bad for a in items for b in items):
         return False
     if {"cpu","gpu"}<=build.keys():
-        if "psu" in build and 1.2*(cpu_watts(build["cpu"])+gpu_watts(build["gpu"]))+RESERVE_W>build["psu"]["specs"]["wattage"]:
+        if "psu" in build and 1.2*load(build)+RESERVE_W>build["psu"]["specs"]["wattage"]:
             return False
         if use in GAMING and round(cpu_game(build["cpu"]))<60+round(0.4*gpu_points(build["gpu"])):
             return False
@@ -61,7 +63,7 @@ def optimal(choices: dict, budget: int, bad: set, use: str) -> tuple[str, float,
     model.Add(sum(item["min_price"]*var for item,var in flat)<=budget)
     for a,b in bad:
         model.AddBoolOr([chosen[a].Not(),chosen[b].Not()])
-    model.Add(12*sum(cpu_watts(item)*var for item,var in group["cpu"])+12*sum(gpu_watts(item)*var for item,var in group["gpu"])+10*RESERVE_W
+    model.Add(12*sum(cpu_watts(item)*var for item,var in group["cpu"])+12*sum((gpu_watts(item) or 0)*var for item,var in group["gpu"])+10*RESERVE_W
               <=sum(10*item["specs"]["wattage"]*var for item,var in group["psu"]))
     if use in GAMING:
         model.Add(sum(round(cpu_game(item))*var for item,var in group["cpu"])>=60+sum(round(0.4*gpu_points(item))*var for item,var in group["gpu"]))

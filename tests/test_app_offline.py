@@ -8,6 +8,7 @@ from itertools import product
 import numpy as np
 import pandas as pd
 import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
@@ -121,6 +122,12 @@ def test_gpu_upgrade_ignores_an_unknown_socket(sessions):
     assert upgrade_ids(sessions,(1,2,3),"gpu")==[4]
 
 
+def test_new_power_supply_reaches_the_recommended_level(sessions):
+    add_parts(sessions,[(1,"cpu","CPU Intel Core i5-12400F",{"socket":"LGA1700","cores":6},3_000_000),(2,"gpu","VGA RTX 4070 12GB",{"vram_gb":12},14_000_000),
+                        (3,"psu","Nguồn 450W",{"wattage":450},700_000),(4,"psu","Nguồn 550W",{"wattage":550},900_000),(5,"psu","Nguồn 650W",{"wattage":650},1_100_000)])
+    assert upgrade_ids(sessions,(1,2,3),"psu")==[5]
+
+
 def test_upgrades_skip_doubtful_cpu_and_board_pairs(sessions):
     add_parts(sessions,[(1,"cpu","CPU Intel Core i3-10105F",{**S1200,"cores":4},2_000_000),(2,"mainboard","Mainboard H410M",{**BOARD,"chipset":"H410"},1_000_000),
                         (3,"cpu","CPU Intel Core i5-11400F",{**S1200,"cores":6},3_000_000),(4,"cpu","CPU Intel Core i5-10400F",{**S1200,"cores":6},2_500_000),
@@ -140,8 +147,11 @@ SHOP=[
     (8,"gpu","VGA GTX 1650 4GB",{**CARD,"vram_gb":4},3_000_000),(9,"gpu","VGA RTX 4060 8GB",{**CARD,"vram_gb":8},8_000_000),
     (10,"gpu","VGA RTX 4070 12GB",{**CARD,"vram_gb":12},14_000_000),(11,"ssd","SSD NVMe 500GB",{"capacity_gb":500,"interface":"nvme"},1_000_000),
     (12,"psu","Nguồn 350W",{**SUPPLY,"wattage":350},400_000),(13,"psu","Nguồn 450W",{**SUPPLY,"wattage":450},700_000),(14,"psu","Nguồn 550W",{**SUPPLY,"wattage":550},900_000),
+    (18,"psu","Nguồn 650W",{**SUPPLY,"wattage":650},1_100_000),
     (15,"case","Vỏ case ATX",{"supported_form_factors":["ATX","MATX"],"gpu_max_mm":330,"cooler_max_mm":160},600_000),
     (16,"cooler","Tản nhiệt khí",{"sockets":["LGA1700","LGA1200"],"height_mm":155},400_000)]
+GRAPHICS_CPU=(19,"cpu","CPU Intel Core i5-12400",{"socket":"LGA1700","cores":6},3_300_000)
+WANTED_PSU={8:300,9:550,10:650,20:550}
 HDD=(17,"hdd","HDD 1TB",{"capacity_gb":1000,"interface":"sata"},1_000_000)
 DOUBTFUL_IDS={3,6}
 TITLES={"Tối ưu chi phí":0.6,"Cân bằng":0.8,"Ưu tiên hiệu năng":1.0}
@@ -160,36 +170,43 @@ def ids(build):
 
 
 def load(parts):
-    return cpu_watts(parts["cpu"])+gpu_watts(parts["gpu"])
+    return cpu_watts(parts["cpu"])+(gpu_watts(parts["gpu"]) or 0 if "gpu" in parts else 0)
 
 
-def all_builds(sessions,budget,use_case):
+def all_builds(sessions,budget,use_case,shop):
     """Thử mọi tổ hợp: [(giá trị mục tiêu, điểm, giá, tập mã)]. Luật được viết lại ở đây, trừ evaluate và cooling_rule."""
     with sessions() as db:
         pool=service.options(db,service.RecommendRequest(budget=budget,use_case=use_case))
-    assert sum(len(x) for x in pool.values())==sum(row[4]<=budget for row in SHOP)
+    no_card=use_case=="Lập trình"
+    assert sum(len(x) for x in pool.values())==sum(row[4]<=budget for row in shop)+no_card
+    known=lambda x:len(x["specs"])*300+evidence(x)*service.EVIDENCE_W
+    best_card=max((known(x) for x in pool["gpu"] if x["id"]),default=0)
     result=[]
     for combo in product(*(pool[key] for key in REQUIRED)):
         parts={x["category"]:x for x in combo}
         price=sum(x["min_price"] for x in combo)
-        report=evaluate([{**x,"price":x["min_price"],"quantity":1} for x in combo],None)
+        report=evaluate([{**x,"price":x["min_price"],"quantity":1} for x in combo if x["id"]],None)
+        if not parts["gpu"]["id"] and parts["cpu"]["id"]!=GRAPHICS_CPU[0]:
+            continue
         if (report["status"]=="incompatible" or price>budget or DOUBTFUL_IDS<={x["id"] for x in combo}
                 or cooling_rule(parts["cpu"],parts["cooler"])["status"]!="compatible"
-                or parts["psu"]["specs"]["wattage"]<1.2*load(parts)+100
+                or any(x["key"]=="cooler_socket" and x["status"]!="compatible" for x in report["checks"])
+                or parts["psu"]["specs"]["wattage"]<max(1.2*load(parts)+100,WANTED_PSU.get(parts["gpu"]["id"],0))
                 or use_case in service.GAMING and round(service.cpu_game(parts["cpu"]))<60+round(.4*service.gpu_points(parts["gpu"]))):
             continue
         score=sum(x["performance"] for x in combo)
-        value=score*1000+sum(len(x["specs"])*300+evidence(x)*service.EVIDENCE_W-x["min_price"]//1000 for x in combo)
+        value=score*1000+sum((known(x) if x["id"] else best_card)-x["min_price"]//1000 for x in combo)
         result.append((value,score,price,{x["id"] for x in combo}))
     return result
 
 
 @pytest.mark.parametrize("use_case",["Gaming eSports","Lập trình"])
 def test_solver_and_sentences_equal_trying_every_build(sessions,use_case):
-    add_parts(sessions,SHOP)
-    seen=set()
+    shop=[*SHOP,GRAPHICS_CPU]
+    add_parts(sessions,shop)
+    seen,without_card=set(),0
     for budget in (10_500_000,13_000_000,16_000_000,20_000_000,25_000_000,40_000_000):
-        left,best=all_builds(sessions,budget,use_case),[]
+        left,best=all_builds(sessions,budget,use_case,shop),[]
         builds={x["title"]:x for x in recommend(sessions,budget,use_case)}
         for title,share in TITLES.items():
             inside=[x for x in left if x[2]<=int(share*budget)]
@@ -197,7 +214,8 @@ def test_solver_and_sentences_equal_trying_every_build(sessions,use_case):
                 assert title not in builds
                 continue
             build=builds[title]
-            chosen=set(ids(build).values())
+            chosen=set(ids(build).values())|({0} if "gpu" not in ids(build) else set())
+            without_card+=0 in chosen
             mine=next((x for x in left if x[3]==chosen),None)
             assert mine,(budget,title,chosen)  # đúng luật, trong ngân sách và khác ít nhất hai món
             assert (build["score"],build["total"])==mine[1:3] and build["remaining"]==budget-mine[2]>=0
@@ -213,6 +231,78 @@ def test_solver_and_sentences_equal_trying_every_build(sessions,use_case):
             best.append(mine[1])
             left=[x for x in left if len(x[3]&chosen)<=len(REQUIRED)-2]
     assert OTHER.split(";")[0] in seen and "Cấu hình rẻ nhất đáp ứng yêu cầu" in seen and NORMAL["Tối ưu chi phí"] in seen
+    assert bool(without_card)==(use_case=="Lập trình")
+
+
+def test_office_pc_needs_no_card_unless_the_buyer_wants_one(sessions):
+    add_parts(sessions,[*SHOP,GRAPHICS_CPU])
+    first=recommend(sessions,20_000_000,"Văn phòng")[0]
+    assert "gpu" not in ids(first) and ids(first)["cpu"]==19 and first["missing"]==[] and first["estimated_psu_w"]==225
+    assert next(x for x in first["checks"] if x["key"]=="display")["status"]=="warning"
+    for build in recommend(sessions,30_000_000,"Văn phòng",minimum_vram_gb=4)+recommend(sessions,30_000_000)+recommend(sessions,30_000_000,"Văn phòng",(8,)):
+        assert "gpu" in ids(build)
+    # CPU đuôi F không xuất hình được, nên không phải là bản nâng cấp cho máy không có card.
+    assert upgrade_ids(sessions,(16,7,5,19),"cpu")==[]
+
+
+def sell(db,id_,component,shop,price):
+    db.add(Offer(id=id_,component_id=component,retailer=shop,url_key=str(id_),url="x",price=price,stock="in"))
+
+
+def test_whole_pc_prices_are_not_recommended(sessions):
+    add_parts(sessions,SHOP)
+    with sessions.begin() as db:
+        db.add_all([Retailer(code="nguyencongpc",label="NC",website=""),Retailer(code="phongvu",label="PV",website="")])
+        for id_,part,shop in ((101,1,"nguyencongpc"),(102,7,"phongvu"),(104,5,"nguyencongpc")):
+            sell(db,id_,part,shop,500_000)
+    for build in recommend(sessions,20_000_000):
+        # Chỉ giá CPU của Nguyễn Công PC bị loại, RAM và bo mạch vẫn lấy giá thấp nhất.
+        assert 101 not in {x["offer"]["id"] for x in build["items"]}
+        assert ids(build)["ram"]==7 and all(x["price"]==500_000 for x in build["items"] if x["id"] in {5,7})
+    with sessions() as db:
+        prices=lambda *chosen:[x["price"] for x in service.pricing(db,service.BuildRequest(items=[{"component_id":a,"offer_id":b} for a,b in chosen]))["items"]]
+        assert prices((1,None),(7,None),(5,None))==[3_000_000,500_000,500_000] and prices((1,101))==[500_000]
+        # CPU 2 giá lẻ 4,5 triệu, giá kèm bộ PC 500 nghìn không được dùng để nâng cấp.
+        sell(db,105,2,"nguyencongpc",500_000)
+        db.flush()
+        found=lambda money:[x["component"]["id"] for x in upgrades(UpgradeRequest(items=[{"component_id":1}],category="cpu",upgrade_budget=money),db)["choices"]]
+        assert found(1_000_000)==[] and found(5_000_000)==[2]
+
+
+def test_shop_limit_equals_trying_every_pair_of_shops(sessions):
+    """Giới hạn 2 cửa hàng phải cho kết quả bằng cách giải riêng từng cặp cửa hàng rồi lấy bản tốt nhất."""
+    add_parts(sessions,SHOP)
+    shops=("gearvn","memoryzone","nguyencongpc")
+    with sessions.begin() as db:
+        db.add_all([Retailer(code=x,label=x,website="") for x in shops])
+        for id_,*_,price in SHOP:
+            db.get(Offer,id_).retailer=shops[id_%3]
+            if id_%2:
+                sell(db,200+id_,id_,shops[(id_+1)%3],price+150_000)
+    value=lambda build:(build["score"]*1000+sum(len(x["specs"])*300+evidence(x)*service.EVIDENCE_W-x["price"]//1000 for x in build["items"]))
+    shops_of=lambda build:{x["offer"]["retailer"] for x in build["items"]}
+    budget=40_000_000
+    limited=recommend(sessions,budget,max_shops=2)
+    assert limited and all(len(shops_of(x))<=2 for x in limited) and len(shops_of(recommend(sessions,budget)[0]))==3
+    found=[]
+    for closed in shops:
+        with sessions.begin() as db:
+            for offer in db.query(Offer):
+                offer.stock="out" if offer.retailer==closed else "in"
+        found+=[value(x) for x in recommend(sessions,budget)[:1]]
+    assert value(limited[0])==max(found)
+
+
+def test_builds_differ_by_product_not_by_shop(sessions):
+    """Cùng một linh kiện ở hai cửa hàng vẫn là một linh kiện."""
+    add_parts(sessions,SHOP)
+    with sessions.begin() as db:
+        db.add(Retailer(code="gearvn",label="G",website=""))
+        for id_,*_,price in SHOP:
+            sell(db,200+id_,id_,"gearvn",price)
+    for shops in (None,2):
+        parts=[set(ids(x).values()) for x in recommend(sessions,40_000_000,max_shops=shops)]
+        assert len(parts)>1 and all(len(a-b)>=2 for i,a in enumerate(parts) for b in parts[:i])
 
 
 def test_build_sentences(sessions):
@@ -261,6 +351,78 @@ def test_owned_hdd_does_not_replace_the_ssd(sessions):
         assert next(x for x in build["items"] if x["category"]=="hdd")["price"]==0
 
 
+def replace(sessions,build,category,skip=(),budget=30_000_000,use_case="Gaming eSports",**request):
+    items=[{"component_id":x["id"],"offer_id":x["offer"] and x["offer"]["id"],"owned":x["owned"]} for x in build["items"]]
+    with sessions() as db:
+        return service.replacements(db,service.ReplaceRequest(request={"budget":budget,"use_case":use_case,**request},build={"items":items},category=category,skip=skip))
+
+
+def test_replacements_equal_trying_every_part(sessions):
+    shop=[*SHOP,(20,"gpu","VGA RTX 4060 8GB OC",{**CARD,"vram_gb":8},8_300_000),(21,"cooler","Tản nhiệt khí AMD",{"sockets":["AM4","AM5"],"height_mm":150},100_000)]
+    add_parts(sessions,shop)
+    for budget in (17_000_000,20_000_000,30_000_000):
+        valid=[frozenset(row[3]) for row in all_builds(sessions,budget,"Gaming eSports",shop)]
+        for build in recommend(sessions,budget):
+            for category,old in ids(build).items():
+                kept=set(ids(build).values())-{old}
+                expected={next(iter(x-kept)) for x in valid if kept<x and old not in x}
+                found=replace(sessions,build,category,budget=budget)["choices"]
+                assert len(found)==min(3,len(expected)) and {x["id"] for x in found}<=expected,(budget,category)
+                for choice in found:
+                    after=choice["after"]
+                    assert set(ids(after).values())==kept|{choice["id"]} and after["remaining"]>=0
+                    assert after["total"]==sum(x["price"] for x in after["items"])
+
+
+def test_replacement_is_the_closest_part_and_never_a_skipped_one(sessions):
+    add_parts(sessions,[*SHOP,(20,"gpu","VGA RTX 4060 8GB OC",{**CARD,"vram_gb":8},8_300_000)])
+    build=next(x for x in recommend(sessions,30_000_000,owned=(16,)) if ids(x)["gpu"]==9)
+    first=replace(sessions,build,"gpu")["choices"]
+    assert first[0]["id"]==20 and first[0]["score_change"]==0
+    assert all(x["id"] not in {9,20} for x in replace(sessions,first[0]["after"],"gpu",skip=[9])["choices"])
+    for category in ("cooler","monitor"):  # đã sở hữu, không có trong cấu hình
+        with pytest.raises(HTTPException):
+            replace(sessions,build,category)
+    nothing=replace(sessions,build,"case")
+    assert nothing["choices"]==[] and nothing["message"]
+
+
+def test_only_parts_in_stock_when_the_buyer_asks(sessions):
+    add_parts(sessions,[*SHOP,(20,"case","Vỏ case ATX B",SHOP[15][3],700_000),(21,"case","Vỏ case ATX C",SHOP[15][3],800_000)])
+    with sessions.begin() as db:
+        db.add(Retailer(code="b",label="B",website=""))
+        for id_ in (15,20,7):
+            db.get(Offer,id_).stock="unknown"
+        sell(db,107,7,"b",1_500_000)  # RAM rẻ nhất chưa rõ tồn kho, cửa hàng B đắt hơn nhưng còn hàng
+    build=recommend(sessions,30_000_000)[0]
+    assert ids(build)["case"]==15 and next(x for x in build["items"] if x["id"]==7)["offer"]["id"]==7
+    build=recommend(sessions,30_000_000,in_stock_only=True)[0]
+    assert ids(build)["case"]==21 and {x["offer"]["stock"] for x in build["items"]}=={"in"}
+    assert next(x for x in build["items"] if x["id"]==7)["price"]==1_500_000
+    assert [x["id"] for x in replace(sessions,build,"case")["choices"]]==[20,15]
+    assert replace(sessions,build,"case",in_stock_only=True)["choices"]==[]
+
+
+def test_replacement_keeps_the_shop_limit(sessions):
+    add_parts(sessions,[*SHOP,(20,"case","Vỏ case ATX B",SHOP[15][3],700_000),(21,"case","Vỏ case ATX C",SHOP[15][3],800_000)])
+    with sessions.begin() as db:
+        db.add_all([Retailer(code="b",label="B",website=""),Retailer(code="c",label="C",website="")])
+        db.get(Offer,11).retailer="b"; db.get(Offer,20).retailer="c"; db.get(Offer,21).retailer="b"
+    build=recommend(sessions,30_000_000,max_shops=2)[0]
+    assert ids(build)["case"]==15 and len({x["offer"]["retailer"] for x in build["items"]})==2
+    assert [x["id"] for x in replace(sessions,build,"case",max_shops=2)["choices"]]==[21]
+    assert [x["id"] for x in replace(sessions,build,"case")["choices"]]==[20,21]
+
+
+def test_cooler_with_an_unclear_socket_is_used_only_when_owned(sessions):
+    unclear=(20,"cooler","Tản nhiệt khí AMD",{"sockets":["AM4","AM5"],"height_mm":150},100_000)
+    add_parts(sessions,[*SHOP,unclear])
+    builds=recommend(sessions,30_000_000)
+    assert builds and all(ids(build)["cooler"]==16 for build in builds)
+    owned=recommend(sessions,30_000_000,owned=(20,))
+    assert owned and all(ids(build)["cooler"]==20 and build["status"]=="unknown" for build in owned)
+
+
 def test_doubtful_pair_is_used_only_when_both_parts_are_owned(sessions):
     add_parts(sessions,SHOP)
     pair=lambda build:{ids(build)["cpu"],ids(build)["mainboard"]}
@@ -276,7 +438,7 @@ def test_doubtful_pair_is_used_only_when_both_parts_are_owned(sessions):
 def test_big_power_supply_is_reachable_behind_many_cheap_ones(sessions):
     add_parts(sessions,[x for x in SHOP if x[1] not in {"gpu","psu"}]+[(20,"gpu","VGA RTX 4090 24GB",{**CARD,"vram_gb":24},45_000_000)]
               +[(30+n,"psu",f"Nguồn 450W mẫu {n}",{**SUPPLY,"wattage":450},400_000+n) for n in range(13)]
-              +[(50,"psu","Nguồn 850W",{**SUPPLY,"wattage":850},2_000_000)])
+              +[(50,"psu","Nguồn 1000W",{**SUPPLY,"wattage":1000},2_000_000)])
     builds=recommend(sessions,100_000_000,"AI và Machine Learning")
     assert builds and all(ids(x)["psu"]==50 for x in builds)
 

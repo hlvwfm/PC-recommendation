@@ -3,8 +3,8 @@ from collections.abc import Callable
 import math
 import re
 
-from .performance import cpu_family, plain
-from .power import COOL_CPU_W, cooler_watts, cpu_watts, gpu_watts
+from .performance import cpu_family, has_graphics, plain
+from .power import COOL_CPU_W, RESERVE_W, cooler_watts, cpu_watts, gpu_watts, recommended_psu
 
 REQUIRED = ("cpu","mainboard","ram","gpu","ssd","psu","case","cooler")
 # Thế hệ CPU mà chipset hỗ trợ ngay khi ra mắt. Thế hệ mới hơn có thể cần cập nhật BIOS.
@@ -139,8 +139,15 @@ def pair_checks(left: str, a: dict, right: str, b: dict, count: int = 1, gpu_w: 
                            "message":"Bộ nguồn dài 140 mm, đúng kích thước chuẩn ATX mà vỏ hỗ trợ."}
         return [length_rule,form_rule]
     if pair == ("cpu","cooler"):
-        return [make_rule("cooler_socket","Socket tản nhiệt",a.get("socket"),b.get("sockets"),lambda x,y:x in y,
-                  "Danh sách socket của tản nhiệt không có socket CPU này.")]
+        socket, listed = a.get("socket"), b.get("sockets")
+        # Cửa hàng có khi chỉ chép phần Intel hoặc phần AMD của danh sách, nên thiếu hẳn một hãng thì chưa kết luận.
+        if socket and listed and (all(x.startswith("LGA") for x in listed) if socket.startswith("AM")
+                                  else socket.startswith("LGA") and all(x.startswith("AM") for x in listed)):
+            listed = None
+        # LGA1851 dùng cùng vị trí lỗ bắt tản nhiệt với LGA1700. Nguồn: Intel 000099700, Noctua (xem 2026-12-25).
+        return [make_rule("cooler_socket","Socket tản nhiệt",socket,listed,lambda x,y:x in y or x=="LGA1851" and "LGA1700" in y,
+                  "Danh sách socket của tản nhiệt không có socket CPU này.",
+                  "Cửa hàng chưa ghi đủ socket của tản nhiệt. Hãy xem trên trang nhà sản xuất.")]
     if pair == ("cooler","case"):
         radiator = a.get("radiator_mm")
         if radiator:
@@ -236,6 +243,9 @@ def evaluate(items: list[dict], budget: int | None) -> dict:
         required = tuple(x if x!="ssd" else "hdd" for x in REQUIRED)
     else:
         required = REQUIRED
+    no_card = "gpu" not in by_category and "cpu" in by_category and has_graphics(by_category["cpu"])
+    if no_card:
+        required = tuple(x for x in required if x!="gpu")
     missing = [LABELS[x] if x in LABELS else "Ổ lưu trữ" for x in required if x not in by_category]
     checks = []
     for left,right in PAIRS:
@@ -246,12 +256,20 @@ def evaluate(items: list[dict], budget: int | None) -> dict:
                 checks.append(bios_rule(by_category["cpu"],by_category["mainboard"]))
             if (left,right)==("cpu","cooler"):
                 checks.append(cooling_rule(by_category["cpu"],by_category["cooler"]))
+    if no_card:
+        checks.append({"key":"display","label":"Xuất hình không cần card rời","status":"warning",
+                       "message":"CPU có đồ họa tích hợp. Hãy kiểm tra bo mạch có cổng HDMI hoặc DisplayPort."})
     power = None
-    if all(x in by_category for x in ("cpu","gpu","psu")):
-        gpu = gpu_watts(by_category["gpu"])
-        power = cpu_watts(by_category["cpu"])+gpu+100 if gpu else None
+    if {"cpu","psu"}<=by_category.keys() and (no_card or "gpu" in by_category):
+        gpu = 0 if no_card else gpu_watts(by_category["gpu"])
+        power = cpu_watts(by_category["cpu"])+gpu+RESERVE_W if gpu is not None else None
         checks.append(make_rule("psu","Công suất nguồn dự kiến",power,by_category["psu"]["specs"].get("wattage"),
                      lambda want,have:want<=have,"Công suất nguồn thấp hơn mức dự kiến."))
+        wanted, wattage = 0 if no_card else recommended_psu(by_category["gpu"]), by_category["psu"]["specs"].get("wattage")
+        if wanted and wattage and checks[-1]["status"]=="compatible":
+            checks.append({"key":"psu_recommended","label":"Mức nguồn đề nghị cho GPU","status":"compatible" if wattage>=wanted else "warning",
+                           "message":f"Trang sản phẩm thường đề nghị nguồn {wanted} W cho GPU này."
+                                     +("" if wattage>=wanted else f" Nguồn {wattage} W đủ theo mức dự kiến nhưng dư ít.")})
     sata=[item for item in items if item["category"] in {"ssd","hdd"} and item["specs"].get("interface")=="sata"]
     if len(sata)>1 and "mainboard" in by_category:
         checks.append(make_rule("sata_total","Tổng số cổng SATA",sum(item["quantity"] for item in sata),

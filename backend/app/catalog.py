@@ -11,7 +11,7 @@ from pipeline.normalization import CATEGORIES, fold
 from .database import MODE
 from .models import Component, ComponentSpec, DailyPrice, Forecast, Offer, PipelineRun, PriceHistory, Retailer
 from .search_query import closest_first, correct, matches, read_query
-from .source_rights import reference_only_products
+from .source_rights import reference_only_products, whole_pc_only
 
 
 def usable_offer():
@@ -62,8 +62,10 @@ def search(session: Session, *, q: str = "", category: str | None = None, brand:
            retailer: str | None = None, stock: str | None = None, min_price: int | None = None,
            max_price: int | None = None, socket: str | None=None, ddr: str | None=None,
            min_capacity: int | None=None, sort: str = "featured", page: int = 1, size: int = 24,
-           exclude_reference_only: bool=False) -> dict:
+           exclude_reference_only: bool=False, sold_alone: bool=False) -> dict:
     offer_scope = [Offer.price.is_not(None), Offer.stock != "out"] if not stock else [Offer.price.is_not(None), Offer.stock == stock]
+    if sold_alone:
+        offer_scope.append(~whole_pc_only())
     if retailer:
         offer_scope.append(Offer.retailer == retailer)
     discount = 100 * (Offer.list_price - Offer.price) / func.nullif(Offer.list_price,0)
@@ -122,13 +124,14 @@ def details(session: Session, component_id: int, keep_inactive: bool = False) ->
     component = session.get(Component,component_id)
     if not component or not (component.active or keep_inactive):
         raise HTTPException(404,"Không tìm thấy linh kiện.")
-    pairs = list(session.execute(select(Offer,Retailer.label).join(Retailer,Retailer.code == Offer.retailer).where(
+    rows = list(session.execute(select(Offer,Retailer.label,whole_pc_only()).join(Retailer,Retailer.code == Offer.retailer).where(
         Offer.component_id == component_id).order_by(Offer.stock == "out",Offer.price.is_(None),Offer.price,Offer.id)))
+    pairs = [(offer,label) for offer,label,_ in rows]
     prices = [offer.price for offer,_ in pairs if offer.price and offer.stock != "out"]
     base = serialize(component,session.get(ComponentSpec,component_id),min(prices,default=None),
                      len({offer.retailer for offer,_ in pairs if offer.price and offer.stock != "out"}))
     base["active"] = component.active
-    base["offers"] = [offer_data(offer,label) for offer,label in pairs]
+    base["offers"] = [{**offer_data(offer,label),"whole_pc_only":bool(whole)} for offer,label,whole in rows]
     base["average_price"] = round(sum(prices)/len(prices)) if prices else None
     base["maximum_price"] = max(prices, default=None)
     base["historical_min_price"] = session.scalar(select(func.min(PriceHistory.price)).where(

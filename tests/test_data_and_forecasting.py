@@ -1,10 +1,12 @@
 import json
 from datetime import date,datetime,timedelta
 
+import numpy as np
+import pandas as pd
 import pytest
 from pipeline.normalization import excluded_product, money, normalize, safe_url, spec_fields
 from pipeline.extract import json_ld_product, microdata_offer, product_price, unpriced
-from ml.forecast import forecast_points
+from ml.forecast import METHODS, daily, evaluate, fill, forecast_points, replay, split
 
 
 def test_money_unknown_and_decimal_table():
@@ -46,16 +48,42 @@ def test_live_price_requires_a_single_vnd_offer():
     assert product_price({"offers": {**offer, "@type": "AggregateOffer"}}, url) is None
 
 
-def test_forecast_walk_forward_and_gaps():
-    start=date(2026,1,1)
-    rows=[{"date":start+timedelta(days=i),"price":3_000_000+(i%7)*10_000} for i in range(120)]
-    assert forecast_points(rows[:30]) is None
-    assert forecast_points(rows[:30]+rows[31:]) is None
-    data=forecast_points(rows)
-    assert data["model"] in data["metrics"]
-    for n in (7,14,30):
-        p=data["predictions"][n-1]
-        assert p["horizon"]==n and p["lower"]<=p["price"]<=p["upper"]
+def price_table(rows):
+    return pd.DataFrame(rows,columns=[date(2026,1,1)+timedelta(days=i) for i in range(len(rows[0]))],dtype=float)
+
+
+def test_forecast_methods_are_compared_on_all_products():
+    # 40 sản phẩm giữ giá, 10 sản phẩm đổi giá một lần: giữ nguyên giá phải thắng.
+    steps=[[3_000_000]*(10+3*i)+[3_300_000]*(50-3*i) for i in range(10)]
+    prices=price_table([[1_000_000]*60]*40+steps)
+    report=evaluate(prices)
+    assert {r["method"] for r in report["horizons"].values()}=={"Naive"}
+    assert report["horizons"]["7"]["groups"]["steady"]["changed_share"]<report["horizons"]["30"]["groups"]["steady"]["changed_share"]
+    # Giá đi theo tuần: phương pháp theo tuần phải thắng.
+    weekly=evaluate(price_table([[1_000_000+(i+k)%7*50_000 for i in range(80)] for k in range(20)]))
+    assert weekly["horizons"]["30"]["method"]=="Seasonal Naive"
+    assert evaluate(prices.iloc[:,:45]) is None and evaluate(pd.DataFrame()) is None
+    # Sản phẩm thiếu vài ngày vẫn có dự báo, sản phẩm có quá ít ngày thì không.
+    points=[{"date":day,"price":int(price)} for day,price in prices.iloc[-1].items()]
+    data=forecast_points(points[:20]+points[23:],report)
+    assert data["price_changed"] and [p["horizon"] for p in data["predictions"]]==list(range(1,31))
+    assert all(p["price"]==3_300_000 and p["lower"]<=p["price"]<=p["upper"] for p in data["predictions"])
+    assert forecast_points(points[:13],report) is None and forecast_points(points[:45],report) is None
+
+
+def test_forecast_uses_nothing_after_the_origin_and_skips_incomplete_days():
+    random=np.random.default_rng(1)
+    prices=price_table(random.integers(10,20,(30,60))*100_000)
+    prices.iloc[:10,40]=np.nan
+    table=daily(prices)
+    chosen_on,final_on=split(table.notna().to_numpy(),7)
+    assert all(40 not in pair[:2] for pair in chosen_on+final_on)
+    assert max(target for _,target,_ in chosen_on)<min(target for _,target,_ in final_on)
+    origin=final_on[0][0]
+    later=table.copy()
+    later.iloc[:,origin+1:]=9_000_000
+    before,after=(replay(fill(t),final_on[:1],7)[1] for t in (table,later))
+    assert all((before[name]==after[name]).all() for name in METHODS)
 
 
 def test_microdata_price_and_zero_price():
