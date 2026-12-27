@@ -218,3 +218,106 @@ a {
     padding-left: 0;
   }
 }
+header a {
+  margin: 0;
+  color: inherit;
+  text-decoration: none;
+}
+header .reset {
+  font-size: 13px;
+  color: var(--mint);
+}
+main:has(.sheet[hidden]) .reset,
+main:has(.sheet:not([hidden])) header span {
+  display: none;
+}
+.sheet:focus {
+  outline: none;
+}
+main:has(.sheet[hidden]) {
+  display: block;
+  background: #091415;
+}
+main:has(.sheet[hidden]) .brief {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+  padding: 0 7vw;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+main:has(.sheet[hidden]) .brief::before {
+  inset: 0;
+  background: url('/tower.webp') right center / min(83vw, 148vh) auto no-repeat;
+  filter: hue-rotate(255deg) saturate(0.74);
+  mask-image:
+    linear-gradient(90deg, transparent 22%, black 62%),
+    linear-gradient(transparent, black 6%, black 94%, transparent);
+  mask-composite: intersect;
+  mask-size: min(83vw, 148vh) min(55.33vw, 98.67vh);
+  mask-position: right center;
+  mask-repeat: no-repeat;
+}
+main:has(.sheet[hidden]) header {
+  justify-content: flex-start;
+  gap: 20px;
+}
+main:has(.sheet[hidden]) header span {
+  display: block;
+  border-left: 1px solid #fff4;
+  padding-left: 20px;
+  font-size: 14px;
+}
+main:has(.sheet[hidden]) .ask {
+  width: min(41vw, 600px);
+  margin: auto 0;
+  padding: 36px 0;
+}
+main:has(.sheet[hidden]) h1 {
+  font-size: clamp(56px, 6.1vw, 102px);
+  line-height: 1.12;
+}
+main:has(.sheet[hidden]) .ask > p:first-of-type {
+  font-size: clamp(15px, 1.2vw, 20px);
+  max-width: 27em;
+  margin: 20px 0 30px;
+}
+main:has(.sheet[hidden]) footer {
+  position: static;
+  padding-bottom: 24px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+@media (max-width: 850px) {
+  main:has(.sheet[hidden]) .brief {
+    padding: 22px 6% 0;
+  }
+  main:has(.sheet[hidden]) .brief::before {
+    inset: 55px 0 auto;
+    height: clamp(310px, 48svh, 500px);
+    background-size: auto 100%;
+    background-position: 80% center;
+    mask-image: linear-gradient(transparent, black 15%, black 77%, transparent);
+    mask-size: 100% 100%;
+  }
+  main:has(.sheet[hidden]) .ask {
+    width: 100%;
+    margin: 0;
+    padding: clamp(230px, 36svh, 370px) 0 8px;
+  }
+  main:has(.sheet[hidden]) h1 {
+    font-size: clamp(40px, 10vw, 64px);
+  }
+  main:has(.sheet[hidden]) .ask > p:first-of-type {
+    margin: 12px 0 18px;
+    font-size: 14px;
+  }
+  main:has(.sheet[hidden]) form textarea {
+    height: 72px;
+    font-size: 16px;
+  }
+  main:has(.sheet[hidden]) #examples {
+    gap: 5px;
+  }
+}

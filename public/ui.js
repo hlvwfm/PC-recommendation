@@ -159,6 +159,7 @@ function render(input, options, index = 0) {
 }
 async function ask(body) {
   const status = find('#feedback')
+  const sheet = find('.sheet')
   status.textContent = body.query ? 'Đang đọc yêu cầu qua OpenCode…' : 'Đang chọn cấu hình…'
   const buttons = document.querySelectorAll('.brief button')
   buttons.forEach((button) => (button.disabled = true))
@@ -171,11 +172,14 @@ async function ask(body) {
     if (!response.ok) throw Error()
     const data = await response.json()
     status.textContent = data.question || ''
-    if (!data.question) render(data.input, data.options)
-    else status.textContent += ' Kết quả trước vẫn đang hiển thị.'
+    if (!data.question) {
+      render(data.input, data.options)
+      sheet.hidden = false
+      sheet.focus({ preventScroll: true })
+      sheet.scrollIntoView({ block: 'start' })
+    } else if (!sheet.hidden) status.textContent += ' Kết quả trước vẫn đang hiển thị.'
   } catch {
-    status.textContent =
-      'Chưa xử lý được yêu cầu. Thử lại hoặc chọn mẫu bên trên. Kết quả trước được giữ lại.'
+    status.textContent = 'Chưa xử lý được yêu cầu. Thử lại hoặc chọn mẫu bên trên.'
   } finally {
     buttons.forEach((button) => (button.disabled = false))
   }
@@ -199,4 +203,3 @@ for (const item of examples) {
   button.onclick = () => example(item)
   find('#examples').append(button)
 }
-example(examples[0])

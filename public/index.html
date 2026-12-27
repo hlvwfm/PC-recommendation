@@ -13,17 +13,24 @@
     <main>
       <section class="brief">
         <header>
-          <strong><i class="icon-layers"></i>ráp.</strong><span>Trợ lý chọn PC</span>
+          <a href="/" aria-label="Ráp · Trang chủ"
+            ><strong><i class="icon-layers"></i>ráp.</strong></a
+          ><span>Trợ lý chọn PC</span><a class="reset" href="/">Tìm lại từ đầu</a>
         </header>
         <div class="ask">
           <h1>Bạn cần PC<br />để <em>làm gì?</em></h1>
-          <p>Cho biết nhu cầu và ngân sách của bạn.</p>
+          <p>Chọn cấu hình theo nhu cầu và ngân sách của bạn.</p>
           <form>
-            <textarea required maxlength="300" aria-label="Nhu cầu và ngân sách" rows="3">
-Mình muốn ráp PC chơi game AAA, ngân sách 20 triệu.</textarea>
+            <textarea
+              required
+              maxlength="300"
+              aria-label="Nhu cầu và ngân sách"
+              rows="3"
+              placeholder="Ví dụ: Mình có 20 triệu, muốn chơi Valorant, RAM 16 GB…"
+            ></textarea>
             <div>
               <span><i class="icon-sparkles"></i> OpenCode</span>
-              <button id="submit">Tư vấn <i class="icon-arrow-up"></i></button>
+              <button id="submit">Tìm cấu hình <i class="icon-arrow-up"></i></button>
             </div>
           </form>
           <div id="examples"></div>
@@ -31,7 +38,7 @@ Mình muốn ráp PC chơi game AAA, ngân sách 20 triệu.</textarea>
         </div>
         <footer>Ảnh minh họa · Giá từ bộ dữ liệu đồ án</footer>
       </section>
-      <section class="sheet">
+      <section class="sheet" hidden tabindex="-1" aria-label="Cấu hình đề xuất">
         <div class="top">
           <span id="summary"></span><button id="copy"><i class="icon-copy"></i> Sao chép</button>
         </div>
