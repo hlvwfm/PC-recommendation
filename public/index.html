@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/lucide.css" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/sheet.css" />
+    <link rel="stylesheet" href="/discover.css" />
   </head>
   <body>
     <main>
@@ -16,6 +17,7 @@
           <a href="/" aria-label="Ráp · Trang chủ"
             ><strong><i class="icon-layers"></i>ráp.</strong></a
           ><span>Trợ lý chọn PC</span><a class="reset" href="/">Tìm lại từ đầu</a>
+          <nav id="explore" aria-label="Khám phá" hidden></nav>
         </header>
         <div class="ask">
           <h1>Bạn cần PC<br />để <em>làm gì?</em></h1>
@@ -50,6 +52,9 @@
         </details>
       </section>
     </main>
+    <div id="discover" hidden></div>
+    <dialog aria-label="Góc chọn PC"></dialog>
+    <script type="module" src="/discover.js"></script>
     <script type="module" src="/ui.js"></script>
   </body>
 </html>

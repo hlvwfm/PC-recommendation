@@ -1,0 +1,232 @@
+main:has(.sheet:not([hidden])) #explore,
+main:has(.sheet:not([hidden])) + #discover,
+#explore .jump {
+  display: none;
+}
+#explore {
+  display: flex;
+  margin-left: auto;
+  gap: 28px;
+}
+#explore a:hover {
+  color: var(--mint);
+}
+#discover {
+  width: 86%;
+  max-width: 1500px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 5%;
+  padding: 42px 0 80px;
+}
+#discover section {
+  scroll-margin-top: 32px;
+  min-width: 0;
+}
+#discover section:only-child,
+#guides,
+#guides + section:last-child {
+  grid-column: 1/-1;
+}
+#discover h2,
+dialog h2 {
+  font-size: clamp(25px, 2.4vw, 38px);
+  margin: 0 0 22px;
+  letter-spacing: -0.04em;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 18px;
+}
+.story {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0d191a;
+  color: white;
+  border-radius: 20px;
+  min-height: 260px;
+  padding: 24px;
+  align-items: start;
+  flex-direction: column;
+  justify-content: end;
+  text-align: left;
+}
+.story img,
+.story:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.3s;
+}
+.story:before {
+  content: '';
+  background: linear-gradient(transparent, #081515ed 93%);
+  z-index: -1;
+}
+.story:hover img {
+  transform: scale(1.045);
+}
+.story small,
+.panel small,
+dialog small {
+  font-size: 12px;
+  color: var(--mint);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.story strong {
+  font-size: clamp(18px, 1.55vw, 26px);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+.story i,
+.close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  border-radius: 50%;
+  background: white;
+  color: #13251b;
+  padding: 10px;
+  font-size: 17px;
+}
+.panel {
+  background: #102521;
+  color: white;
+  padding: 28px;
+  border-radius: 20px;
+}
+#discover h3 {
+  font-size: 20px;
+  margin: 12px 0;
+}
+#discover p,
+dialog p {
+  line-height: 1.7;
+  margin: 10px 0;
+}
+#discover a,
+dialog a {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  width: fit-content;
+}
+.panel p {
+  color: #c8d7d4;
+  font-size: 13px;
+}
+.panel a {
+  color: #fff;
+}
+.bar,
+.choices,
+article small {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar {
+  margin: 20px 0;
+  font-size: 13px;
+}
+.bar progress {
+  flex: 1;
+  min-width: 30px;
+  accent-color: var(--mint);
+  height: 14px;
+}
+.bar span {
+  min-width: 44px;
+  text-align: right;
+}
+.choices {
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.try {
+  background: var(--mint);
+  color: #13251b;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+article {
+  padding-bottom: 16px;
+}
+article a {
+  margin: 0;
+}
+article + article {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+article p {
+  color: #54615a;
+}
+dialog {
+  padding: 36px;
+  border: 0;
+  border-radius: 22px;
+  color: #13251b;
+  width: min(90%, 540px);
+}
+dialog::backdrop {
+  background: #041412b8;
+}
+dialog small {
+  color: #286249;
+}
+dialog h2 {
+  margin-top: 22px;
+  font-size: 27px;
+}
+dialog .try {
+  margin-top: 22px;
+}
+@media (min-width: 851px) {
+  main:has(.sheet[hidden]) .brief {
+    min-height: 84svh;
+  }
+  main:has(.sheet[hidden]) .brief:before {
+    background-size: min(80vw, 125vh) auto;
+    mask-size: min(80vw, 125vh) min(53.33vw, 83.33vh);
+  }
+}
+@media (max-width: 850px) {
+  #explore a {
+    display: none;
+  }
+  #explore .jump {
+    display: flex;
+    font-size: 13px;
+  }
+  main:has(.sheet[hidden]) header span {
+    display: none;
+  }
+  #discover,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  #discover {
+    width: 88%;
+    gap: 30px;
+    padding-top: 24px;
+  }
+  .story {
+    min-height: 195px;
+  }
+  .panel,
+  dialog {
+    padding: 22px;
+  }
+  .bar {
+    gap: 8px;
+  }
+}

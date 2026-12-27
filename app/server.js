@@ -5,6 +5,12 @@ import { intent, quote } from './engine.js'
 import { interpret } from './model.js'
 
 const files = {
+  '/discover.css': 'public/discover.css',
+  '/discover.js': 'public/discover.js',
+  '/editorial.js': 'public/editorial.js',
+  '/graphics-card.webp': 'frontend/public/graphics-card.webp',
+  '/catalog-hardware.webp': 'frontend/public/catalog-hardware.webp',
+  '/silicon-closeup.webp': 'frontend/public/silicon-closeup.webp',
   '/': 'public/index.html',
   '/style.css': 'public/style.css',
   '/sheet.css': 'public/sheet.css',
