@@ -1,3 +1,4 @@
+import { amount, changes } from './buyer.js'
 const find = (selector) => document.querySelector(selector)
 const money = (value) => value.toLocaleString('vi-VN') + ' ₫'
 const parts = {
@@ -105,6 +106,28 @@ function explain(build, other) {
   }
   return summary + ' · Điểm tham khảo ' + build.score + ' so với ' + other.score + ' của phương án còn lại.'
 }
+function comparison(build, other) {
+  const rows = changes(build, other)
+  const details = element('details', '', 'compare')
+  const summary = element('summary', 'So sánh ' + rows.length + ' linh kiện thay đổi')
+  summary.append(icon('chevron-down'))
+  details.append(summary)
+  const headings = element('div', '', 'pair')
+  headings.append(element('b', 'Đang chọn'), element('b', 'Phương án còn lại'))
+  details.append(headings)
+  for (const { part, other: alt, delta } of rows) {
+    const title = element('div', parts[part.category][1], 'delta')
+    title.append(element('b', (delta > 0 ? '+' : '') + money(delta)))
+    const pair = element('div', '', 'pair')
+    for (const item of [part, alt]) {
+      const name = element('p', item.quantity + ' × ' + item.name)
+      name.append(element('small', money(amount(item))))
+      pair.append(name)
+    }
+    details.append(title, pair)
+  }
+  return details
+}
 function render(input, options, index = 0) {
   const result = find('#result')
   result.replaceChildren()
@@ -135,6 +158,7 @@ function render(input, options, index = 0) {
   price.append(element('h2', money(build.total)), element('span', 'Dư ' + money(input.budget - build.total)))
   result.append(price)
   result.append(element('p', explain(build, other), 'advice'))
+  if (other) result.append(comparison(build, other))
   const warnings = risks(build)
   if (warnings.length) {
     const checks = element('details', '', 'checks')
@@ -194,9 +218,9 @@ const examples = [
   ['Valorant', 'Gaming eSports', 15],
   ['Dựng phim', 'Dựng phim', 30],
 ]
-function example([label, use, amount]) {
-  field.value = 'Mình muốn ráp PC ' + label + ', ngân sách ' + amount + ' triệu.'
-  ask({ use, budget: amount * 1e6, ram: 0, priority: 'value' })
+function example([label, use, millions]) {
+  field.value = 'Mình muốn ráp PC ' + label + ', ngân sách ' + millions + ' triệu.'
+  ask({ use, budget: millions * 1e6, ram: 0, priority: 'value' })
 }
 for (const item of examples) {
   const button = element('button', item[0] + ' · ' + item[2] + 'tr')

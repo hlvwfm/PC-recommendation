@@ -228,3 +228,34 @@ footer {
   bottom: 15px;
   font-size: 10px;
 }
+.compare {
+  margin: 0 0 14px;
+  background: #f1f6f3;
+  border-radius: 12px;
+  padding: 14px 17px;
+  font-size: 13px;
+}
+.compare summary,
+.delta {
+  justify-content: space-between;
+  font-weight: 600;
+  color: #245741;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.pair small {
+  display: block;
+  margin-top: 4px;
+}
+.delta {
+  display: flex;
+  border-top: 1px solid #d3dfd9;
+  margin-top: 14px;
+  padding-top: 12px;
+}

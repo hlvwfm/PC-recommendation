@@ -8,6 +8,7 @@ const files = {
   '/': 'public/index.html',
   '/style.css': 'public/style.css',
   '/sheet.css': 'public/sheet.css',
+  '/buyer.js': 'public/buyer.js',
   '/ui.js': 'public/ui.js',
   '/tower.webp': 'public/tower.webp',
   '/lucide.css': 'node_modules/lucide-static/font/lucide.css',
