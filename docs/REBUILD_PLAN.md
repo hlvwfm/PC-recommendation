@@ -30,3 +30,13 @@ At 5b112b9 the baseline was 31,971 nonblank source lines including notebook code
 - Compare 85% value selection with cheapest feasible and highest-score selection. Use blind buyer ratings, quote cost, verified availability and no-match rate. If thresholds add no value, simplify.
 - Ask five classmates to use both interfaces in alternating order. Target four completing the task within two minutes and zero mistaking a provisional quote for a verified one.
 - Improve the snapshot first where the evaluation fails. Capture usable photos at source, validate variant identity and track correct-image coverage. Only add embeddings if lexical retrieval misses are measured. Only restore live assembly if snapshot coverage blocks the buyer task. Keep authentication, chat history, admin screens and forecasts outside this experiment.
+
+## Buyer extensions • implementation order
+
+These are hypotheses based on the current flow and the 105-row snapshot. The buyer currently opens individual rows to infer changes, follows eight links to work out store totals, and gets generic advice when a budget fails.
+
+1. **Is the upgrade worth it?** Show changed parts together with both names and signed price differences. Reconcile the sum to the overall change. Hide comparison when only one option fits.
+2. **Where do I buy everything?** Group the selected parts by store, show subtotals, dated links and stock caveats, and copy a store-organized list with fit warnings. Verify every part appears once and store totals reconcile.
+3. **What if my budget is too low?** Find the cheapest valid snapshot match for the same workload and RAM. Show the gap and offer an explicit retry at that cap. Never silently change the cap. Explain when no amount can satisfy the memory constraint in this dataset.
+
+Keep the initial billboard request-free. Use the existing snapshot and structured search contract. Run automated checks per slice and verify desktop and mobile flows. Track new collection, variant photography and dynamic assembly as separate GitHub issues.
