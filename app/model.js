@@ -46,6 +46,8 @@ export async function interpret(query) {
   try {
     const prompt = [
       'Extract a Vietnamese PC tower request. Return only one JSON object, no tools or commentary.',
+      'Always extract explicit amounts, even if unrealistic. Never evaluate affordability or market prices. The server handles feasibility.',
+      'Example: PC chơi game AAA 3 triệu RAM 16GB returns {"use":"Gaming AAA","budget":3000000,"ram":16,"priority":"value"}.',
       'Schema {"use":"Gaming AAA","budget":20000000,"ram":0,"priority":"value"}.',
       'use must be one of ' + uses.join(', ') + '. Valorant or LoL means Gaming eSports.',
       'budget is integer VND. tr or triệu means million. Subtract one for strict dưới. ram is minimum GB or 0 if omitted.',
