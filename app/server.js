@@ -1,7 +1,7 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
-import { intent, select } from './engine.js'
+import { intent, quote } from './engine.js'
 import { interpret } from './model.js'
 
 const files = {
@@ -56,7 +56,7 @@ createServer(async (req, res) => {
     if (path === '/search' && req.method === 'POST' && req.headers['content-type'] === 'application/json') {
       const input = await search(req)
       res.setHeader('Content-Type', 'application/json')
-      return res.end(JSON.stringify(input.question ? input : { input, options: select(input) }))
+      return res.end(JSON.stringify(input.question ? input : quote(input)))
     }
     res.writeHead(404).end()
   } catch {

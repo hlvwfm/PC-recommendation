@@ -29,12 +29,19 @@ export function valid(build) {
   )
 }
 export const catalog = JSON.parse(readFileSync(new URL('../builds.json', import.meta.url), 'utf8'))
+function matches(build, input) {
+  if (build.use !== input.use || !valid(build)) return false
+  const ram = build.parts.find((p) => p.category === 'ram')
+  return ram.capacity * ram.quantity >= input.ram
+}
+export function quote(input, rows = catalog) {
+  const options = select(input, rows)
+  if (options.length) return { input, options }
+  const prices = rows.filter((b) => matches(b, input)).map((b) => b.total)
+  return { input, options, minimum: prices.length ? Math.min(...prices) : null }
+}
 export function select(input, rows = catalog) {
-  const options = rows.filter((b) => {
-    if (b.use !== input.use || b.total > input.budget || !valid(b)) return false
-    const ram = b.parts.find((p) => p.category === 'ram')
-    return ram.capacity * ram.quantity >= input.ram
-  })
+  const options = rows.filter((b) => b.total <= input.budget && matches(b, input))
   const best = options.sort((a, b) => b.score - a.score || a.total - b.total)[0]
   if (!best) return []
   const efficient = options.filter((b) => b.score >= best.score * 0.85).sort((a, b) => a.total - b.total)[0]

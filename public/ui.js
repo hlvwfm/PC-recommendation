@@ -167,7 +167,7 @@ function shoppingList(build, other) {
   show(false)
   return container
 }
-function render(input, options, index = 0) {
+function render(input, options, index = 0, minimum = null) {
   const result = find('#result')
   result.replaceChildren()
   find('#manual').hidden = true
@@ -175,10 +175,33 @@ function render(input, options, index = 0) {
   find('#summary').textContent = input.use + ' · ' + money(input.budget)
   find('pre').textContent = JSON.stringify(input, null, 2)
   if (!options.length) {
-    result.append(
-      element('h2', 'Chưa có cấu hình phù hợp'),
-      element('p', 'Bộ dữ liệu mẫu chưa có máy đáp ứng yêu cầu. Hãy đổi ngân sách hoặc mức RAM.'),
-    )
+    result.append(element('h2', 'Chưa có cấu hình phù hợp'))
+    if (minimum > input.budget) {
+      result.append(
+        element(
+          'p',
+          'Trong dữ liệu mẫu, cấu hình rẻ nhất cùng nhu cầu và mức RAM cao hơn ngân sách ' +
+            money(minimum - input.budget) +
+            '.',
+          'advice',
+        ),
+      )
+      const retry = element('button', 'Xem cấu hình ở mức ' + money(minimum), 'groupToggle')
+      retry.onclick = () => ask({ ...input, budget: minimum })
+      result.append(retry)
+    } else {
+      result.append(
+        element(
+          'p',
+          'Chưa có mẫu cho ' +
+            input.use +
+            ' với mức RAM yêu cầu (' +
+            input.ram +
+            ' GB). Hãy thử điều chỉnh nhu cầu hoặc mức RAM.',
+          'advice',
+        ),
+      )
+    }
     return
   }
   const build = options[index]
@@ -214,7 +237,7 @@ async function ask(body) {
   const status = find('#feedback')
   const sheet = find('.sheet')
   status.textContent = body.query ? 'Đang đọc yêu cầu qua OpenCode…' : 'Đang chọn cấu hình…'
-  const buttons = document.querySelectorAll('.brief button')
+  const buttons = document.querySelectorAll('.brief button, .sheet button')
   buttons.forEach((button) => (button.disabled = true))
   try {
     const response = await fetch('/search', {
@@ -226,7 +249,7 @@ async function ask(body) {
     const data = await response.json()
     status.textContent = data.question || ''
     if (!data.question) {
-      render(data.input, data.options)
+      render(data.input, data.options, 0, data.minimum)
       sheet.hidden = false
       sheet.focus({ preventScroll: true })
       sheet.scrollIntoView({ block: 'start' })
