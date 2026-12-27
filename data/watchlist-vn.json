@@ -1,0 +1,122 @@
+[
+  {
+    "variantId": "gpu:evga-rtx-2060-xc-ultra-6g",
+    "category": "gpu",
+    "name": "Card màn hình EVGA GeForce RTX 2060 XC Ultra Gaming 6GB",
+    "shop": "GearVN",
+    "market": "VN",
+    "currency": "VND",
+    "condition": "new",
+    "warranty": "Chính hãng VN",
+    "url": "https://gearvn.com/products/evga-geforce-rtx-2060-xc-ultra-gaming-6gb-gddr6",
+    "policy": "reference"
+  },
+  {
+    "variantId": "gpu:asus-tuf3-gtx-1660-super-6g",
+    "category": "gpu",
+    "name": "Card màn hình ASUS TUF Gaming X3 GeForce GTX 1660 Super 6GB",
+    "shop": "GearVN",
+    "market": "VN",
+    "currency": "VND",
+    "condition": "new",
+    "warranty": "Chính hãng VN",
+    "url": "https://gearvn.com/products/vga-asus-tuf3-gtx-1660-super-6gb-gaming",
+    "policy": "reference"
+  },
+  {
+    "variantId": "cpu:amd-athlon-3000g-am4",
+    "category": "cpu",
+    "name": "Bộ vi xử lý AMD Athlon 3000G / AM4",
+    "shop": "GearVN",
+    "market": "VN",
+    "currency": "VND",
+    "condition": "new",
+    "warranty": "Chính hãng VN",
+    "url": "https://gearvn.com/products/cpu-amd-athlon-3000g-3-5ghz-2-nhan-4-luong-radeon-vega-3-graphics",
+    "policy": "reference"
+  },
+  {
+    "variantId": "ram:gskill-trident-z5-rgb-32g-ddr5-5600",
+    "category": "ram",
+    "name": "RAM G.Skill Trident Z5 RGB 32GB (2x16GB) 5600 DDR5 Black",
+    "shop": "GearVN",
+    "market": "VN",
+    "currency": "VND",
+    "condition": "new",
+    "warranty": "Chính hãng VN",
+    "url": "https://gearvn.com/products/ram-g-skill-trident-z5-rgb-32gb-2x16gb-5600-ddr5-black-f5-5600j4040c16gx2-tz5rk",
+    "policy": "reference"
+  },
+  {
+    "variantId": "ram:teamgroup-vulcan-black-16g-ddr5-6000",
+    "category": "ram",
+    "name": "RAM TeamGroup VULCAN Black 16GB (1x16GB) DDR5 6000MHz",
+    "shop": "GearVN",
+    "market": "VN",
+    "currency": "VND",
+    "condition": "new",
+    "warranty": "Chính hãng VN",
+    "url": "https://gearvn.com/products/ram-teamgroup-vulcan-black-16gb-1x16gb-ddr5-6000mhz",
+    "policy": "reference"
+  },
+  {
+    "variantId": "ssd:gigabyte-aorus-gen4-5000e-500g",
+    "category": "ssd",
+    "name": "Ổ Cứng SSD GIGABYTE AORUS Gen4 5000E SSD 500GB",
+    "shop": "GearVN",
+    "market": "VN",
+    "currency": "VND",
+    "condition": "new",
+    "warranty": "Chính hãng VN",
+    "url": "https://gearvn.com/products/o-cung-ssd-gigabyte-aorus-gen4-5000e-ssd-500gb",
+    "policy": "reference"
+  },
+  {
+    "variantId": "ssd:corsair-mp600-core-xt-1tb",
+    "category": "ssd",
+    "name": "Ổ cứng SSD Corsair MP600 CORE XT 1TB PCIe 4.0 Gen4",
+    "shop": "GearVN",
+    "market": "VN",
+    "currency": "VND",
+    "condition": "new",
+    "warranty": "Chính hãng VN",
+    "url": "https://gearvn.com/products/o-cung-ssd-corsair-mp600-core-xt-1tb-pcie-4-0-gen4",
+    "policy": "reference"
+  },
+  {
+    "variantId": "ssd:corsair-mp600-core-xt-2tb",
+    "category": "ssd",
+    "name": "Ổ cứng SSD Corsair MP600 CORE XT 2TB PCIe 4.0 Gen4",
+    "shop": "GearVN",
+    "market": "VN",
+    "currency": "VND",
+    "condition": "new",
+    "warranty": "Chính hãng VN",
+    "url": "https://gearvn.com/products/o-cung-ssd-corsair-mp600-core-xt-2tb-pcie-4-0-gen4",
+    "policy": "reference"
+  },
+  {
+    "variantId": "psu:fsp-hydro-k-pro-750w-bronze",
+    "category": "psu",
+    "name": "Nguồn máy tính FSP Hydro K PRO 750W 80 Plus Bronze",
+    "shop": "GearVN",
+    "market": "VN",
+    "currency": "VND",
+    "condition": "new",
+    "warranty": "Chính hãng VN",
+    "url": "https://gearvn.com/products/nguon-fsp-hydro-k-pro-750w-80-plus-bronze",
+    "policy": "reference"
+  },
+  {
+    "variantId": "mainboard:asus-prime-b760m-a-wifi-d4",
+    "category": "mainboard",
+    "name": "Bo mạch chủ ASUS PRIME B760M-A WIFI D4",
+    "shop": "GearVN",
+    "market": "VN",
+    "currency": "VND",
+    "condition": "new",
+    "warranty": "Chính hãng VN",
+    "url": "https://gearvn.com/products/bo-mach-chu-asus-prime-b760m-a-wifi-d4",
+    "policy": "reference"
+  }
+]

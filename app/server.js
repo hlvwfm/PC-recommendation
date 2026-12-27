@@ -1,12 +1,19 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { intent, quote } from './engine.js'
+import { summarizeDiscovery } from './catalog.js'
+import { evaluateIntlGate } from './intl.js'
+import { summarizeVnMarket } from './market.js'
 import { interpret } from './model.js'
 
 const files = {
   '/discover.css': 'public/discover.css',
+  '/market.css': 'public/market.css',
   '/discover.js': 'public/discover.js',
+  '/explorer.js': 'public/explorer.js',
+  '/watchlist.js': 'public/watchlist.js',
   '/editorial.js': 'public/editorial.js',
   '/graphics-card.webp': 'frontend/public/graphics-card.webp',
   '/catalog-hardware.webp': 'frontend/public/catalog-hardware.webp',
@@ -34,6 +41,8 @@ const types = {
   '.woff2': 'font/woff2',
 }
 let busy = false
+let discoveryCache = null
+
 async function search(req) {
   let body = ''
   for await (const chunk of req.setEncoding('utf8')) {
@@ -50,22 +59,51 @@ async function search(req) {
     busy = false
   }
 }
-createServer(async (req, res) => {
+
+async function readJson(relPath, fallback) {
   try {
-    const path = req.url.split('?')[0]
-    if (req.method === 'GET' && Object.hasOwn(files, path)) {
-      const file = files[path]
-      const data = await readFile(new URL('../' + file, import.meta.url))
-      res.setHeader('Content-Type', types[extname(file)])
-      return res.end(data)
-    }
-    if (path === '/search' && req.method === 'POST' && req.headers['content-type'] === 'application/json') {
-      const input = await search(req)
-      res.setHeader('Content-Type', 'application/json')
-      return res.end(JSON.stringify(input.question ? input : quote(input)))
-    }
-    res.writeHead(404).end()
+    return JSON.parse(await readFile(new URL('../' + relPath, import.meta.url), 'utf8'))
   } catch {
-    res.writeHead(422).end()
+    return fallback
   }
-}).listen(5180, '127.0.0.1')
+}
+
+export function createApp() {
+  return createServer(async (req, res) => {
+    try {
+      const path = req.url.split('?')[0]
+      if (req.method === 'GET' && path === '/api/discovery') {
+        if (!discoveryCache) discoveryCache = summarizeDiscovery()
+        res.setHeader('Content-Type', 'application/json')
+        return res.end(JSON.stringify(discoveryCache))
+      }
+      if (req.method === 'GET' && path === '/api/market') {
+        const prices = await readJson('data/prices-vn.json', [])
+        const pilot = await readJson('data/intl-gpu-pilot.json', [])
+        const ref = await readJson('data/intl-us-ref.json', { matches: [] })
+        const body = { vn: summarizeVnMarket(prices), us: evaluateIntlGate(pilot, ref.matches) }
+        res.setHeader('Content-Type', 'application/json')
+        return res.end(JSON.stringify(body))
+      }
+      if (req.method === 'GET' && Object.hasOwn(files, path)) {
+        const file = files[path]
+        const data = await readFile(new URL('../' + file, import.meta.url))
+        res.setHeader('Content-Type', types[extname(file)])
+        return res.end(data)
+      }
+      if (path === '/search' && req.method === 'POST' && req.headers['content-type'] === 'application/json') {
+        const input = await search(req)
+        res.setHeader('Content-Type', 'application/json')
+        return res.end(JSON.stringify(input.question ? input : quote(input)))
+      }
+      res.writeHead(404).end()
+    } catch {
+      res.writeHead(422).end()
+    }
+  })
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const port = Number(process.env.PORT) || 5180
+  createApp().listen(port, '127.0.0.1')
+}

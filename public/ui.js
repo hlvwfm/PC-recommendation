@@ -1,4 +1,5 @@
 import { amount, changes, stores } from './buyer.js'
+import { isPinned, togglePin } from './watchlist.js'
 const find = (selector) => document.querySelector(selector)
 const money = (value) => value.toLocaleString('vi-VN') + ' ₫'
 const parts = {
@@ -40,6 +41,21 @@ function row(part, old) {
     link,
     element('small', part.stock === 'in' ? 'Có hàng lúc ghi nhận' : 'Chưa rõ tồn kho'),
   )
+  const slug = part.url.split('?')[0].split('/').filter(Boolean).pop() || part.name.toLowerCase()
+  const pinItem = { ...part, variantId: part.category + ':' + slug.slice(0, 48) }
+  const pinBtn = element(
+    'button',
+    isPinned(pinItem.variantId) ? 'Đã ghim' : 'Ghim theo dõi',
+    'btn-soft pin-btn',
+  )
+  pinBtn.type = 'button'
+  pinBtn.setAttribute('aria-pressed', String(isPinned(pinItem.variantId)))
+  pinBtn.onclick = () => {
+    const pinned = togglePin(pinItem)
+    pinBtn.textContent = pinned ? 'Đã ghim' : 'Ghim theo dõi'
+    pinBtn.setAttribute('aria-pressed', String(pinned))
+  }
+  info.append(pinBtn)
   if (old && old.name !== part.name) info.append(element('p', 'Phương án còn lại dùng ' + old.name))
   detail.append(head, info)
   return detail
@@ -233,6 +249,7 @@ function render(input, options, index = 0, minimum = null) {
   result.append(shoppingList(build, other))
   find('#copy').onclick = copyHandler(build, input)
 }
+let savedScroll = 0
 async function ask(body) {
   const status = find('#feedback')
   const sheet = find('.sheet')
@@ -249,6 +266,7 @@ async function ask(body) {
     const data = await response.json()
     status.textContent = data.question || ''
     if (!data.question) {
+      if (sheet.hidden) savedScroll = window.scrollY
       render(data.input, data.options, 0, data.minimum)
       sheet.hidden = false
       sheet.focus({ preventScroll: true })
@@ -258,6 +276,15 @@ async function ask(body) {
     status.textContent = 'Chưa xử lý được yêu cầu. Thử lại hoặc chọn mẫu bên trên.'
   } finally {
     buttons.forEach((button) => (button.disabled = false))
+  }
+}
+const resetLink = find('header .reset')
+if (resetLink) {
+  resetLink.onclick = (event) => {
+    event.preventDefault()
+    find('.sheet').hidden = true
+    find('#feedback').textContent = ''
+    window.scrollTo({ top: savedScroll, behavior: 'instant' })
   }
 }
 const field = find('textarea')

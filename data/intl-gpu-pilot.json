@@ -1,0 +1,132 @@
+[
+  {
+    "variantId": "gpu:card-man-hinh-vga-msi-rtx-4070-super-12g",
+    "name": "Card màn hình Msi RTX 4070 SUPER 12G VENTUS 2X OC 12GB GDDR6X",
+    "priceVnd": 8590000,
+    "shop": "Phong Vũ",
+    "date": "2026-04-17",
+    "identity": {
+      "brand": "NVIDIA",
+      "chip": "RTX 4070 SUPER",
+      "vramGb": 12,
+      "mpn": null
+    }
+  },
+  {
+    "variantId": "gpu:vga-msi-rx-570-armor-8g-oc",
+    "name": "Card Màn Hình MSI Radeon RX570 ARMOR 8G OC",
+    "priceVnd": 1890000,
+    "shop": "Nguyễn Công PC",
+    "date": "2026-04-20",
+    "identity": {
+      "brand": "AMD",
+      "chip": "RX 570",
+      "vramGb": 8,
+      "mpn": null
+    }
+  },
+  {
+    "variantId": "gpu:vga-pny-geforce-gtx-1650-4gb-gddr6-dual",
+    "name": "VGA PNY GeForce GTX 1650 4GB GDDR6 Dual Fan",
+    "priceVnd": 3300000,
+    "shop": "MemoryZone",
+    "date": "2026-04-18",
+    "identity": {
+      "brand": "NVIDIA",
+      "chip": "GTX 1650",
+      "vramGb": 4,
+      "mpn": null
+    }
+  },
+  {
+    "variantId": "gpu:vga-asrock-radeon-rx-6600-challenger-white-8gb",
+    "name": "VGA ASRock Radeon RX 6600 Challenger White 8GB GDDR6 RX6600 CLW 8G",
+    "priceVnd": 5350000,
+    "shop": "MemoryZone",
+    "date": "2026-04-18",
+    "identity": {
+      "brand": "AMD",
+      "chip": "RX 6600",
+      "vramGb": 8,
+      "mpn": null
+    }
+  },
+  {
+    "variantId": "gpu:card-man-hinh-asus-geforce-gt-710-sl-2g",
+    "name": "Card Màn Hình ASUS GeForce GT 710 SL 2GD5",
+    "priceVnd": 1390000,
+    "shop": "Nguyễn Công PC",
+    "date": "2026-04-20",
+    "identity": {
+      "brand": "NVIDIA",
+      "chip": "GT 710",
+      "vramGb": 2,
+      "mpn": null
+    }
+  },
+  {
+    "variantId": "gpu:card-man-hinh-asus-2gb-ph-gt1030-o2gd4",
+    "name": "Card màn hình ASUS GeForce GT 1030 2GB SDDR4 Phoenix OC (PH-GT1030-O2GD4)",
+    "priceVnd": 2190000,
+    "shop": "Phong Vũ",
+    "date": "2026-04-17",
+    "identity": {
+      "brand": "NVIDIA",
+      "chip": "GT 1030",
+      "vramGb": 2,
+      "mpn": "PH-GT1030-O2GD4"
+    }
+  },
+  {
+    "variantId": "gpu:card-man-hinh-vga-msi-rtx-4070-super-12g",
+    "name": "Card màn hình Msi RTX 4070 SUPER 12G GAMING X SLIM 12GB GDDR6X",
+    "priceVnd": 8590000,
+    "shop": "Phong Vũ",
+    "date": "2026-04-17",
+    "identity": {
+      "brand": "NVIDIA",
+      "chip": "RTX 4070 SUPER",
+      "vramGb": 12,
+      "mpn": null
+    }
+  },
+  {
+    "variantId": "gpu:card-man-hinh-gigabyte-rx-9070-xt-16gb",
+    "name": "Card màn hình Gigabyte Radeon RX 9070 XT GAMING OC 16G 16GB GDDR6 (GV-R9070XTGAMING OC-16GD)",
+    "priceVnd": 19990000,
+    "shop": "Nguyễn Công PC",
+    "date": "2026-04-20",
+    "identity": {
+      "brand": "AMD",
+      "chip": "RX 9070 XT",
+      "vramGb": 16,
+      "mpn": "GV-R9070XTGAMING OC-16GD"
+    }
+  },
+  {
+    "variantId": "gpu:card-man-hinh-galax-geforce-rtx-5080-1-16g",
+    "name": "Card Màn Hình GALAX GeForce RTX 5080 1-Click OC 16GB GDDR7 Black (58NZN6MDBBOC)",
+    "priceVnd": 30900000,
+    "shop": "Nguyễn Công PC",
+    "date": "2026-04-20",
+    "identity": {
+      "brand": "NVIDIA",
+      "chip": "RTX 5080",
+      "vramGb": 16,
+      "mpn": "58NZN6MDBBOC"
+    }
+  },
+  {
+    "variantId": "gpu:card-man-hinh-vga-asus-gt710-sl-2gd3",
+    "name": "Card màn hình Asus GeForce 710 2GB EVO 2GB GDDR5 (GT710-SL-2GD5-BRK-EVO)",
+    "priceVnd": 1290000,
+    "shop": "Phong Vũ",
+    "date": "2026-04-17",
+    "identity": {
+      "brand": "NVIDIA",
+      "chip": "GT 710",
+      "vramGb": 2,
+      "mpn": "GT710-SL-2GD5-BRK-EVO"
+    }
+  }
+]
