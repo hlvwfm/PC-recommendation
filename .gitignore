@@ -233,3 +233,5 @@ ml/artifacts/**/*.joblib
 /docs/PROJECT_PROGRESS.md
 /DATN_ENG_Template.pdf
 /CLAUDE.md
+
+/node_modules/

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Ráp · Tư vấn PC</title>
+    <link rel="stylesheet" href="/lucide.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/sheet.css" />
+  </head>
+  <body>
+    <main>
+      <section class="brief">
+        <header>
+          <strong><i class="icon-layers"></i>ráp.</strong><span>Trợ lý chọn PC</span>
+        </header>
+        <div class="ask">
+          <h1>Bạn cần PC<br />để <em>làm gì?</em></h1>
+          <p>Cho biết nhu cầu và ngân sách của bạn.</p>
+          <form>
+            <textarea required maxlength="300" aria-label="Nhu cầu và ngân sách" rows="3">
+Mình muốn ráp PC chơi game AAA, ngân sách 20 triệu.</textarea>
+            <div>
+              <span><i class="icon-sparkles"></i> OpenCode</span>
+              <button id="submit">Tư vấn <i class="icon-arrow-up"></i></button>
+            </div>
+          </form>
+          <div id="examples"></div>
+          <p id="feedback" role="status"></p>
+        </div>
+        <footer>Ảnh minh họa · Giá từ bộ dữ liệu đồ án</footer>
+      </section>
+      <section class="sheet">
+        <div class="top">
+          <span id="summary"></span><button id="copy"><i class="icon-copy"></i> Sao chép</button>
+        </div>
+        <textarea id="manual" hidden readonly aria-label="Sao chép danh sách"></textarea>
+        <div id="result" aria-live="polite"></div>
+        <details class="trace">
+          <summary>Yêu cầu đã hiểu · JSON</summary>
+          <pre></pre>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/ui.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "rig-pc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node app/server.js",
+    "check": "eslint app public tests-next && node --test tests-next/*.test.js && node app/budget.js",
+    "prestart": "npm run check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^6.0.0",
+    "lucide-static": "^1.96.0",
+    "zod": "^4.6.7"
+  }
+}
