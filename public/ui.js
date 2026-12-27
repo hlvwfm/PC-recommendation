@@ -1,4 +1,4 @@
-import { amount, changes } from './buyer.js'
+import { amount, changes, stores } from './buyer.js'
 const find = (selector) => document.querySelector(selector)
 const money = (value) => value.toLocaleString('vi-VN') + ' ₫'
 const parts = {
@@ -55,20 +55,24 @@ function copyHandler(build, input) {
   return async () => {
     const list = [
       'Ráp · ' + input.use + ' · Giá tham khảo ' + money(build.total),
-      ...build.parts.map(
-        (p) =>
-          p.quantity +
-          ' × ' +
-          p.name +
-          ' · ' +
-          money(p.price * p.quantity) +
-          ' · ' +
-          p.shop +
-          ' · ' +
-          p.date +
-          ' ' +
-          p.url,
-      ),
+      ...stores(build).flatMap((group) => [
+        '',
+        group.shop + ' · ' + money(group.total),
+        ...group.parts.map(
+          (p) =>
+            p.quantity +
+            ' × ' +
+            p.name +
+            ' · ' +
+            money(amount(p)) +
+            ' · ' +
+            p.date +
+            (p.stock === 'in' ? '' : ' · Chưa rõ tồn kho') +
+            ' ' +
+            p.url,
+        ),
+      ]),
+      '',
       ...risks(build),
     ].join('\n')
     try {
@@ -128,6 +132,41 @@ function comparison(build, other) {
   }
   return details
 }
+function shoppingList(build, other) {
+  const container = element('div')
+  const heading = element('h3', 'Linh kiện')
+  const toggle = element('button', '', 'groupToggle')
+  const list = element('div')
+  const groups = stores(build)
+  function addRow(part) {
+    list.append(
+      row(
+        part,
+        other?.parts.find((p) => p.category === part.category),
+      ),
+    )
+  }
+  function show(grouped) {
+    list.replaceChildren()
+    toggle.setAttribute('aria-pressed', String(grouped))
+    toggle.textContent = grouped ? 'Theo linh kiện' : 'Theo cửa hàng (' + groups.length + ')'
+    toggle.onclick = () => show(!grouped)
+    if (grouped) {
+      for (const group of groups) {
+        const title = element('div', group.shop, 'delta store')
+        title.append(element('b', money(group.total)))
+        list.append(title)
+        group.parts.forEach(addRow)
+      }
+    } else {
+      for (const category of Object.keys(parts)) addRow(build.parts.find((p) => p.category === category))
+    }
+  }
+  heading.append(toggle)
+  container.append(heading, list)
+  show(false)
+  return container
+}
 function render(input, options, index = 0) {
   const result = find('#result')
   result.replaceChildren()
@@ -168,17 +207,7 @@ function render(input, options, index = 0) {
     checks.append(heading, ...warnings.map((w) => element('p', w)))
     result.append(checks)
   }
-  const heading = element('h3', 'Linh kiện')
-  heading.append(element('small', build.parts.length + ' món · Giá tham khảo'))
-  result.append(heading)
-  for (const category of Object.keys(parts)) {
-    result.append(
-      row(
-        build.parts.find((p) => p.category === category),
-        other?.parts.find((p) => p.category === category),
-      ),
-    )
-  }
+  result.append(shoppingList(build, other))
   find('#copy').onclick = copyHandler(build, input)
 }
 async function ask(body) {

@@ -17,3 +17,14 @@ export function changes(selected, alternative) {
     })
     .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))
 }
+
+export function stores(build) {
+  const groups = new Map()
+  for (const part of build.parts) {
+    if (!groups.has(part.shop)) groups.set(part.shop, { shop: part.shop, parts: [], total: 0 })
+    const group = groups.get(part.shop)
+    group.parts.push(part)
+    group.total += amount(part)
+  }
+  return [...groups.values()].sort((a, b) => b.total - a.total)
+}
