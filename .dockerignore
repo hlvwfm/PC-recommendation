@@ -8,7 +8,9 @@ frontend/dist
 data/raw
 data/manual
 logs
-nội dung bài làm
+legacy/nội dung bài làm
+legacy/docs
+legacy/logs
 docs/thesis
 DATN_ENG_Template.pdf
 CLAUDE.md

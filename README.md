@@ -58,7 +58,7 @@ D:\DACSM\
 │   ├── clusters/            # K-Means clustering results and market segmentation profiles
 │   └── figures/             # Evaluation charts, heatmaps, residual plots, and dashboards
 │
-└── nội dung bài làm/        # Final project report (.pdf), presentation slides, and documentation
+└── legacy/nội dung bài làm/ # Final project report (.pdf), presentation slides, and documentation
 ```
 
 🚀 Các Tính năng & Pipeline Chính

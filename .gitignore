@@ -227,11 +227,10 @@ ml/artifacts/**/*.joblib
 ml/artifacts/**/dataset.csv
 
 # Not part of the submission
-/nội dung bài làm/
+/legacy/nội dung bài làm/
 /docs/thesis/
-/docs/BASE_REPOSITORY_ANALYSIS.md
-/docs/PROJECT_COMPLETION_REPORT.md
-/docs/PROJECT_PROGRESS.md
+/legacy/docs/
+/legacy/ml/artifacts/**/*.joblib
 /DATN_ENG_Template.pdf
 /CLAUDE.md
 /PROJECT_MEMORY.md
